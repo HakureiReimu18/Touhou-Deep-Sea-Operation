@@ -2223,12 +2223,15 @@
                 <CharacterAbilityModifyResistance resistanceid="burn" multiplier="1.15"/>
             </Abilities>
         </AbilityGroupInterval>
+        <!-- 烧伤/冻结/酸蚀 → 咬伤：改用 Lua 补丁的 CharacterAbilityConvertAffliction
+             （逐肢体各转各的、按 strengthmultiplier 1.2 落地；原版会把全身的伤并到一根肢体上、还吃抗性。
+             见 CSharp/Shared/ConvertAffliction.cs，回滚：把元素名换回 CharacterAbilityReplaceAffliction）-->
         <AbilityGroupInterval interval="1.0">
             <Conditions>
                 <AbilityConditionServerRandom randomchance="0.2"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityReplaceAffliction affliction="burn" newaffliction="bitewounds" strengthmultiplier="1.2"/>
+                <CharacterAbilityConvertAffliction affliction="burn" newaffliction="bitewounds" strengthmultiplier="1.2"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="1.0">
@@ -2236,7 +2239,7 @@
                 <AbilityConditionServerRandom randomchance="0.2"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityReplaceAffliction affliction="Touhou_Freeze" newaffliction="bitewounds" strengthmultiplier="1.2"/>
+                <CharacterAbilityConvertAffliction affliction="Touhou_Freeze" newaffliction="bitewounds" strengthmultiplier="1.2"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="1.0">
@@ -2244,7 +2247,7 @@
                 <AbilityConditionServerRandom randomchance="0.2"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityReplaceAffliction affliction="acidburn" newaffliction="bitewounds" strengthmultiplier="1.2"/>
+                <CharacterAbilityConvertAffliction affliction="acidburn" newaffliction="bitewounds" strengthmultiplier="1.2"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="5">
@@ -3853,7 +3856,7 @@
         <AbilityGroupEffect abilityeffecttype="OnAnyMissionCompleted">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shinki_Character_Effect"/>
-                <AbilityConditionServerRandom randomchance="0.5"/>
+                <AbilityConditionServerRandom randomchance="0.6"/>
             </Conditions>
             <Abilities>
                 <CharacterAbilityPutItem itemidentifier="Touhou_Makai_Essence"/>
@@ -4208,7 +4211,7 @@
                 <AbilityConditionAttackData tags="Touhou_Magic_Danmu" ignorenonharmfulattacks="true" weapontype="Ranged"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityHitAffliction affliction="burn" strength="4"/>
+                <CharacterAbilityHitAffliction affliction="burn" strength="4" onceperattack="true"/>
             </Abilities>
         </AbilityGroupEffect>
 

@@ -14,7 +14,7 @@
             <SetDataAction value="false" identifier="Akyuu_bought01"/>
             <SetDataAction value="false" identifier="talked"/>
             <SetDataAction value="false" identifier="gift"/>
-            <SetDataAction value="false" identifier="Player_Donated"/>
+            <!--Player_Donated 是剧情记忆，不随补给站刷新重置-->
         </ScriptedEvent>
 
         <!--站点无敌-->
@@ -44,6 +44,21 @@
             <StatusEffectAction targettag="targetwall">
                 <StatusEffect target="This" indestructible="true"/>
             </StatusEffectAction>
+        </ScriptedEvent>
+
+        <!--妖梦入组任务完成：玩家把西瓜捞回了潜艇-->
+        <ScriptedEvent identifier="Touhou_Youmu_Quest_Completed" commonness="0">
+            <SetDataAction value="true" identifier="Touhou_Youmu_Quest_Complete_v2"/>
+        </ScriptedEvent>
+
+        <!--琪露诺入组任务完成：玩家把冻青蛙捞回了潜艇-->
+        <ScriptedEvent identifier="Touhou_Cirno_Quest_Completed" commonness="0">
+            <SetDataAction value="true" identifier="Touhou_Cirno_Quest_Complete_v2"/>
+        </ScriptedEvent>
+
+        <!--文文/椛联合任务完成：玩家把水晶寄染巢带回了潜艇-->
+        <ScriptedEvent identifier="Touhou_Aya_Momizi_Quest_Completed" commonness="0">
+            <SetDataAction value="true" identifier="Aya_Momizi_Quest_Complete"/>
         </ScriptedEvent>
 
         <!--魔法物质运输任务-->
@@ -92,62 +107,78 @@
         </ScriptedEvent>
 
 
-        <!--寻找灵异珠-获得凭证-->
+        <!--寻找灵异珠-旧凭证流程的兼容触发-->
         <ScriptedEvent identifier="Salvage_Mysterious_Pearl_Completed" commonness="0">
             <SetDataAction value="true" identifier="Salvage_Mysterious_Pearl_Completed"/>
             <SetDataAction value="true" identifier="Touhou_Find_Nue_Mission_End"/>
+            <CheckDataAction identifier="Akyuu_UFO_Nue_Done" condition="eq true">
+                <Success>
+                    <SetDataAction value="true" identifier="Akyuu_Pearl_Recovered"/>
+                </Success>
+                <Failure>
+                    <!--不是主线：不推进阿求线-->
+                </Failure>
+            </CheckDataAction>
         </ScriptedEvent>
-        <!--击败绿UFO-->
+
+        <!--阿求 UFO 主线：只有故事任务成功时推进；日志重打不会触发这些事件-->
+        <ScriptedEvent identifier="Akyuu_UFO_Green_Completed" commonness="0">
+            <SetDataAction value="true" identifier="Akyuu_UFO_Green_Done"/>
+        </ScriptedEvent>
+        <ScriptedEvent identifier="Akyuu_UFO_Red_Completed" commonness="0">
+            <CheckDataAction identifier="Akyuu_UFO_Green_Done" condition="eq true">
+                <Success>
+                    <SetDataAction value="true" identifier="Akyuu_UFO_Red_Done"/>
+                </Success>
+                <Failure>
+                    <!--顺序不对：忽略-->
+                </Failure>
+            </CheckDataAction>
+        </ScriptedEvent>
+        <ScriptedEvent identifier="Akyuu_UFO_Blue_Completed" commonness="0">
+            <CheckDataAction identifier="Akyuu_UFO_Red_Done" condition="eq true">
+                <Success>
+                    <SetDataAction value="true" identifier="Akyuu_UFO_Blue_Done"/>
+                </Success>
+                <Failure>
+                    <!--顺序不对：忽略-->
+                </Failure>
+            </CheckDataAction>
+        </ScriptedEvent>
+        <ScriptedEvent identifier="Akyuu_UFO_Nue_Completed" commonness="0">
+            <CheckDataAction identifier="Akyuu_UFO_Blue_Done" condition="eq true">
+                <Success>
+                    <SetDataAction value="true" identifier="Akyuu_UFO_Nue_Done"/>
+                    <SetDataAction value="true" identifier="Touhou_Find_Nue_Mission_End"/>
+                </Success>
+                <Failure>
+                    <!--顺序不对：忽略-->
+                </Failure>
+            </CheckDataAction>
+        </ScriptedEvent>
+        <ScriptedEvent identifier="Akyuu_Pearl_Recovered_Event" commonness="0">
+            <CheckDataAction identifier="Akyuu_UFO_Nue_Done" condition="eq true">
+                <Success>
+                    <SetDataAction value="true" identifier="Akyuu_Pearl_Recovered"/>
+                </Success>
+                <Failure>
+                    <!--顺序不对：忽略-->
+                </Failure>
+            </CheckDataAction>
+        </ScriptedEvent>
+
+        <!--旧角色死亡事件：只保留旧旗标，日志重打不再推进阿求线-->
         <ScriptedEvent identifier="Touhou_Green_UFO_Mission_Completed" commonness="0">
             <SetDataAction value="true" identifier="Touhou_Green_UFO_Mission"/>
-            <SetDataAction value="false" identifier="Touhou_Akyuu_UFO_Mission01_Agree"/>
-            <CheckDataAction identifier="Touhou_Find_Nue_Mission_End" condition="eq true">
-                <Success>
-
-                </Success>
-                <Failure>
-                    <TriggerEventAction identifier="Touhou_Akyuu_UFO_Mission01" nextround="true"/>
-                </Failure>
-            </CheckDataAction>
         </ScriptedEvent>
-        <!--击败红UFO-->
         <ScriptedEvent identifier="Touhou_Red_UFO_Mission_Completed" commonness="0">
             <SetDataAction value="true" identifier="Touhou_Red_UFO_Mission"/>
-            <SetDataAction value="false" identifier="Touhou_Akyuu_UFO_Mission02_Agree"/>
-            <CheckDataAction identifier="Touhou_Find_Nue_Mission_End" condition="eq true">
-                <Success>
-
-                </Success>
-                <Failure>
-                    <TriggerEventAction identifier="Touhou_Akyuu_UFO_Mission02" nextround="true"/>
-                </Failure>
-            </CheckDataAction>
         </ScriptedEvent>
-        <!--击败蓝UFO-->
         <ScriptedEvent identifier="Touhou_Blue_UFO_Mission_Completed" commonness="0">
             <SetDataAction value="true" identifier="Touhou_Blue_UFO_Mission"/>
-            <SetDataAction value="false" identifier="Touhou_Akyuu_UFO_Mission03_Agree"/>
-            <SetDataAction value="false" identifier="Touhou_Find_Nue_Mission_End"/>
-            <CheckDataAction identifier="Touhou_Find_Nue_Mission_End" condition="eq true">
-                <Success>
-
-                </Success>
-                <Failure>
-                    <TriggerEventAction identifier="Touhou_Akyuu_UFO_Mission03" nextround="true"/>
-                </Failure>
-            </CheckDataAction>
         </ScriptedEvent>
-        <!--击败封兽-->
         <ScriptedEvent identifier="Touhou_Find_Nue_Mission_Completed" commonness="0">
             <SetDataAction value="true" identifier="Touhou_Find_Nue_Mission"/>
-            <CheckDataAction identifier="Touhou_Find_Nue_Mission_End" condition="eq true">
-                <Success>
-
-                </Success>
-                <Failure>
-                    <TriggerEventAction identifier="Touhou_Akyuu_UFO_Mission04" nextround="true"/>
-                </Failure>
-            </CheckDataAction>
         </ScriptedEvent>
 
         <!--封兽鵺Easy-->
@@ -187,14 +218,24 @@
             <SetDataAction value="true" identifier="Touhou_Special_Material_Scanner_Mission_Completed"/>
         </ScriptedEvent>
 
-        <!--文文的记者证选择事件-->
+        <!--文文的记者证：消耗品，用坏时召唤阿求 Hub；已有阿求或已入组则无效果-->
         <ScriptedEvent identifier="Aya_Press_Card_Select_Event" commonness="0">
-            <CheckDataAction identifier="Touhou_Mysterious_Pearl_Rippling_Completed" condition="eq true">
+            <CheckDataAction identifier="akyuu_join_complete" condition="eq true">
                 <Success>
-                    <TriggerEventAction identifier="Akyuu_Join"/>
+                    <!--阿求已入组：不再召唤-->
                 </Success>
                 <Failure>
-                    <TriggerEventAction identifier="Touhou_Akyuu_Mission"/>
+                    <TagAction criteria="humanprefabidentifier:Mission_Hieda_no_Akyuu" tag="akyuu_present" continueifnotargetsfound="true"/>
+                    <TagAction criteria="humanprefabidentifier:Hieda_no_Akyuu" tag="akyuu_present" continueifnotargetsfound="true"/>
+                    <TagAction criteria="humanprefabidentifier:Store_Hieda_no_Akyuu01" tag="akyuu_present" continueifnotargetsfound="true"/>
+                    <CountTargetsAction targettag="akyuu_present" MinAmount="1">
+                        <Success>
+                            <!--场上已有阿求：无效果-->
+                        </Success>
+                        <Failure>
+                            <TriggerEventAction identifier="Touhou_Akyuu_Hub"/>
+                        </Failure>
+                    </CountTargetsAction>
                 </Failure>
             </CheckDataAction>
         </ScriptedEvent>
@@ -216,6 +257,33 @@
         <!--真相不明的黑暗事件03-->
         <ScriptedEvent identifier="Touhou_FindHoujuuNue_Event03">
             <ConversationAction text="Eventtext.FindHoujuuNue.c3" dialogtype="Small" ContinueAutomatically="true"/>
+        </ScriptedEvent>
+
+        <!--封兽鵺二阶段：一阶段一受伤就把任务状态压到 -1。
+            MonsterMission 只在状态 0 时自动判定，压住以后一阶段死亡不会顶掉二阶段-->
+        <ScriptedEvent identifier="Touhou_Nue_Phase2_Mission_Armed" commonness="0">
+            <MissionStateAction missionidentifier="FindHoujuuNue" operation="Set" value="-1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Easy" operation="Set" value="-1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Normal" operation="Set" value="-1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Hard" operation="Set" value="-1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Lunatic" operation="Set" value="-1"/>
+        </ScriptedEvent>
+
+        <!--封兽鵺二阶段死亡：只给当前在跑的那个任务置完成-->
+        <ScriptedEvent identifier="Touhou_Nue_Phase2_Mission_Completed" commonness="0">
+            <MissionStateAction missionidentifier="FindHoujuuNue" operation="Set" value="1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Easy" operation="Set" value="1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Normal" operation="Set" value="1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Hard" operation="Set" value="1"/>
+            <MissionStateAction missionidentifier="FindHoujuuNue_Lunatic" operation="Set" value="1"/>
+            <CheckMissionAction Type="Current" MissionIdentifier="FindHoujuuNue">
+                <Success>
+                    <TriggerEventAction identifier="Akyuu_UFO_Nue_Completed"/>
+                </Success>
+                <Failure>
+                    <!--难度变体不推进阿求主线-->
+                </Failure>
+            </CheckMissionAction>
         </ScriptedEvent>
 
         <!--完成幽灵生物序幕-->
@@ -4495,6 +4563,7 @@
             <CheckDataAction identifier="Akyuu_Join_complete" condition="eq true">
                 <Success>
                     <TagAction criteria="player" tag="player"/>
+                    <ClearTagAction tag="triggerer_player"/>
                     <SpawnAction npcsetidentifier="touhounpc" npcidentifier="Komano_Aunn_Store01" targettag="Komano_Aunn_Store01"
                                  spawnpointtag="saferoom" spawnlocation="beaconstation" requirespawnpointtag="true" teamid="FriendlyNPC"/>
                     <TriggerAction target1tag="Komano_Aunn_Store01" target2tag="player" applytotarget2="triggerer_player" radius="120"
@@ -4908,6 +4977,7 @@
                 </Success>
                 <Failure>
                     <TagAction criteria="player" tag="player"/>
+                    <ClearTagAction tag="triggerer_player"/>
                     <SpawnAction npcsetidentifier="touhounpc" npcidentifier="Store_Hieda_no_Akyuu01" targettag="Store_Hieda_no_Akyuu01"
                                  spawnpointtag="saferoom" spawnlocation="beaconstation" requirespawnpointtag="true" teamid="FriendlyNPC"/>
                     <TriggerAction target1tag="Store_Hieda_no_Akyuu01" target2tag="player" applytotarget2="triggerer_player" radius="120"
@@ -5586,6 +5656,16 @@
                         </Option>
                     </ConversationAction>
                 </ScriptedEvent>-->
+        <!--旧版：花种带回潜艇后再开放交付-->
+        <ScriptedEvent identifier="Touhou_Yuka_Quest_Recovered" commonness="0">
+            <SetDataAction identifier="Touhou_Yuka_Quest_Recovered" value="true"/>
+        </ScriptedEvent>
+
+        <!--新版：花圃里的爬行者巢穴已清除-->
+        <ScriptedEvent identifier="Touhou_Yuka_Quest_Cleared" commonness="0">
+            <SetDataAction identifier="Touhou_Yuka_Quest_Cleared" value="true"/>
+        </ScriptedEvent>
+
     </EventPrefabs>
     <EventSet identifier="Touhou_Supply_Station_Store" chooserandom="false" triggereventcooldown="false" allowatstart="true">
         <ScriptedEvent identifier="Touhou_Supply_Station01" commonness="0" triggercooldown="false"/>

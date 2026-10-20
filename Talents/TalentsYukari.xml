@@ -21,15 +21,19 @@
                 <CharacterAbilityModifyResistance resistanceid="poison" multiplier="0.92"/>
             </Abilities>
         </AbilityGroupInterval>
+        <!-- 受损类型 ↔ 伤口类型的逐肢体转化改用 Lua 补丁的新能力 CharacterAbilityConvertAffliction
+             （CSharp/Shared/ConvertAffliction.cs，取代原版 CharacterAbilityReplaceAffliction：
+             原版全身只取一条 aff 的强度、把新 aff 全塞回那一条所在的肢体，几处伤会并到一根肢体上，
+             还吃抗性减免；新能力逐肢体各自 1:1 转换。回滚：把元素名换回 CharacterAbilityReplaceAffliction）。-->
         <AbilityGroupInterval Interval="1.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
                 <AbilityConditionAboveVitality vitalitypercentage="0.01"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityReplaceAffliction affliction="blunttrauma" newaffliction="lacerations"/>
-                <CharacterAbilityReplaceAffliction affliction="gunshotwound" newaffliction="bitewounds"/>
-                <CharacterAbilityReplaceAffliction affliction="explosiondamage" newaffliction="internaldamage"/>
+                <CharacterAbilityConvertAffliction affliction="blunttrauma" newaffliction="lacerations"/>
+                <CharacterAbilityConvertAffliction affliction="gunshotwound" newaffliction="bitewounds"/>
+                <CharacterAbilityConvertAffliction affliction="explosiondamage" newaffliction="internaldamage"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval Interval="1.0">
@@ -38,9 +42,9 @@
                 <AbilityConditionAboveVitality invert="true" vitalitypercentage="0.01"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityReplaceAffliction affliction="lacerations" newaffliction="blunttrauma"/>
-                <CharacterAbilityReplaceAffliction affliction="bitewounds" newaffliction="gunshotwound"/>
-                <CharacterAbilityReplaceAffliction affliction="internaldamage" newaffliction="explosiondamage"/>
+                <CharacterAbilityConvertAffliction affliction="lacerations" newaffliction="blunttrauma"/>
+                <CharacterAbilityConvertAffliction affliction="bitewounds" newaffliction="gunshotwound"/>
+                <CharacterAbilityConvertAffliction affliction="internaldamage" newaffliction="explosiondamage"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="240.0">

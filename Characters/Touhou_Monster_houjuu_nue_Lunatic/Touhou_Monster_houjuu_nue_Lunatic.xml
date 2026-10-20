@@ -1,4 +1,4 @@
-﻿<Character SpeciesName="Touhou_Monster_houjuu_nue_Lunatic" SpeciesTranslationOverride="" DisplayName="封兽鵺" Group="Touhou_Monster" Humanoid="False"
+<Character SpeciesName="Touhou_Monster_houjuu_nue_Lunatic" SpeciesTranslationOverride="" DisplayName="封兽鵺" Group="Touhou_Monster" Humanoid="False"
            HasInfo="False" CanInteract="False" Husk="False" UseHuskAppendage="False" NeedsAir="False" NeedsWater="False" UseHumanAI="False"
            IsMachine="False" CanSpeak="False" ShowHealthBar="True" UseBossHealthBar="True" Noise="100" Visibility="100" BloodDecal="blood"
            BleedParticleAir="blooddrop" BleedParticleWater="waterblood" BleedParticleMultiplier="1" CanEat="False" EatingSpeed="10"
@@ -20,13 +20,18 @@
             ConstantHealthRegeneration="0.07" HealthRegenerationWhenEating="0" StunImmunity="True" PoisonImmunity="True" PoisonVulnerability="0.6"
             EmpVulnerability="0" ApplyAfflictionColors="False" Immunities=""/>
     <StatusEffect type="OnDeath" target="this" AllowWhenBroken="true">
-        <TriggerEvent identifier="Touhou_FindHoujuuNue_Spawn_Treasure_Bag"/>
+        <TriggerEvent identifier="Touhou_Nue_Phase2_Mission_Armed"/>
+        <SpawnCharacter speciesname="Touhou_Monster_houjuu_nue_Phase2_Lunatic" spawnposition="This" count="1" removepreviouscharacter="true" />
     </StatusEffect>
     <StatusEffect type="OnActive" target="this">
         <Sound file="%ModDir%/Sounds/BGM/Touhou_Boss_Fight_Nue.ogg" loop="true" range="36000" dontmuffle="true" Volume="0.65" Stream="true" mutebackgroundmusic="true" />
     </StatusEffect>
-    <StatusEffect type="OnDeath" target="this" AllowWhenBroken="true">
-        <Sound file="%ModDir%/Sounds/BGM/Touhou_Boss_End_Nue.ogg" loop="false" range="36000" dontmuffle="true" Volume="0.5" Stream="true" mutebackgroundmusic="true" />
+    <StatusEffect type="OnDamaged" target="This" oneshot="true">
+        <TriggerEvent identifier="Touhou_Nue_Phase2_Mission_Armed"/>
+    </StatusEffect>
+    <StatusEffect type="OnActive" target="This" oneshot="true">
+        <Conditional HealthPercentage="lte 99"/>
+        <TriggerEvent identifier="Touhou_Nue_Phase2_Mission_Armed"/>
     </StatusEffect>
     <StatusEffect type="OnActive" Interval="240.0" target="This" targetlimb="Torso">
         <SpawnCharacter speciesname="Touhou_green_ufo" count="1" spread="100"/>

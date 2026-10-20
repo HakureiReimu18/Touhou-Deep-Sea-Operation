@@ -12,6 +12,8 @@
             </Abilities>
         </AbilityGroupInterval>
         <!--全队共享一次的复活已改由 Lua 接管（Lua/Scripts/Server/Talents/Mokou_Shared_Resurrection.lua）
+            下面这块是旧实现，留作对照：它的 No_Effects10 标记现在被 Lua 复用成「本队已用过」，
+            但它自己的触发条件只查妹红自己的生命值（救不了队友），所以整个触发块被 Lua 取代了
 
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
@@ -62,11 +64,12 @@
             </Abilities>
         </AbilityGroupInterval>
 
-        <!--「本巡回的共享复活是否已用掉」读 Mokou_Resurrection 永久统计（由 Lua 写）-->
+        <!--「本巡回的共享复活是否已用掉」读全队 aff No_Effects10（Lua 触发时给全队挂，
+            resetbetweenrounds="true" 引擎每巡回自动清）—— 同队每个穿妹红装束+ 的人一起切分支-->
         <AbilityGroupInterval Interval="4.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Mokou_Character_Effect"/>
-                <AbilityConditionHasPermanentStat statidentifier="Mokou_Resurrection" min="1" invert="true"/>
+                <AbilityConditionHasAffliction afflictionidentifier="No_Effects10" invert="true"/>
             </Conditions>
             <Abilities>
                 <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
@@ -77,7 +80,7 @@
         <AbilityGroupInterval Interval="4.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Mokou_Character_Effect"/>
-                <AbilityConditionHasPermanentStat statidentifier="Mokou_Resurrection" min="1"/>
+                <AbilityConditionHasAffliction afflictionidentifier="No_Effects10"/>
             </Conditions>
             <Abilities>
                 <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="-0.1"/>
@@ -85,12 +88,6 @@
                 <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.1"/>
             </Abilities>
         </AbilityGroupInterval>
-
-        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
-            <Abilities>
-                <CharacterAbilityResetPermanentStat statidentifier="Mokou_Resurrection"/>
-            </Abilities>
-        </AbilityGroupEffect>
 
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>

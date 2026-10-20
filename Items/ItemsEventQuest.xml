@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+    <!--事件专用任务物品：集中放在这里，后续新事件的任务物品也加到这个文件-->
+
+    <!--妖梦入组任务：冰镇西瓜（任务物品，不参与商店/制造）-->
+    <Item name="" identifier="Touhou_Youmu_Quest_Watermelon" subcategory="Touhou" category="Misc"
+          tags="smallitem,Touhou_Youmu_Quest_Item" cargocontaineridentifier="metalcrate" scale="0.5"
+          impactsoundtag="impact_soft" hideinmenus="true">
+        <InventoryIcon texture="%ModDir%/Images/Youmu_Items/Watermelon_Icon.png" sourcerect="0,0,64,64" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Youmu_Items/Watermelon_Sprite.png" depth="0.2" sourcerect="0,0,68,80" origin="0.5,0.5"/>
+        <Body radius="30" density="9"/>
+        <Holdable slots="Any,RightHand,LeftHand" aimpos="30,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+    </Item>
+
+    <!--文文/椛联合任务：文文的相机-->
+    <Item name="" identifier="Touhou_Aya_Quest_Camera" subcategory="Touhou" category="Misc"
+          tags="smallitem,Touhou_Aya_Momizi_Quest_Item" cargocontaineridentifier="metalcrate" scale="0.5"
+          impactsoundtag="impact_soft" hideinmenus="true">
+        <InventoryIcon texture="%ModDir%/Images/OtherWeapons/Touhou_Aya_Camera.png" sourcerect="0,0,52,30" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/OtherWeapons/Touhou_Aya_Camera.png" depth="0.2" sourcerect="60,0,30,29" origin="0.5,0.5"/>
+        <Body radius="15" density="5"/>
+        <Pickable slots="Any" msg="ItemMsgPickUpSelect"/>
+    </Item>
+
+    <!--文文/椛联合任务：椛的证件-->
+    <Item name="" identifier="Touhou_Momizi_Quest_IDCard" subcategory="Touhou" category="Misc"
+          tags="smallitem,Touhou_Aya_Momizi_Quest_Item" cargocontaineridentifier="metalcrate" scale="0.5"
+          impactsoundtag="impact_soft" hideinmenus="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Aya_Press_Card.png" sourcerect="0,0,108,108" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Aya_Press_Card.png" depth="0.2" sourcerect="0,0,108,108" origin="0.5,0.5"/>
+        <Body radius="15" density="5"/>
+        <Pickable slots="Any" msg="ItemMsgPickUpSelect"/>
+    </Item>
+
+    <!--文文/椛联合任务：水晶寄染巢。-->
+    <Item name="" identifier="Touhou_Crystal_Parasite_Nest" subcategory="Touhou" category="Misc"
+          tags="smallitem,Touhou_Aya_Momizi_Quest_Item" scale="0.4" impactsoundtag="impact_soft" hideinmenus="true">
+        <InventoryIcon texture="%ModDir%/Images/Materials/Touhou_Crystal_Parasite_Nest.png" sourcerect="0,0,164,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Materials/Touhou_Crystal_Parasite_Nest.png" depth="0.2" sourcerect="0,0,164,200" origin="0.5,0.5"/>
+        <Body radius="90" density="12"/>
+        <Deconstruct time="2.0">
+            <Item identifier="carbon"/>
+        </Deconstruct>
+        <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+            <StatusEffect type="OnPicked" target="This" oneshot="true">
+                <SpawnCharacter speciesname="Touhou_Crystal_Parasite_Crawler" count="1" spread="150"/>
+            </StatusEffect>
+        </Pickable>
+        <ItemContainer capacity="2" hideitems="true" canbeselected="true" msg="ItemMsgInteractSelect">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="smallitem"/>
+            <StatusEffect type="OnSpawn" target="This" delay="0.2" oneshot="true">
+                <SpawnItem identifier="Touhou_Aya_Quest_Camera" spawnposition="ThisInventory" count="1"/>
+                <SpawnItem identifier="Touhou_Momizi_Quest_IDCard" spawnposition="ThisInventory" count="1"/>
+            </StatusEffect>
+        </ItemContainer>
+    </Item>
+
+    <!--沿用原版种袋贴图，不给任务样品加商店或制造入口-->
+    <Item name="" identifier="Touhou_Yuka_Quest_Seed" subcategory="Touhou" category="Misc"
+          tags="smallitem,Touhou_Yuka_Quest_Item" cargocontaineridentifier="metalcrate"
+          scale="0.5" impactsoundtag="impact_soft" hideinmenus="true" maxstacksize="1">
+        <InventoryIcon texture="Content/Items/Gardening/GrowablePlants_Temp.png" sourcerect="841,704,49,65" origin="0.5,0.5"/>
+        <Sprite texture="Content/Items/Gardening/GrowablePlants_Temp.png" sourcerect="841,704,49,65" depth="0.55" origin="0.5,0.5"/>
+        <Body width="45" height="60" density="12"/>
+        <Holdable slots="Any,RightHand,LeftHand" aimpos="30,0" handle1="0,10" msg="ItemMsgPickUpSelect"/>
+    </Item>
+
+    <!--事件与 C# 仍按旧 ID 查找观察记录；保留兼容别名，外观与终端内容同 SEAL 档案-->
+    <Item name="" identifier="Touhou_Patchouli_Observation" subcategory="Touhou" category="Misc"
+          tags="smallitem,Touhou_Patchouli_Quest_Item" scale="1" maxstacksize="1" hideinmenus="true">
+        <Sprite texture="Content/Items/idcard.png" sourcerect="0,0,16,16" origin="0.5,0.5" depth="0.55"/>
+        <InventoryIcon texture="Content/Items/idcard.png" sourcerect="0,0,16,16" origin="0.5,0.5"/>
+        <Body width="16" height="16" density="8"/>
+        <Holdable slots="Any" msg="ItemMsgPickUpSelect"/>
+        <Terminal canbeselected="true" msg="ItemMsgInteractSelect" AllowInGameEditing="false" AutoHideScrollbar="true" readonly="true"
+                  autoscrolltobottom="false" linestartsymbol="" marginmultiplier="1.5" drawhudwhenequipped="true">
+            <GuiFrame relativesize="0.5,0.75" anchor="Center" style="Touhou_SEAL_TH09" hidedragicons="true"/>
+        </Terminal>
+    </Item>
+</Items>
