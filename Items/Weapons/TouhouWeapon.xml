@@ -9263,8 +9263,8 @@
                 <Affliction identifier="Touhou_Maple_Leaf_Revolver_Effect" strength="1.5"/>
             </StatusEffect>
             <RequiredItems items="revolverammo" type="Contained" msg="ItemMsgAmmoRequired"/>
-            <RequiredSkill identifier="weapons" level="60"/>
-            <RequiredSkill identifier="Touhou_Magic" level="80"/>
+            <RequiredSkill identifier="weapons" level="30"/>
+            <RequiredSkill identifier="Touhou_Magic" level="50"/>
         </RangedWeapon>
         <ItemContainer capacity="1" maxstacksize="18" hideitems="false" containedstateindicatorslot="0" containedstateindicatorstyle="bullet"
                        ExtraStackSize="6"
@@ -9290,8 +9290,8 @@
         <Quality>
             <QualityStat stattype="FirepowerMultiplier" value="0.0667"/>
         </Quality>
-        <SkillRequirementHint identifier="weapons" level="60"/>
-        <SkillRequirementHint identifier="Touhou_Magic" level="80"/>
+        <SkillRequirementHint identifier="weapons" level="30"/>
+        <SkillRequirementHint identifier="Touhou_Magic" level="50"/>
     </Item>
 
 
@@ -23104,7 +23104,7 @@
 
     <!--厄运涡轮-->
     <Item name="厄运涡轮" identifier="Touhou_Calamity_Torrent_Ammo" scale="0.2" subcategory="Touhou" category="Weapon" maxstacksize="16"
-          maxstacksizecharacterinventory="3" cargocontaineridentifier="metalcrate" Health="180"
+          maxstacksizecharacterinventory="4" cargocontaineridentifier="metalcrate" Health="180"
           tags="smallitem,Touhou_Magic_Charging04" impactsoundtag="impact_metal_light">
         <PreferredContainer secondary="armcab"/>
         <Price baseprice="200" maxavailable="1" sold="false">
@@ -23158,16 +23158,15 @@
         <Projectile characterusable="false" hitscan="true" removeonhit="true" damagedoors="true">
             <ParticleEmitter particle="UFO_Danmu_Laser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="1,0.1"
                              colormultiplier="255,155,155,255"/>
-            <Attack itemdamage="35" levelwalldamage="20" targetimpulse="2" penetration="0.3" severlimbsprobability="0.4">
+            <Attack itemdamage="20" levelwalldamage="20" targetimpulse="2" penetration="0.3" severlimbsprobability="0.4">
                 <Affliction identifier="lacerations" strength="22"/>
                 <Affliction identifier="blunttrauma" strength="5"/>
                 <Affliction identifier="explosiondamage" strength="5"/>
-                <Affliction identifier="Touhou_Lost_Dream" strength="4"/>
-                <Affliction identifier="Sleepless_Nightmare" strength="4"/>
                 <Affliction identifier="stun" strength="0.1" probability="0.15"/>
             </Attack>
             <StatusEffect type="OnImpact" target="UseTarget" multiplyafflictionsbymaxvitality="true">
-                <Affliction identifier="Touhou_Lost_Dream" strength="1" probability="0.25"/>
+                <Affliction identifier="Touhou_Lost_Dream" strength="2" probability="0.75"/>
+                <Affliction identifier="Sleepless_Nightmare" strength="2" probability="0.75"/>
             </StatusEffect>
             <StatusEffect type="OnImpact" target="This">
                 <ParticleEmitter particle="GlowDot" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350"
@@ -24501,7 +24500,7 @@
             <StatusEffect type="OnUse" target="This" condition="-360">
                 <Conditional condition="gt 7"/>
             </StatusEffect>
-            <StatusEffect type="Always" target="This" condition="100" Interval="0.2" disabledeltatime="true" AllowWhenBroken="true"/>
+            <StatusEffect type="Always" target="This" condition="400" Interval="0.1" AllowWhenBroken="true"/>
             <StatusEffect type="OnSecondaryUse" target="Character" SpeedMultiplier="0.8" setvalue="true"/>
             <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0.6" setvalue="true"/>
             <!-- 跟 BrokenSprite 用同一份耐久百分比，收弓时也能沿原路把手送回去。 -->
@@ -24551,14 +24550,17 @@
                 <Conditional condition="lt 7"/>
             </StatusEffect>
             <RequiredItems items="Touhou_Magic_Metal_Arrow,Touhou_Neon_Spiral_Arrow" type="Contained"/>
-            <RequiredSkill identifier="weapons" level="70"/>
+            <RequiredSkill identifier="Touhou_Magic" level="70"/>
         </RangedWeapon>
         <ItemContainer itempos="0,-4" iteminterval="0,0" drawinventory="true" hideitems="false" capacity="1" maxstacksize="1"
                        containedstateindicatorstyle="spear" containedspritedepths="0.55">
             <Containable items="Touhou_Magic_Metal_Arrow,Touhou_Neon_Spiral_Arrow"/>
         </ItemContainer>
+        <Quality>
+            <QualityStat stattype="FirepowerMultiplier" value="0.05"/>
+        </Quality>
         <aitarget sightrange="500" soundrange="1000" fadeouttime="5"/>
-        <SkillRequirementHint identifier="weapons" level="70"/>
+        <SkillRequirementHint identifier="Touhou_Magic" level="70"/>
     </Item>
 
     <!--霓虹螺旋箭-->
@@ -24618,6 +24620,9 @@
                 <ParticleEmitter particle="StarDanmuBoom" copyentityangle="true" anglemin="105" anglemax="255" particleamount="3" velocitymin="200"
                                  velocitymax="600"
                                  scalemin="0.1" scalemax="0.2"/>
+            </StatusEffect>
+            <StatusEffect type="OnNotContained" target="This" stackable="false" delay="1">
+                <Remove/>
             </StatusEffect>
         </Projectile>
     </Item>
