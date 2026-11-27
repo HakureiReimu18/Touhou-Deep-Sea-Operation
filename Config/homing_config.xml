@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  射弹追踪配置
+
+  作用：让指定的子弹/炮弹会拐弯追人（插件里叫"追踪"）。
+
+  在下面加一行 <Projectile id="子弹的id"/> 就行。
+  改完马上生效，不用重开：控制台执行 homing_reload；homing_list 可以看当前生效了哪些。
+  参数不写就用 <Default> 里那一套，<Default> 没写的用代码默认值。
+
+  <Projectile> 里能写的东西：
+    id / idPrefix   子弹 id。id 精确匹配；idPrefix 写前缀，能匹配多个，取最长的那个
+    mode            追踪方向：velocity = 顺着子弹当前飞行方向拐（默认）；
+                    mouse = 顺着开枪时鼠标瞄准的方向拐
+    range           最远多远之内找目标（游戏单位，100 ≈ 1 米）
+    coneDeg         视野张角（度）：只有在这个角度内的目标才会被盯上
+    steering        拐弯力度，越大转得越急
+    minSpeed/accel  最低飞行速度相关；minSpeed = 0 表示不限制
+    acquireInterval 每隔多久重新找一次目标（秒）
+    lockOn          true = 盯上就不换目标；false = 每次重找都可能换
+    maxLifetime     最多追多少秒（秒），防止卡在墙里的子弹一直占着名额
+    armDist         出膛后飞过这么远才开始追踪（防止贴脸敌人被瞬间锁死）；0 = 立刻追踪
+    armTime         到时间就强制开始追踪（防止子弹卡住永远不追踪），和 armDist 谁先满足听谁的
+    releaseDist     离目标这么近就"放走"：不再拐弯，靠惯性打过去（游戏单位，100 ≈ 1 米）
+    passHitDist     补伤距离：见下面的说明
+    trackInsideSub  true = 可以追踪潜艇里的目标（默认）；false = 不追艇内的目标——
+                    防止登船敌人/跑进艇里的怪把追踪弹"勾"回来撞自己船体。
+                    判的是目标是否真进了潜艇舱室：在艇壳外扒着、在水里游的怪不算，照常追
+
+  文件顶上的开关：enabled 总开关；maxActive 同时最多追几发；scansPerFrame 每帧最多扫描几个目标。
+
+  想看性能：把插件代码里 HomingProfiler.Enabled 改成 true（CSharp/Shared/Combat/Homing/HomingProjectiles.cs 文件末尾的
+    HomingProfiler 类），每 5 秒控制台会给一条 [perf] 汇总：tick 平均/峰值耗时、当前追踪几发、
+    周期内扫描了几次角色表。平时这个开关关闭，追踪系统不产生任何性能日志。
+
+  关于"穿身补伤"：
+    子弹如果直接从敌人身上穿过去了、引擎却没判定命中（速度太快时会发生），
+    就按正常命中的伤害补一次，然后把子弹删掉。补的伤害和正常命中完全一样
+    （包括爆炸、弹片、音效那些效果）。引擎已经判定命中过的不会再补，所以不会打出双倍伤害；
+    真的打偏了（最近距离比 passHitDist 还远）也不会补。
+    补的时候会先把子弹挪回敌人表面再爆炸/生成弹片——引擎正常命中就发生在表面，
+    不挪回去的话弹片会生成在敌人身体里，出生就撞没（之前"溅射子弹瞬间消失"就是这个原因）。
+
+  注意：君王的 Touhou_Monarch_Round01/02 不要写在这里——它的追踪已经内置在插件里，
+        再登记一次会变成双倍转向。原来的 Lua 版也已停止加载。
+-->
+<HomingConfig enabled="true" maxActive="128" scansPerFrame="8">
+  <Default range="2000" coneDeg="45" mode="velocity" steering="5"
+           minSpeed="0" accel="0.25" acquireInterval="0.2" lockOn="true" maxLifetime="8"
+           armDist="100" armTime="0.2" releaseDist="300" passHitDist="100"/>
+
+  <!-- 示例（把 id 换成你自己的、去掉注释就生效）：
+  <Projectile id="coilgunbolt" coneDeg="20" steering="3"/>
+  <Projectile idPrefix="railgun" coneDeg="15"/>
+  -->
+  <!--炮塔-->
+  <Projectile id="Touhou_Silent_Selene_Bolt" range="5000" steering="6" armDist="500" trackInsideSub="false"/>
+  <Projectile id="Touhou_Royal_Flare_Bolt" range="5000" steering="6" armDist="500" armTime="0.3" trackInsideSub="false"/>
+  <Projectile id="Touhou_Phoenix_Wings_Bolt" range="5000" coneDeg="60" steering="6" armDist="300" armTime="0.2" trackInsideSub="false"/>
+  <Projectile id="Touhou_Nue_Danmaku_Chimera_Bolt" range="3000" steering="6" armDist="300" armTime="0.1" trackInsideSub="false"/>
+  <Projectile id="Touhou_Sword_Qi" coneDeg="60" range="5000" steering="9" trackInsideSub="false"/>
+  <Projectile id="Touhou_Yin_Yang_Spirit_Orb" range="5000" steering="7" armDist="500" armTime="0.1" trackInsideSub="false" />
+  <Projectile id="Touhou_Glass_Railgun" range="4000" steering="6" armDist="300" armTime="0.1" trackInsideSub="false" />
+  
+  <!--手持武器-->
+  <Projectile id="Touhou_Homing_Amulet_Bullet" coneDeg="60" steering="6" maxLifetime="3"/>
+  <Projectile id="Touhou_Cyber_Homing_Amulet_Bolt" coneDeg="60" steering="6" maxLifetime="3"/>
+  <Projectile id="Touhou_Onmyo_Ball_Bullet" mode="mouse" coneDeg="30" steering="6" maxLifetime="3"/>
+  <Projectile id="Touhou_Aya_Maple_Leaves_Bolt" mode="mouse" coneDeg="30" steering="6" maxLifetime="3"/>
+  <Projectile id="Touhou_Elements_Yang_Bolt" coneDeg="30" />
+  <Projectile id="Touhou_Elements_Yin_Bolt" coneDeg="30" />
+  <Projectile id="Touhou_Perfect_Snowflake_Bolt01" maxLifetime="3" />
+  <Projectile id="Touhou_Perfect_Snowflake_Bolt02" maxLifetime="3" />
+  <Projectile id="Touhou_Sakuya_Knife_Iron_Bullet" coneDeg="30" maxLifetime="3" />
+  <Projectile id="Touhou_Sakuya_Knife_Ether_Bullet" coneDeg="30" maxLifetime="3" />
+  <Projectile id="Touhou_Yukari_Folding_Fan_Bullet" coneDeg="30" maxLifetime="3" />
+  <Projectile id="Touhou_Gungnier_Spear" coneDeg="30" maxLifetime="3" />
+  <Projectile id="Touhou_Rippling_Bolt" coneDeg="30" />
+  <Projectile id="Touhou_Stellar_Staff_Bullet01" mode="mouse" />
+  <Projectile id="Touhou_Stellar_Staff_Bullet02" mode="mouse" />
+  <Projectile id="Touhou_Stellar_Staff_Bullet03" mode="mouse" />
+  <Projectile id="Touhou_Gungnier_Bolt" acquireInterval="0.1" maxLifetime="5" />
+</HomingConfig>

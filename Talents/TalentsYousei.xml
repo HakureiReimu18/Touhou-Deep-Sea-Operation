@@ -17,13 +17,13 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--寺子屋进修 增加50%的技能获取速度，移动速度增加5%。-->
+    <!--寺子屋进修 增加30%的技能获取速度，移动速度增加5%。-->
     <Talent identifier="Talents_Yousei_Primary02">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Talents_Yousei_Primary02"/>
         <AbilityGroupInterval>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="SkillGainSpeed" value="0.50"/>
+                <CharacterAbilityModifyStat stattype="SkillGainSpeed" value="0.30"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="None">
@@ -64,13 +64,13 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--白日梦 增加10%最大生命值。生命值高于50%时，修复速度增加25%，且巡回完成任务后额外获得妖精糖果（蜜桃味）-->
+    <!--白日梦 增加5%最大生命值。生命值高于50%时，修复速度增加25%，且巡回完成任务后额外获得妖精糖果（蜜桃味）-->
     <Talent identifier="Talents_Yousei_Primary04">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Production.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Talents_Yousei_Primary04"/>
         <AbilityGroupEffect abilityeffecttype="None">
             <Abilities>
-                <CharacterAbilityGiveStat stattype="MaximumHealthMultiplier" value="0.1"/>
+                <CharacterAbilityGiveStat stattype="MaximumHealthMultiplier" value="0.05"/>
             </Abilities>
         </AbilityGroupEffect>
         <AbilityGroupInterval interval="4.9">
@@ -104,22 +104,19 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--自然躲避 所在潜艇遭到攻击后，会让自己在6秒内提高10%的物理伤害抗性和10%的移动速度。-->
+    <!--自然躲避 受到来自友军造成的伤害降低15%-->
     <Talent identifier="Talents_Yousei_Primary06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Defense.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Talents_Yousei_Primary06"/>
-        <AbilityGroupEffect abilityeffecttype="AfterSubmarineAttacked">
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
             <Conditions>
-                <AbilityConditionEvasiveManeuvers/>
+                <AbilityConditionAttackData weapontype="Any"/>
+                <AbilityConditionAttacker>
+                    <Conditional TeamID="eq 1"/>
+                </AbilityConditionAttacker>
             </Conditions>
             <Abilities>
-                <CharacterAbilityApplyStatusEffects>
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="This" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
-                            <Affliction identifier="Talents_Yousei_Primary06_Effect" amount="1.0"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffects>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.15"/>
             </Abilities>
         </AbilityGroupEffect>
     </Talent>
@@ -147,7 +144,7 @@
         <AddedRecipe itemidentifier="Touhou_Candy_Cannon"/>
     </Talent>
 
-    <!--小小异变 每次巡回完成任务，都会获得异变能量，异变能量能提供最多10%的攻击速度和攻击伤害加成。解锁配方：异变糖果-->
+    <!--小小异变 每次巡回完成任务，都会获得异变能量，异变能量能提供最多10%的烧伤抗性和最大生命值加成。解锁配方：异变糖果-->
     <Talent identifier="Talents_Yousei_Primary08">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Talents_Yousei_Primary08"/>
@@ -165,115 +162,119 @@
         <AddedRecipe itemidentifier="Touhou_Mutation_Candy"/>
     </Talent>
 
-    <!--自然生长 技能水平两两取均值，根据平均值的8%获得对应加成：驾驶水平+武器操作：最大生命值；机械水平+电器工程：修理速度；医疗水平+魔法能力：攻击伤害。最多20%-->
+    <!--自然生长 技能水平两两取均值，根据平均值的10%获得对应加成：驾驶水平+武器操作：最大生命值；机械水平+电器工程：修理速度；医疗水平+魔法能力：攻击伤害。最多15%-->
     <Talent identifier="Talents_Yousei_Primary09">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Talents_Yousei_Primary09"/>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="helm" minvalue="250" invert="true"/>
+                <AbilityConditionHasSkill skillidentifier="helm" minvalue="150" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStatToSkill stattype="MaximumHealthMultiplier" maxvalue="0.04" skillidentifier="helm"/>
+                <CharacterAbilityModifyStatToSkill stattype="MaximumHealthMultiplier" maxvalue="0.05" skillidentifier="helm"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="helm" minvalue="250" />
+                <AbilityConditionHasSkill skillidentifier="helm" minvalue="150" />
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.075"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="weapons" minvalue="250" invert="true"/>
+                <AbilityConditionHasSkill skillidentifier="weapons" minvalue="150" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStatToSkill stattype="MaximumHealthMultiplier" maxvalue="0.04" skillidentifier="weapons"/>
+                <CharacterAbilityModifyStatToSkill stattype="MaximumHealthMultiplier" maxvalue="0.05" skillidentifier="weapons"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="weapons" minvalue="250" />
+                <AbilityConditionHasSkill skillidentifier="weapons" minvalue="150" />
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.075"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="mechanical" minvalue="250" invert="true"/>
+                <AbilityConditionHasSkill skillidentifier="mechanical" minvalue="150" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStatToSkill stattype="RepairSpeed" maxvalue="0.04" skillidentifier="mechanical"/>
+                <CharacterAbilityModifyStatToSkill stattype="RepairSpeed" maxvalue="0.05" skillidentifier="mechanical"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="mechanical" minvalue="250" />
+                <AbilityConditionHasSkill skillidentifier="mechanical" minvalue="150" />
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="RepairSpeed" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="RepairSpeed" value="0.075"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="electrical" minvalue="250" invert="true"/>
+                <AbilityConditionHasSkill skillidentifier="electrical" minvalue="150" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStatToSkill stattype="RepairSpeed" maxvalue="0.04" skillidentifier="electrical"/>
+                <CharacterAbilityModifyStatToSkill stattype="RepairSpeed" maxvalue="0.05" skillidentifier="electrical"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="electrical" minvalue="250" />
+                <AbilityConditionHasSkill skillidentifier="electrical" minvalue="150" />
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="RepairSpeed" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="RepairSpeed" value="0.075"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="medical" minvalue="250" invert="true"/>
+                <AbilityConditionHasSkill skillidentifier="medical" minvalue="150" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStatToSkill stattype="RangedAttackMultiplier" maxvalue="0.04" skillidentifier="medical"/>
-                <CharacterAbilityModifyStatToSkill stattype="MeleeAttackMultiplier" maxvalue="0.04" skillidentifier="medical"/>
+                <CharacterAbilityModifyStatToSkill stattype="RangedAttackMultiplier" maxvalue="0.05" skillidentifier="medical"/>
+                <CharacterAbilityModifyStatToSkill stattype="MeleeAttackMultiplier" maxvalue="0.05" skillidentifier="medical"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="medical" minvalue="250" />
+                <AbilityConditionHasSkill skillidentifier="medical" minvalue="150" />
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
-                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.075"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.075"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="250" invert="true"/>
+                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="150" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStatToSkill stattype="RangedAttackMultiplier" maxvalue="0.04" skillidentifier="Touhou_Magic"/>
-                <CharacterAbilityModifyStatToSkill stattype="MeleeAttackMultiplier" maxvalue="0.04" skillidentifier="Touhou_Magic"/>
+                <CharacterAbilityModifyStatToSkill stattype="RangedAttackMultiplier" maxvalue="0.05" skillidentifier="Touhou_Magic"/>
+                <CharacterAbilityModifyStatToSkill stattype="MeleeAttackMultiplier" maxvalue="0.05" skillidentifier="Touhou_Magic"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="30.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="250" />
+                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="150" />
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
-                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.075"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.075"/>
             </Abilities>
         </AbilityGroupInterval>
     </Talent>
 
     <!--鹑居鷇食-->
 
-    <!--糖果乐事 巡回结束完成任意任务，获得妖精糖果（柚子味），在医疗界面使用不同的糖果可以获得不同的额外增益：苹果味：极速；蜜桃味：最大生命值提升；柠檬味:近战攻击速度；柚子味：攻击伤害。-->
+    <!--糖果乐事 巡回结束完成任意任务，获得妖精糖果（柚子味），在医疗界面使用不同的糖果可以获得不同的额外增益：
+    苹果味：150点极速；
+    蜜桃味：最大生命值+5%；
+    柠檬味：近战攻击速度+5%；
+    柚子味：物理伤害和debuff抗性+5%。-->
     <Talent identifier="Touhou_Candy_Fun">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Production.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Candy_Fun"/>
@@ -317,17 +318,16 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--紧急避险 如果附近有超过3只敌对生物且自身血量低于50%，移动速度增加20%，眩晕抗性提高15%-->
+    <!--紧急避险 血量低于50%时，移动速度提高20%，眩晕抗性提高10%-->
     <Talent identifier="Touhou_Emergency_Avoidance">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Survivable.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Emergency_Avoidance"/>
-        <AbilityGroupInterval interval="4.9">
+        <AbilityGroupInterval interval="2.9">
             <Conditions>
-                <AbilityConditionNearbyCharacterCount distance="1000" targettypes="Enemy,Alive" count="4"/>
                 <AbilityConditionAboveVitality vitalitypercentage="0.5" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.85"/>
+                <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.9"/>
                 <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.2"/>
             </Abilities>
         </AbilityGroupInterval>
@@ -473,7 +473,7 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--异变幕后 每次击杀生物都有50%概率为自己增加2点异变能量，当异变能量大于10时，获得额外50%技能获取速度；异变能量大于20时，获得20%的烧伤抗性和眩晕抗性。-->
+    <!--异变幕后 每次击杀生物都有50%概率为自己增加2点异变能量，当异变能量大于10时，获得额外50%技能获取速度；异变能量大于20时，获得15%的烧伤抗性和眩晕抗性。-->
     <Talent identifier="Behind_The_Mutation">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Behind_The_Mutation"/>
@@ -523,8 +523,8 @@
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yousei_Power" minimumPercentage="0.2"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.8"/>
-                <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.8"/>
+                <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.85"/>
+                <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.85"/>
 <!--                <CharacterAbilityApplyStatusEffects>
                     <StatusEffects>
                         <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
@@ -559,7 +559,7 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--妖精大战争 异变能量大于40%时，提高10%的攻击伤害，减少10%受到的物理伤害，提高10%技能水平。解锁配方：冰之勇者剑，地狱火炬，三妖精的三重大弩炮-->
+    <!--妖精大战争 异变能量大于40%时，提高10%的攻击伤害，增加10%物理伤害抗性。解锁配方：冰之勇者剑，地狱火炬，三妖精的三重大弩炮，花讯使者-->
     <Talent identifier="Eastern_And_Little_Nature_Deity">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Eastern_And_Little_Nature_Deity"/>
@@ -568,13 +568,8 @@
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yousei_Power" minimumPercentage="0.4"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityApplyStatusEffects>
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
-                            <Affliction identifier="Eastern_And_Little_Nature_Deity_Effect" amount="1" setvalue="true"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffects>
+                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.1"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="4.9">
@@ -587,7 +582,7 @@
         </AbilityGroupInterval>
         <AddedRecipe itemidentifier="Touhou_Baka_Sword"/>
         <AddedRecipe itemidentifier="Touhou_Hellfire_Torch"/>
-        <AddedRecipe itemidentifier="Three_Fairies_Triple_Heavy_Crossbows"/>
+        <AddedRecipe itemidentifier="Touhou_Three_Fairies_Triple_Heavy_Crossbows"/>
         <AddedRecipe itemidentifier="Touhou_Bloom_Herald"/>
         <AddedRecipe itemidentifier="Touhou_Bloom_Herald_Ammo"/>
     </Talent>
@@ -611,26 +606,29 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--自学成才 每个巡回完成任意任务，可以获得一块以太层金属，若无人死亡，还将额外获得10%的经验-->
+    <!--自学成才 技能获取速度增加30%，技能水平增加10%-->
     <Talent identifier="Touhou_Self_Made">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Production.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Self_Made"/>
-        <AbilityGroupEffect abilityeffecttype="OnAnyMissionCompleted">
+        <AbilityGroupInterval interval="2.9">
             <Abilities>
-                <CharacterAbilityPutItem itemidentifier="Touhou_Base_Metal" amount="1"/>
+                <CharacterAbilityModifyStat stattype="SkillGainSpeed" value="0.3"/>
             </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupEffect abilityeffecttype="OnGainMissionExperience">
-            <Conditions>
-                <AbilityConditionNoCrewDied assistantsdontcount="false"/>
-            </Conditions>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="30.0">
             <Abilities>
-                <CharacterAbilityModifyValue multiplyvalue="1.1"/>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Self_Made_Effect" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
             </Abilities>
-        </AbilityGroupEffect>
+        </AbilityGroupInterval>
     </Talent>
 
-    <!--安静乖巧 增加15%的修理速度和10%最大生命值，这个加成对船上的魔法使也生效-->
+    <!--安静乖巧 增加15%的修理速度和5%最大生命值，这个加成对船上的魔法使也生效-->
     <Talent identifier="Quiet_And_Well_Behaved">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Support.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Quiet_And_Well_Behaved"/>
@@ -654,24 +652,19 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--活力四射 与船上的魔法使在同一个房间里时，不会因为伤痛而死亡-->
+    <!--活力四射 自己每拥有1%最大生命值加成，就增加0.4%攻击伤害，最多10%-->
     <Talent identifier="Touhou_Vibrant">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Survivable.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Vibrant"/>
-        <AbilityGroupInterval interval="9.9">
+        <AbilityGroupInterval interval="5">
             <Abilities>
-                <CharacterAbilityApplyStatusEffectsToAllies allowself="true" jobs="Magician" insameroom="true">
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
-                            <Affliction identifier="Touhou_Vibrant_Effect" amount="1.0"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffectsToAllies>
+                <CharacterAbilityModifyStatToStat stattype="RangedAttackMultiplier" sourcestats="MaximumHealthMultiplier" multiplier="0.4" maxvalue="0.1"/>
+                <CharacterAbilityModifyStatToStat stattype="MeleeAttackMultiplier" sourcestats="MaximumHealthMultiplier" multiplier="0.4" maxvalue="0.1"/>
             </Abilities>
         </AbilityGroupInterval>
     </Talent>
 
-    <!--寺子屋深造 加工台、解构仪的使用速度增加50%，药物制造的速度增加50%-->
+    <!--寺子屋深造 加工台、解构仪的使用速度和药物制作增加50%。每拥有1%攻击伤害加成，就增加0.5%最大生命值，最多15%-->
     <Talent identifier="Touhou_Further_Study">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Further_Study"/>
@@ -686,6 +679,12 @@
                 <CharacterAbilityGivePermanentStat statidentifier="medical" stattype="FabricationSpeed" value="0.5" setvalue="true"/>
             </Abilities>
         </AbilityGroupEffect>
+        <AbilityGroupInterval interval="5">
+            <Abilities>
+                <CharacterAbilityModifyStatToStat stattype="MaximumHealthMultiplier" sourcestats="MeleeAttackMultiplier" multiplier="0.25" maxvalue="0.075"/>
+                <CharacterAbilityModifyStatToStat stattype="MaximumHealthMultiplier" sourcestats="RangedAttackMultiplier" multiplier="0.25" maxvalue="0.075"/>
+            </Abilities>
+        </AbilityGroupInterval>
     </Talent>
 
     <!--自然之子 每个巡回额外获得每种糖果各一个，异变能量大于60时，免疫水压。解锁配方：糖果精华。糖果精华允许妖精职业获得魔法使五个天赋（包含三个最终天赋）的弱化版。-->
@@ -781,7 +780,7 @@
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.MEID_Unlocked_Yousei"/>
         <AddedRecipe itemidentifier="Touhou_MEID"/>
-        <AddedRecipe itemidentifier="Power_Point"/>
+        <AddedRecipe itemidentifier="Touhou_Power_Point"/>
     </Talent>
 
     <!--宴会 每次巡回结束后，如果没有人死亡，则恢复所有人些许的物理伤害、烧伤、出血、失血和死神之税-->

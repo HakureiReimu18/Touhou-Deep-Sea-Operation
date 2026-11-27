@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+    <!-- 骰子对决牌桌。identifier 已从 Touhou_Pinball_Table 迁移为 Touhou_Dice_Table，旧存档里的旧桌会失效。
+         贴图先借用融合台，等美术有了换 Sprite / InventoryIcon 两行即可。 -->
+    <Item name="骰子对决" identifier="Touhou_Dice_Table" tags="Touhou_Dice,donttakeitems,dontsellitems" subcategory="Touhou" category="Machine" scale="0.3" indestructible="true"
+          GrabWhenSelected="false" isshootable="true">
+        <Price baseprice="300">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.1" sold="true" maxavailable="1"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="steel" amount="2"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="fabricator" requiredtime="10">
+            <RequiredSkill identifier="mechanical" level="10"/>
+            <RequiredItem identifier="steel" amount="2"/>
+            <RequiredItem identifier="fpgacircuit"/>
+        </Fabricate>
+        <Body width="480" height="384" density="10"/>
+        <!-- 左键开桌游，E 走原生拆卸，免得点开时把桌子拿起来。 -->
+        <Holdable canbeselected="false" selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true"
+                  aimable="false">
+            <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
+        </Holdable>
+        <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="256,960,64,64" origin="0.5,0.45"/>
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_MiniGames.png" depth="0.8" sourcerect="0,0,480,384" origin="0.5,0.5"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_MiniGames.png" sourcerect="0,0,480,384" origin="0.5,0.5"/>
+        <LightComponent range="80.0" lightcolor="255,200,120,255" powerconsumption="0" IsOn="false" castshadows="false" alphablend="false" allowingameediting="false"
+                        canbeselected="false"/>
+        <!-- 棋盘、回合和联机由 DiceTable 组件管理。 -->
+        <TouhouDiceTable canbeselected="true" selectkey="Select"/>
+    </Item>
+</Items>

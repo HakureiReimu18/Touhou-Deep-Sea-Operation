@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  以太回收机配方表（纯 C# 版，逻辑见 CSharp/Shared/Recycler/RecyclerComponent.cs）
+
+  改平衡只动这个文件，不用重编译、不用碰 Lua。
+  等级 tag → 产出：入料栏里带 tag 的武器，每件按 amount 还原成产出物。
+
+  属性说明：
+    catalystCostPerItem  每件武器消耗的催化耐久（元素瓶满耐久 100 → 100 件/瓶）
+    secondsPerItem       每件处理时间（秒），总时长 = 件数 × 该值，最后夹到 [minSeconds, maxSeconds]
+    minSeconds           处理时长下限
+    maxSeconds           处理时长上限
+-->
+<EtherRecycler catalystCostPerItem="1" secondsPerItem="0.5" minSeconds="0.5" maxSeconds="60">
+  <!-- 同一条 tag 出现在多条配方里时，先到先得（与旧 Lua 版行为一致） -->
+  <Recipe tag="Touhou_Weapon_Level01" output="Touhou_Byproduct_Alchemical" amount="2" />
+  <Recipe tag="Touhou_Weapon_Level02" output="Touhou_Base_Metal" amount="1" />
+  <Recipe tag="Touhou_Weapon_Level03" output="Touhou_Base_Metal" amount="2" />
+  <Recipe tag="Touhou_Weapon_Level04" output="Touhou_Base_Metal" amount="4" />
+  <Recipe tag="Touhou_Weapon_Level05" output="Touhou_Base_Metal" amount="16" />
+</EtherRecycler>

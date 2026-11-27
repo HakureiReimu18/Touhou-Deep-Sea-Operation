@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Character SpeciesName="Touhou_Monster_Yuyuko" DisplayName="幽幽子·亡灵蝶" Group="Touhou_Monster" Humanoid="False" HasInfo="False" CanInteract="False" CanClimb="False"
+           NeedsAir="False" NeedsWater="False" UseHumanAI="False" CanSpeak="False" CanEat="False" ShowHealthBar="True" UseBossHealthBar="True" Noise="100" Visibility="100"
+           BleedParticleMultiplier="0" UsePathFinding="True" DistantSonarRange="40000" DisableDistance="25000" AITurretPriority="5" AISlowTurretPriority="5">
+    <ragdolls/>
+    <animations/>
+    <health Vitality="6000" DoesBleed="False" CrushDepth="Infinity" UseHealthWindow="False" ConstantHealthRegeneration="0" StunImmunity="True" PoisonImmunity="True"
+            ApplyMovementPenalties="False" DieFromBeheading="False" ApplyAfflictionColors="False"/>
+    <StatusEffect type="OnActive" target="Character" interval="2" setvalue="true" multiplyafflictionsbymaxvitality="true">
+        <Conditional IsDead="false"/>
+        <Affliction identifier="Touhou_Yuyuko_DebuffResistance" strength="1"/>
+    </StatusEffect>
+    <StatusEffect type="OnActive" target="Character" interval="0.5" setvalue="true" multiplyafflictionsbymaxvitality="true" conditionalcomparison="And">
+        <Conditional IsDead="false" HealthPercentage="lte 25"/>
+        <Affliction identifier="Touhou_Yuyuko_LowHealthResistance" strength="1"/>
+    </StatusEffect>
+    <StatusEffect type="OnActive" target="Character" interval="0.5" disabledeltatime="true" conditionalcomparison="And">
+        <Conditional IsDead="false" HealthPercentage="gt 25"/>
+        <ReduceAffliction identifier="Touhou_Yuyuko_LowHealthResistance" amount="1"/>
+    </StatusEffect>
+    <StatusEffect type="OnActive" target="This">
+        <Conditional IsDead="false"/>
+        <Sound file="%ModDir%/Sounds/BGM/Touhou_Boss_Fight_Yuyuko_Part1.ogg" loop="true" range="36000" dontmuffle="true" volume="1.0" stream="true" mutebackgroundmusic="true"/>
+    </StatusEffect>
+    <!-- 一阶段一受伤就把任务状态压到 -1。MonsterMission 只在状态 0 时自动判定，
+         压住以后一阶段死亡不会顶掉后两阶段（照封兽鵺那套）。 -->
+    <StatusEffect type="OnDamaged" target="This" oneshot="true">
+        <TriggerEvent identifier="Touhou_Yuyuko_Phase2_Mission_Armed"/>
+    </StatusEffect>
+    <StatusEffect type="OnActive" target="This" oneshot="true">
+        <Conditional HealthPercentage="lte 99"/>
+        <TriggerEvent identifier="Touhou_Yuyuko_Phase2_Mission_Armed"/>
+    </StatusEffect>
+    <!-- 下一只生出来再清旧身体，换阶段不留重叠尸体。 -->
+    <StatusEffect type="OnDeath" target="This" allowwhenbroken="true">
+        <TriggerEvent identifier="Touhou_Yuyuko_Phase2_Mission_Armed"/>
+        <SpawnCharacter speciesname="Touhou_Monster_Yuyuko_Phase2" spawnposition="This" count="1" spread="0" removepreviouscharacter="true" inheritteam="true" inheriteventtags="true"/>
+        <ParticleEmitter particle="Touhou_Yuyuko_Petal" particleamount="50" particlespersecond="0" anglemin="0" anglemax="360" velocitymin="100" velocitymax="450"/>
+    </StatusEffect>
+    <ai CombatStrength="10000" Sight="20" Hearing="20" MaxPerceptionDistance="18000" FleeHealthThreshold="0" AttackWhenProvoked="True" AvoidGunfire="False" TargetOuterWalls="True"
+        RandomAttack="False" CanOpenDoors="False" UsePathFindingToGetInside="False" AvoidAbyss="False" StayInAbyss="False" StartAggression="0" MaxAggression="20"
+        AggressionCumulation="10">
+        <!-- 沿用鵺的分工：艇外别追艇内船员，围船走 room/sonar 的环绕。 -->
+        <target Tag="provocative" State="Attack" Priority="100" ReactDistance="0" AttackDistance="0" Timer="0" IgnoreContained="False" IgnoreInside="False" IgnoreOutside="False" IgnoreTargetInside="False" IgnoreTargetOutside="False" IgnoreIfNotInSameSub="True" IgnoreIncapacitated="False" Threshold="0" ThresholdMin="-1" ThresholdMax="-1" PerceptionDistanceMultiplier="1" MaxPerceptionDistance="-1" Offset="0,0" AttackPattern="Straight" PrioritizeSubCenter="False" SweepDistance="0" SweepStrength="10" SweepSpeed="1" CircleStartDistance="5000" IgnoreTargetSize="False" CircleRotationSpeed="1" DynamicCircleRotationSpeed="False" CircleRandomRotationFactor="0" CircleStrikeDistanceMultiplier="5" CircleMaxRandomOffset="0" />
+        <target Tag="weaker" State="Attack" Priority="100" ReactDistance="0" AttackDistance="0" Timer="0" IgnoreContained="False" IgnoreInside="False" IgnoreOutside="False" IgnoreTargetInside="False" IgnoreTargetOutside="False" IgnoreIfNotInSameSub="True" IgnoreIncapacitated="True" Threshold="0" ThresholdMin="-1" ThresholdMax="-1" PerceptionDistanceMultiplier="1" MaxPerceptionDistance="-1" Offset="0,0" AttackPattern="Straight" PrioritizeSubCenter="False" SweepDistance="0" SweepStrength="10" SweepSpeed="1" CircleStartDistance="5000" IgnoreTargetSize="False" CircleRotationSpeed="1" DynamicCircleRotationSpeed="False" CircleRandomRotationFactor="0" CircleStrikeDistanceMultiplier="5" CircleMaxRandomOffset="0" />
+
+        <target Tag="human" State="Attack" Priority="400" IgnoreIfNotInSameSub="False" IgnoreIncapacitated="True" AttackPattern="Straight"/>
+        <target Tag="room" State="Attack" Priority="80" AttackPattern="Straight" CircleStartDistance="5000" CircleRotationSpeed="1" CircleStrikeDistanceMultiplier="5"
+                CircleMaxRandomOffset="50"/>
+        <target Tag="sonar" State="Attack" Priority="40" AttackPattern="Straight" CircleStartDistance="5000" CircleRotationSpeed="1" CircleStrikeDistanceMultiplier="5"
+                CircleMaxRandomOffset="50"/>
+        <target Tag="terminalcell" State="Idle" Priority="10" ReactDistance="0" AttackDistance="0" Timer="0" IgnoreContained="False" IgnoreInside="False" IgnoreOutside="False" IgnoreTargetInside="False" IgnoreTargetOutside="False" IgnoreIfNotInSameSub="False" IgnoreIncapacitated="False" Threshold="0" ThresholdMin="-1" ThresholdMax="-1" PerceptionDistanceMultiplier="1" MaxPerceptionDistance="-1" Offset="0,0" AttackPattern="Straight" PrioritizeSubCenter="False" SweepDistance="0" SweepStrength="10" SweepSpeed="1" CircleStartDistance="5000" IgnoreTargetSize="False" CircleRotationSpeed="1" DynamicCircleRotationSpeed="False" CircleRandomRotationFactor="0" CircleStrikeDistanceMultiplier="5" CircleMaxRandomOffset="0" />
+        <target Tag="leucocyte" State="Idle" Priority="10" ReactDistance="0" AttackDistance="0" Timer="0" IgnoreContained="False" IgnoreInside="False" IgnoreOutside="False" IgnoreTargetInside="False" IgnoreTargetOutside="False" IgnoreIfNotInSameSub="False" IgnoreIncapacitated="False" Threshold="0" ThresholdMin="-1" ThresholdMax="-1" PerceptionDistanceMultiplier="1" MaxPerceptionDistance="-1" Offset="0,0" AttackPattern="Straight" PrioritizeSubCenter="False" SweepDistance="0" SweepStrength="10" SweepSpeed="1" CircleStartDistance="5000" IgnoreTargetSize="False" CircleRotationSpeed="1" DynamicCircleRotationSpeed="False" CircleRandomRotationFactor="0" CircleStrikeDistanceMultiplier="5" CircleMaxRandomOffset="0" />
+
+    </ai>
+</Character>

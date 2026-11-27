@@ -738,6 +738,12 @@
     <Talent identifier="Touhou_Youling_Wangling03">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Indirect_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Youling_Wangling03"/>
+    </Talent>
+
+    <!--妖梦-->
+    <Talent identifier="Yokai_Youling_Wangling03_Youmu">
+        <Icon texture="%ModDir%/Images/Talents/YoumuTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling03_Youmu"/>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionAttackData weapontype="Turret" invert="true"/>
@@ -771,7 +777,6 @@
                 <CharacterAbilityModifyAttackData addedpenetration="0.04"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--妖梦-->
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Youmu_Character_Effect"/>
@@ -797,7 +802,45 @@
                 <CharacterAbilityGiveAffliction affliction="slow" strength="10"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--幽幽子-->
+    </Talent>
+
+    <!--幽幽子-->
+    <Talent identifier="Yokai_Youling_Wangling03_Yuyuko">
+        <Icon texture="%ModDir%/Images/Talents/YuyukoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling03_Yuyuko"/>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="Turret" invert="true"/>
+                <AbilityConditionCharacter targettype="Enemy">
+                    <Conditional HealthPercentage="gte 0"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addedpenetration="0.03"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="Turret" invert="true"/>
+                <AbilityConditionCharacter targettype="Enemy">
+                    <Conditional HealthPercentage="gte 30"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addedpenetration="0.03"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="Turret" invert="true"/>
+                <AbilityConditionCharacter targettype="Enemy">
+                    <Conditional HealthPercentage="gte 60"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addedpenetration="0.04"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval Interval="5.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuyuko_Character_Effect"/>
@@ -827,22 +870,12 @@
     <Talent identifier="Touhou_Youling_Wangling04">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Defense.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Youling_Wangling04"/>
-        <!--受击触发（原来每 30 秒判一次、buff 只 5 秒，覆盖率约 17%）：挨打时血量 <30% 就给自己挂上，然后进 30 秒 CD。旧写法留档：
-        <AbilityGroupInterval interval="30">
-            <Conditions>
-                <AbilityConditionAboveVitality vitalitypercentage="0.3" Invert="true"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityApplyStatusEffects>
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
-                            <Affliction identifier="Touhou_Youling_Wangling04_Effect" strength="10.0"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffects>
-            </Abilities>
-        </AbilityGroupInterval>
-        -->
+    </Talent>
+
+    <!--妖梦-->
+    <Talent identifier="Yokai_Youling_Wangling04_Youmu">
+        <Icon texture="%ModDir%/Images/Talents/YoumuTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling04_Youmu"/>
         <AbilityGroupEffect abilityeffecttype="OnAttacked">
             <Conditions>
                 <AbilityConditionAboveVitality invert="true" vitalitypercentage="0.3"/>
@@ -866,7 +899,26 @@
                 <CharacterAbilityModifyStat stattype="WeaponsSkillBonus" value="20"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--幽幽子-->
+    </Talent>
+
+    <!--幽幽子-->
+    <Talent identifier="Yokai_Youling_Wangling04_Yuyuko">
+        <Icon texture="%ModDir%/Images/Talents/YuyukoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling04_Yuyuko"/>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionAboveVitality invert="true" vitalitypercentage="0.3"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityHitAffliction cooldown="30">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="This" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Youling_Wangling04_Effect" strength="10.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityHitAffliction>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval interval="5">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuyuko_Character_Effect"/>
@@ -883,6 +935,12 @@
     <Talent identifier="Touhou_Youling_Wangling05">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Defense.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Youling_Wangling05"/>
+    </Talent>
+
+    <!--妖梦-->
+    <Talent identifier="Yokai_Youling_Wangling05_Youmu">
+        <Icon texture="%ModDir%/Images/Talents/YoumuTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling05_Youmu"/>
         <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
             <Abilities>
                 <CharacterAbilityResetPermanentStat statidentifier="Touhou_Youling_Wangling05_Kill"/>
@@ -908,7 +966,11 @@
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling05_Kill" value="-1"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--妖梦-->
+        <AbilityGroupEffect abilityeffecttype="OnKillCharacter">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling05_Kill" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval Interval="0.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Youmu_Character_Effect"/>
@@ -925,12 +987,42 @@
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling05_Kill" value="-1"/>
             </Abilities>
         </AbilityGroupInterval>
+    </Talent>
+
+    <!--幽幽子-->
+    <Talent identifier="Yokai_Youling_Wangling05_Yuyuko">
+        <Icon texture="%ModDir%/Images/Talents/YuyukoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling05_Yuyuko"/>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_Youling_Wangling05_Kill"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling05_Kill" value="0" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_Youling_Wangling05_Kill" min="1"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Youling_Wangling05_Effect" amount="10"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling05_Kill" value="-1"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="OnKillCharacter">
             <Abilities>
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling05_Kill" value="1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--幽幽子-->
         <AbilityGroupEffect abilityeffecttype="OnAttacked">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuyuko_Character_Effect"/>
@@ -956,6 +1048,12 @@
     <Talent identifier="Touhou_Youling_Wangling06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Youling_Wangling06"/>
+    </Talent>
+
+    <!--妖梦-->
+    <Talent identifier="Yokai_Youling_Wangling06_Youmu">
+        <Icon texture="%ModDir%/Images/Talents/YoumuTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling06_Youmu"/>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="100"/>
@@ -970,7 +1068,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--妖梦-->
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Youmu_Character_Effect"/>
@@ -997,7 +1094,26 @@
                 <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.2"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--幽幽子-->
+    </Talent>
+
+    <!--幽幽子-->
+    <Talent identifier="Yokai_Youling_Wangling06_Yuyuko">
+        <Icon texture="%ModDir%/Images/Talents/YuyukoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling06_Yuyuko"/>
+        <AbilityGroupInterval interval="9.9">
+            <Conditions>
+                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="100"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Youling_Wangling06_Effect" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuyuko_Character_Effect" />
@@ -1038,6 +1154,27 @@
     <Talent identifier="Touhou_Youling_Wangling07">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Youling_Wangling07"/>
+    </Talent>
+
+    <!--妖梦-->
+    <Talent identifier="Yokai_Youling_Wangling07_Youmu">
+        <Icon texture="%ModDir%/Images/Talents/YoumuTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling07_Youmu"/>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_Youling_Wangling07_Kill"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling07_Kill" value="0" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnKillCharacter">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling07_Kill" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval maxtriggercount="1">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Youmu_Character_Effect"/>
@@ -1054,16 +1191,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
-            <Abilities>
-                <CharacterAbilityResetPermanentStat statidentifier="Touhou_Youling_Wangling07_Kill"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Abilities>
-                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling07_Kill" value="0" setvalue="true"/>
-            </Abilities>
-        </AbilityGroupEffect>
         <AbilityGroupInterval Interval="0.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Youmu_Character_Effect"/>
@@ -1081,12 +1208,27 @@
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling07_Kill" value="-1"/>
             </Abilities>
         </AbilityGroupInterval>
+    </Talent>
+
+    <!--幽幽子-->
+    <Talent identifier="Yokai_Youling_Wangling07_Yuyuko">
+        <Icon texture="%ModDir%/Images/Talents/YuyukoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Youling_Wangling07_Yuyuko"/>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_Youling_Wangling07_Kill"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling07_Kill" value="0" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnKillCharacter">
             <Abilities>
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_Youling_Wangling07_Kill" value="1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--幽幽子-->
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuyuko_Character_Effect"/>
@@ -1293,9 +1435,16 @@
     穿着荷取装束+时：加快水中恢复伤势的速度，在水中时额外增加10%的出血抗性和烧伤抗性
     穿着恋 装束+时：增加15%移动速度。如果并未处于无意识状态，增加10%物理伤害抗性
     穿着紫 装束+时：获得常驻50%（300/600）极速。每次受击都有25%概率减少25%受到的伤害-->
+    <!--Touhou_Yaoguai05 本体，点开选择装束，效果见子天赋-->
     <Talent identifier="Touhou_Yaoguai05">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Yaoguai05"/>
+    </Talent>
+
+    <!--Touhou_Yaoguai05·幽香-->
+    <Talent identifier="Yokai_Yaoguai05_Yuka">
+        <Icon texture="%ModDir%/Images/Talents/YukaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Yuka"/>
         <AbilityGroupInterval Interval="0.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
@@ -1304,7 +1453,6 @@
                 <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--幽香-->
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuka_Character_Effect"/>
@@ -1318,16 +1466,25 @@
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuka_Character_Effect"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityApplyStatusEffects>
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
-                            <Affliction identifier="Touhou_Yaoguai05_Yuka" amount="1"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffects>
+                <CharacterAbilityAITargetModifier affliction="Touhou_Yuka_Character_Effect" targettag="touhou_yuka_fear"
+                                                  state="Flee" priority="300" reactdistance="500"
+                                                  maxcombatstrength="150" maxdistance="1000" threshold="9999"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--鵺-->
+    </Talent>
+
+    <!--Touhou_Yaoguai05·鵺-->
+    <Talent identifier="Yokai_Yaoguai05_Nue">
+        <Icon texture="%ModDir%/Images/Talents/NueTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Nue"/>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nue_Character_Effect"/>
@@ -1339,7 +1496,20 @@
                 <CharacterAbilityGiveAffliction affliction="Touhou_Yaoguai05_Nue" strength="10"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--荷取-->
+    </Talent>
+
+    <!--Touhou_Yaoguai05·荷取-->
+    <Talent identifier="Yokai_Yaoguai05_Nitori">
+        <Icon texture="%ModDir%/Images/Talents/NitoriTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Nitori"/>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="2.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
@@ -1370,7 +1540,20 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--恋-->
+    </Talent>
+
+    <!--Touhou_Yaoguai05·恋-->
+    <Talent identifier="Yokai_Yaoguai05_Koishi">
+        <Icon texture="%ModDir%/Images/Talents/KoishiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Koishi"/>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koishi_Character_Effect"/>
@@ -1388,7 +1571,20 @@
                 <CharacterAbilityModifyResistance resistanceid="damage" multiplier="0.9"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--紫-->
+    </Talent>
+
+    <!--Touhou_Yaoguai05·紫-->
+    <Talent identifier="Yokai_Yaoguai05_Yukari">
+        <Icon texture="%ModDir%/Images/Talents/YukariTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Yukari"/>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="0.5">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
@@ -1415,14 +1611,10 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--生存法则02 拥有寄生抗性时，即可免疫水压。
-
-    穿着觉 装束+时，攻击附带长眠不醒的噩梦的效果的敌人时，将会放大目标身上减少抗性的负面效果
-    穿着小恶魔 装束+时，每有1点魔法能力，增加0.05%攻击伤害和最大生命值，最多15%
-    穿着红美铃 装束+时：增加20%眩晕抗性和烧伤抗性-->
-    <Talent identifier="Touhou_Yaoguai05_02">
-        <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
-        <Description tag="talentdescription.Touhou_Yaoguai05_02"/>
+    <!--Touhou_Yaoguai05·觉-->
+    <Talent identifier="Yokai_Yaoguai05_Satori">
+        <Icon texture="%ModDir%/Images/Talents/SatoriTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Satori"/>
         <AbilityGroupInterval Interval="0.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
@@ -1431,7 +1623,6 @@
                 <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--觉-->
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Satori_Character_Effect"/>
@@ -1443,7 +1634,20 @@
                 <CharacterAbilityGiveAffliction affliction="Touhou_Yaoguai05_02_Sleepless_Nightmare_Effect" strength="100.0"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--小恶魔-->
+    </Talent>
+
+    <!--Touhou_Yaoguai05·小恶魔-->
+    <Talent identifier="Yokai_Yaoguai05_Koakuma">
+        <Icon texture="%ModDir%/Images/Talents/KoakumaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Koakuma"/>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="5">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koakuma_Character_Effect"/>
@@ -1464,7 +1668,20 @@
                 <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.15"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--红美铃-->
+    </Talent>
+
+    <!--Touhou_Yaoguai05·红美铃-->
+    <Talent identifier="Yokai_Yaoguai05_Hong_Meirin">
+        <Icon texture="%ModDir%/Images/Talents/Hong_MeirinTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Hong_Meirin"/>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval Interval="5.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Hong_Meirin_Character_Effect"/>
@@ -1476,15 +1693,29 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--“魑魅魍魉” 缓慢治愈自身的精神病。奔跑一定时间后，些许增加下一次攻击的伤害。那之后有5秒冷却。
-    穿着幽香装束+时：大大增幅每种花瓣的效果
-    穿着鵺 装束+时：当你完成四个阶段的计数后，增加10%攻击速度。免疫长眠不醒的噩梦和古老的哀愁与恐怖。制造物品的质量+1
-    穿着荷取装束+时：额外增加30%的修复速度和船体修复速度。生命值大于50%时，增加10%物理伤害抗性，否则增加10%攻击伤害。
-    穿着恋 装束+时：增加15%技能水平。不会受到水流冲击的影响，游泳速度增加50%
-    穿着紫 装束+时：游泳速度增加50%，完成巡回后如果没有船员死亡，获得一巡回的增幅：增加10%攻击伤害-->
+    <Talent identifier="Yokai_Yaoguai05_Tokiko">
+        <Icon texture="%ModDir%/Images/Talents/TokikoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai05_Tokiko"/>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="huskinfectionresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyFlag flagtype="ImmuneToPressure"/>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--Touhou_Yaoguai06 本体，点开选择装束，效果见子天赋-->
     <Talent identifier="Touhou_Yaoguai06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Yaoguai06"/>
+    </Talent>
+
+    <!--Touhou_Yaoguai06·幽香-->
+    <Talent identifier="Yokai_Yaoguai06_Yuka">
+        <Icon texture="%ModDir%/Images/Talents/YukaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Yuka"/>
         <AbilityGroupInterval interval="9.9">
             <Abilities>
                 <CharacterAbilityApplyStatusEffects>
@@ -1532,7 +1763,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupEffect>
-        <!--幽香-->
         <AbilityGroupInterval interval="4.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuka_Character_Effect"/>
@@ -1563,105 +1793,12 @@
                 <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.1"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--鵺-->
-        <AbilityGroupInterval interval="9.9">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nue_Character_Effect"/>
-                <AbilityConditionHasPermanentStat statidentifier="NueTalent_Counter" min="312"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityModifyStat stattype="RangedAttackSpeed" value="0.1"/>
-                <CharacterAbilityModifyStat stattype="MeleeAttackSpeed" value="0.1"/>
-                <CharacterAbilityModifyStat stattype="IncreaseFabricationQuality" value="1.0"/>
-            </Abilities>
-        </AbilityGroupInterval>
-        <!--荷取-->
-        <AbilityGroupInterval interval="0.9">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityModifyStat stattype="RepairSpeed" value="0.3"/>
-                <CharacterAbilityModifyStat stattype="RepairToolStructureRepairMultiplier" value="0.3"/>
-            </Abilities>
-        </AbilityGroupInterval>
-        <AbilityGroupInterval interval="2.9">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
-                <AbilityConditionAboveVitality vitalitypercentage="0.5"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityModifyResistance resistanceid="damage" multiplier="0.9"/>
-            </Abilities>
-        </AbilityGroupInterval>
-        <AbilityGroupInterval interval="2.9">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
-                <AbilityConditionAboveVitality vitalitypercentage="0.5" invert="true"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
-                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.1"/>
-            </Abilities>
-        </AbilityGroupInterval>
-        <!--恋-->
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koishi_Character_Effect"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityGiveStat stattype="FlowResistance" value="1.0"/>
-                <CharacterAbilityGiveStat stattype="SwimmingSpeed" value="0.5"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupInterval interval="9.9">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koishi_Character_Effect"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityApplyStatusEffects>
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character">
-                            <Affliction identifier="Touhou_Yaoguai06_Koishi" amount="10"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffects>
-            </Abilities>
-        </AbilityGroupInterval>
-        <!--紫-->
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityGiveStat stattype="SwimmingSpeed" value="0.5"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
-                <AbilityConditionNoCrewDied assistantsdontcount="false"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityApplyStatusEffects>
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character">
-                            <Affliction identifier="Touhou_Yaoguai06_Yukari" amount="10"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffects>
-            </Abilities>
-        </AbilityGroupEffect>
     </Talent>
 
-    <!--“魑魅魍魉” 缓慢治愈自身的精神病。奔跑一定时间后，些许增加下一次攻击的伤害。那之后有5秒冷却。
-    穿着觉 装束+时：击杀任意生物后，短暂提高10%物理伤害抗性。对敌人造成伤害时，有概率削弱敌人的攻击能力。
-    穿着小恶魔 装束+时：弹幕攻击有概率额外附加七曜-水元素或七曜-火元素效果。对附着任意元素效果的敌人造成的伤害增加10%
-    穿着红美铃 装束+时：近战攻击额外给予梦消失，弹幕攻击伤害增加10%
-    -->
-    <Talent identifier="Touhou_Yaoguai06_02">
-        <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
-        <Description tag="talentdescription.Touhou_Yaoguai06_02"/>
+    <!--Touhou_Yaoguai06·鵺-->
+    <Talent identifier="Yokai_Yaoguai06_Nue">
+        <Icon texture="%ModDir%/Images/Talents/NueTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Nue"/>
         <AbilityGroupInterval interval="9.9">
             <Abilities>
                 <CharacterAbilityApplyStatusEffects>
@@ -1709,7 +1846,303 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupEffect>
-        <!--觉-->
+        <AbilityGroupInterval interval="9.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nue_Character_Effect"/>
+                <AbilityConditionHasPermanentStat statidentifier="NueTalent_Counter" min="312"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="RangedAttackSpeed" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackSpeed" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="IncreaseFabricationQuality" value="1.0"/>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--Touhou_Yaoguai06·荷取-->
+    <Talent identifier="Yokai_Yaoguai06_Nitori">
+        <Icon texture="%ModDir%/Images/Talents/NitoriTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Nitori"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect01" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionRunning/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackResult">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02_Removed" amount="100"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="RepairSpeed" value="0.3"/>
+                <CharacterAbilityModifyStat stattype="RepairToolStructureRepairMultiplier" value="0.3"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="2.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
+                <AbilityConditionAboveVitality vitalitypercentage="0.5"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyResistance resistanceid="damage" multiplier="0.9"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="2.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
+                <AbilityConditionAboveVitality vitalitypercentage="0.5" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--Touhou_Yaoguai06·恋-->
+    <Talent identifier="Yokai_Yaoguai06_Koishi">
+        <Icon texture="%ModDir%/Images/Talents/KoishiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Koishi"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect01" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionRunning/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackResult">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02_Removed" amount="100"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koishi_Character_Effect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="FlowResistance" value="1.0"/>
+                <CharacterAbilityGiveStat stattype="SwimmingSpeed" value="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval interval="9.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koishi_Character_Effect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character">
+                            <Affliction identifier="Touhou_Yaoguai06_Koishi" amount="10"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--Touhou_Yaoguai06·紫-->
+    <Talent identifier="Yokai_Yaoguai06_Yukari">
+        <Icon texture="%ModDir%/Images/Talents/YukariTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Yukari"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect01" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionRunning/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackResult">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02_Removed" amount="100"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="SwimmingSpeed" value="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
+                <AbilityConditionNoCrewDied assistantsdontcount="false"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character">
+                            <Affliction identifier="Touhou_Yaoguai06_Yukari" amount="10"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <!--Touhou_Yaoguai06·觉-->
+    <Talent identifier="Yokai_Yaoguai06_Satori">
+        <Icon texture="%ModDir%/Images/Talents/SatoriTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Satori"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect01" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionRunning/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackResult">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02_Removed" amount="100"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
             <Abilities>
                 <CharacterAbilityResetPermanentStat statidentifier="Touhou_Yaoguai06_02_Satori_Kill"/>
@@ -1744,7 +2177,6 @@
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_Yaoguai06_02_Satori_Kill" value="1"/>
             </Abilities>
         </AbilityGroupEffect>
-
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Satori_Character_Effect"/>
@@ -1754,7 +2186,59 @@
                 <CharacterAbilityGiveAffliction affliction="Touhou_Yaoguai06_02_Effect_Satori02" strength="2.0"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--小恶魔-->
+    </Talent>
+
+    <!--Touhou_Yaoguai06·小恶魔-->
+    <Talent identifier="Yokai_Yaoguai06_Koakuma">
+        <Icon texture="%ModDir%/Images/Talents/KoakumaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Koakuma"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect01" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionRunning/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackResult">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02_Removed" amount="100"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koakuma_Character_Effect"/>
@@ -1775,7 +2259,6 @@
                 <CharacterAbilityGiveAffliction affliction="Touhou_Elements_Marked" strength="10.0"/>
             </Abilities>
         </AbilityGroupEffect>
-
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koakuma_Character_Effect"/>
@@ -1787,7 +2270,59 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--红美铃-->
+    </Talent>
+
+    <!--Touhou_Yaoguai06·红美铃-->
+    <Talent identifier="Yokai_Yaoguai06_Hong_Meirin">
+        <Icon texture="%ModDir%/Images/Talents/Hong_MeirinTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Hong_Meirin"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect01" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionRunning/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackResult">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02_Removed" amount="100"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Hong_Meirin_Character_Effect"/>
@@ -1808,16 +2343,72 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--巫山云雨
-    穿着幽香装束+时：大大增加出血的恢复速度，根据当前魔法能力水平的10%提高攻击伤害，近战攻击速度、移动速度。最多20%
-    穿着鵺 装束+时：魔法能力大于80后，增加20%最大生命值。对血量低于一半的敌人造成额外20%的伤害
-    穿着荷取装束+时：减少20%反应堆燃料消耗。机械工程大于80后，增加10%炮塔伤害，减少10%炮塔能耗，增加10%反应堆最大功率和水泵效率
-    穿着恋 装束+时：根据魔法能力水平的20%提高近战攻击速度。最多40%。对剩余血量大于70%的敌人造成额外25.7%的伤害
-    穿着紫 装束+时：120秒内没有受到攻击，且生命值大于90%时，进入隐匿状态。隐匿状态将降低被敌人察觉的概率。解锁配方：表里一体之钥-->
+    <Talent identifier="Yokai_Yaoguai06_Tokiko">
+        <Icon texture="%ModDir%/Images/Talents/TokikoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai06_Tokiko"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect01" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionRunning/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackResult">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yaoguai06_Effect02" minimumPercentage="0.95"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Yaoguai06_Effect02_Removed" amount="100"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval interval="1">
+            <Conditions><AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/></Conditions>
+            <Abilities><CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.1"/></Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--Touhou_Yaoguai07 本体，点开选择装束，效果见子天赋-->
     <Talent identifier="Touhou_Yaoguai07">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Yaoguai07"/>
-        <!--幽香-->
+    </Talent>
+
+    <!--Touhou_Yaoguai07·幽香-->
+    <Talent identifier="Yokai_Yaoguai07_Yuka">
+        <Icon texture="%ModDir%/Images/Talents/YukaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Yuka"/>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yuka_Character_Effect"/>
@@ -1856,7 +2447,12 @@
                 <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.2"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--鵺-->
+    </Talent>
+
+    <!--Touhou_Yaoguai07·鵺-->
+    <Talent identifier="Yokai_Yaoguai07_Nue">
+        <Icon texture="%ModDir%/Images/Talents/NueTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Nue"/>
         <AbilityGroupInterval interval="0.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nue_Character_Effect"/>
@@ -1878,7 +2474,12 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.2"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--荷取-->
+    </Talent>
+
+    <!--Touhou_Yaoguai07·荷取-->
+    <Talent identifier="Yokai_Yaoguai07_Nitori">
+        <Icon texture="%ModDir%/Images/Talents/NitoriTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Nitori"/>
         <AbilityGroupInterval interval="60">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Nitori_Character_Effect"/>
@@ -1924,7 +2525,12 @@
                 <CharacterAbilityGiveItemStatToTags tags="pump" stattype="PumpMaxFlow" value="1.1"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--恋-->
+    </Talent>
+
+    <!--Touhou_Yaoguai07·恋-->
+    <Talent identifier="Yokai_Yaoguai07_Koishi">
+        <Icon texture="%ModDir%/Images/Talents/KoishiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Koishi"/>
         <AbilityGroupInterval interval="0.5">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koishi_Character_Effect"/>
@@ -1955,7 +2561,12 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.257"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--紫-->
+    </Talent>
+
+    <!--Touhou_Yaoguai07·紫-->
+    <Talent identifier="Yokai_Yaoguai07_Yukari">
+        <Icon texture="%ModDir%/Images/Talents/YukariTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Yukari"/>
         <AbilityGroupInterval interval="1.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
@@ -1972,7 +2583,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-
         <AbilityGroupEffect abilityeffecttype="OnAttackedResult">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Yukari_Character_Effect"/>
@@ -1989,14 +2599,11 @@
         </AbilityGroupEffect>
         <AddedRecipe itemidentifier="Touhou_The_Key_Of_Duality"/>
     </Talent>
-    <!--巫山云雨
-    穿着觉 装束+时：船员中每有一种不同的职业，弹幕伤害提高3%。最多30%
-    穿着小恶魔 装束+时：处于专注状态时，增加15%弹幕伤害。处于放松状态时，减少15%受到的伤害
-    穿着红美铃 装束+时：蓄势状态获得气的速度加快，护身状态增加15%物理伤害抗性和最大生命值，全力状态增加10%所有攻击伤害
-    -->
-    <Talent identifier="Touhou_Yaoguai07_02">
-        <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
-        <Description tag="talentdescription.Touhou_Yaoguai07_02"/>
+
+    <!--Touhou_Yaoguai07·觉-->
+    <Talent identifier="Yokai_Yaoguai07_Satori">
+        <Icon texture="%ModDir%/Images/Talents/SatoriTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Satori"/>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Satori_Character_Effect"/>
@@ -2097,7 +2704,12 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.03"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--小恶魔-->
+    </Talent>
+
+    <!--Touhou_Yaoguai07·小恶魔-->
+    <Talent identifier="Yokai_Yaoguai07_Koakuma">
+        <Icon texture="%ModDir%/Images/Talents/KoakumaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Koakuma"/>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Koakuma_Character_Effect"/>
@@ -2117,7 +2729,12 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.15"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--红美铃-->
+    </Talent>
+
+    <!--Touhou_Yaoguai07·红美铃-->
+    <Talent identifier="Yokai_Yaoguai07_Hong_Meirin">
+        <Icon texture="%ModDir%/Images/Talents/Hong_MeirinTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Hong_Meirin"/>
         <AbilityGroupInterval Interval="2.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Hong_Meirin_Character_Effect"/>
@@ -2154,6 +2771,20 @@
         </AbilityGroupInterval>
     </Talent>
 
+    <Talent identifier="Yokai_Yaoguai07_Tokiko">
+        <Icon texture="%ModDir%/Images/Talents/TokikoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoguai07_Tokiko"/>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionAttackData tags="Touhou_Magic_Danmu" ignorenonharmfulattacks="true" weapontype="Ranged"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.15"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
     <!--吸血鬼-->
 
     <!--内在感知 技能水平额外增加15%，使用血袋时，额外治疗出血-->
@@ -2187,7 +2818,7 @@
         </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnApplyTreatment">
             <Conditions>
-                <AbilityConditionItem identifiers="bloodpackB"/>
+                <AbilityConditionItem identifiers="Touhou_bloodpackB"/>
             </Conditions>
             <Abilities>
                 <CharacterAbilityApplyStatusEffects>
@@ -2328,6 +2959,12 @@
     <Talent identifier="Touhou_Vampire04">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Vampire04"/>
+    </Talent>
+
+    <!--蕾米莉亚-->
+    <Talent identifier="Yokai_Vampire04_Remilia">
+        <Icon texture="%ModDir%/Images/Talents/TalentsIcons_Remilia.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire04_Remilia"/>
         <AbilityGroupEffect abilityeffecttype="None">
             <Abilities>
                 <CharacterAbilityGiveStat stattype="RangedAttackSpeed" value="0.05"/>
@@ -2343,7 +2980,6 @@
                 <CharacterAbilityModifyStat stattype="MeleeAttackSpeed" value="0.05"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--蕾米莉亚-->
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Remilia_Character_Effect"/>
@@ -2361,7 +2997,27 @@
                 <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.95"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--芙兰朵露-->
+    </Talent>
+
+    <!--芙兰朵露-->
+    <Talent identifier="Yokai_Vampire04_Flandre">
+        <Icon texture="%ModDir%/Images/Talents/FlandreTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire04_Flandre"/>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="RangedAttackSpeed" value="0.05"/>
+                <CharacterAbilityGiveStat stattype="MeleeAttackSpeed" value="0.05"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval interval="2.9">
+            <Conditions>
+                <AbilityConditionInWater invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="RangedAttackSpeed" value="0.05"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackSpeed" value="0.05"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Flandre_Character_Effect"/>
@@ -2388,13 +3044,18 @@
     <Talent identifier="Touhou_Vampire05">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Survivable.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Vampire05"/>
+    </Talent>
+
+    <!--蕾米莉亚-->
+    <Talent identifier="Yokai_Vampire05_Remilia">
+        <Icon texture="%ModDir%/Images/Talents/TalentsIcons_Remilia.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire05_Remilia"/>
         <AbilityGroupInterval interval="9.9">
             <Abilities>
                 <CharacterAbilityModifyResistance resistanceid="debuff" multiplier="0.85"/>
                 <CharacterAbilityModifyResistance resistanceid="poison" multiplier="0.85"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--蕾米莉亚-->
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Remilia_Character_Effect"/>
@@ -2424,7 +3085,18 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--芙兰朵露-->
+    </Talent>
+
+    <!--芙兰朵露-->
+    <Talent identifier="Yokai_Vampire05_Flandre">
+        <Icon texture="%ModDir%/Images/Talents/FlandreTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire05_Flandre"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityModifyResistance resistanceid="debuff" multiplier="0.85"/>
+                <CharacterAbilityModifyResistance resistanceid="poison" multiplier="0.85"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="0.5">
             <Conditions>
                 <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="200" invert="true"/>
@@ -2474,6 +3146,12 @@
     <Talent identifier="Touhou_Vampire06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Survivable.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Vampire06"/>
+    </Talent>
+
+    <!--蕾米莉亚-->
+    <Talent identifier="Yokai_Vampire06_Remilia">
+        <Icon texture="%ModDir%/Images/Talents/TalentsIcons_Remilia.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire06_Remilia"/>
         <AbilityGroupInterval interval="9.9">
             <Abilities>
                 <CharacterAbilityApplyStatusEffects>
@@ -2485,8 +3163,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-
-        <!--击杀治疗咬伤和烧伤-->
         <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
             <Abilities>
                 <CharacterAbilityResetPermanentStat statidentifier="Touhou_Vampire06_Kill"/>
@@ -2520,7 +3196,6 @@
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_Vampire06_Kill" value="1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--蕾米莉亚-->
         <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Remilia_Character_Effect"/>
@@ -2530,7 +3205,56 @@
                 <CharacterAbilityModifyAffliction afflictionidentifiers="bleeding" addedmultiplier="0.666"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--芙兰朵露-->
+    </Talent>
+
+    <!--芙兰朵露-->
+    <Talent identifier="Yokai_Vampire06_Flandre">
+        <Icon texture="%ModDir%/Images/Talents/FlandreTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire06_Flandre"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character">
+                            <Affliction identifier="Touhou_Vampire06_Effect" amount="10"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_Vampire06_Kill"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Vampire06_Kill" value="0" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval Interval="0.9">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_Vampire06_Kill" min="1"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Vampire06_Treatment_Effect" amount="10"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Vampire06_Kill" value="-1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnKillCharacter">
+            <Conditions>
+                <AbilityConditionServerRandom randomchance="0.5"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_Vampire06_Kill" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Flandre_Character_Effect"/>
@@ -2565,7 +3289,12 @@
     <Talent identifier="Touhou_Vampire07">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Vampire07"/>
-        <!--蕾米莉亚-->
+    </Talent>
+
+    <!--蕾米莉亚-->
+    <Talent identifier="Yokai_Vampire07_Remilia">
+        <Icon texture="%ModDir%/Images/Talents/TalentsIcons_Remilia.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire07_Remilia"/>
         <AbilityGroupInterval interval="5.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Remilia_Character_Effect"/>
@@ -2605,7 +3334,12 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--芙兰朵露-->
+    </Talent>
+
+    <!--芙兰朵露-->
+    <Talent identifier="Yokai_Vampire07_Flandre">
+        <Icon texture="%ModDir%/Images/Talents/FlandreTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Vampire07_Flandre"/>
         <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Flandre_Character_Effect"/>
@@ -2713,12 +3447,18 @@
     <Talent identifier="Touhou_Yaoshou_Shouren04">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Yaoshou_Shouren04"/>
+    </Talent>
+
+    <!--阿吽-->
+    <Talent identifier="Yokai_Yaoshou_Shouren04_Aunn">
+        <Icon texture="%ModDir%/Images/Talents/AunnTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren04_Aunn"/>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionAttackData ignorenonharmfulattacks="true" weapontype="Melee"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityHitAffliction affliction="bitewounds" strength="5.0"/>
+                <CharacterAbilityHitAffliction affliction="bitewounds" strength="5.0" onceperattack="true" dividebylimbcount="true" cooldown="0.2"/>
             </Abilities>
         </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
@@ -2731,7 +3471,6 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--高丽野阿吽-->
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Aunn_Character_Effect"/>
@@ -2755,7 +3494,30 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--铃仙·优昙华院·因幡-->
+    </Talent>
+
+    <!--铃仙-->
+    <Talent identifier="Yokai_Yaoshou_Shouren04_Reisen">
+        <Icon texture="%ModDir%/Images/Talents/ReisenTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren04_Reisen"/>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData ignorenonharmfulattacks="true" weapontype="Melee"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityHitAffliction affliction="bitewounds" strength="5.0" onceperattack="true" dividebylimbcount="true" cooldown="0.2"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionCharacter targettype="Enemy">
+                    <Conditional HealthPercentage="lt 50.5"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Reisen_Character_Effect"/>
@@ -2773,7 +3535,30 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--因幡天为-->
+    </Talent>
+
+    <!--因幡天为-->
+    <Talent identifier="Yokai_Yaoshou_Shouren04_Tewi">
+        <Icon texture="%ModDir%/Images/Talents/TewiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren04_Tewi"/>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData ignorenonharmfulattacks="true" weapontype="Melee"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityHitAffliction affliction="bitewounds" strength="5.0" onceperattack="true" dividebylimbcount="true" cooldown="0.2"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionCharacter targettype="Enemy">
+                    <Conditional HealthPercentage="lt 50.5"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnAttacked">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tewi_Character_Effect"/>
@@ -2801,6 +3586,12 @@
     <Talent identifier="Touhou_Yaoshou_Shouren05">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Yaoshou_Shouren05"/>
+    </Talent>
+
+    <!--阿吽-->
+    <Talent identifier="Yokai_Yaoshou_Shouren05_Aunn">
+        <Icon texture="%ModDir%/Images/Talents/AunnTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren05_Aunn"/>
         <AbilityGroupInterval interval="9.9">
             <Abilities>
                 <CharacterAbilityApplyStatusEffects>
@@ -2812,7 +3603,13 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--高丽野阿吽-->
+        <AbilityGroupInterval interval="4.9">
+            <Abilities>
+                <CharacterAbilityProximityAura affliction="Touhou_Yaoshou_Shouren05_Effect_Aunn" strength="1" maxdistance="800"
+                                              gateaffliction="Touhou_Aunn_Character_Effect"
+                                              allowself="false" requiresalive="true"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="OnGainSkillPoint">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Aunn_Character_Effect"/>
@@ -2821,22 +3618,23 @@
                 <CharacterAbilityGiveStat stattype="ExtraLevelGain" value="0.5"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--队友光环改用 C# 的 CharacterAbilityProximityAura（与 TalentsAunn.xml 的守护神兽同一套）。
-        <AbilityGroupInterval interval="4.9">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Aunn_Character_Effect"/>
-            </Conditions>
+    </Talent>
+
+    <!--铃仙-->
+    <Talent identifier="Yokai_Yaoshou_Shouren05_Reisen">
+        <Icon texture="%ModDir%/Images/Talents/ReisenTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren05_Reisen"/>
+        <AbilityGroupInterval interval="9.9">
             <Abilities>
-                <CharacterAbilityApplyStatusEffectsToAllies maxdistance="800" allowself="false">
+                <CharacterAbilityApplyStatusEffects>
                     <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
-                            <Affliction identifier="Touhou_Yaoshou_Shouren05_Effect_Aunn" amount="10"/>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoshou_Shouren05_Effect" amount="1.0"/>
                         </StatusEffect>
                     </StatusEffects>
-                </CharacterAbilityApplyStatusEffectsToAllies>
+                </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        -->
         <AbilityGroupInterval interval="4.9">
             <Abilities>
                 <CharacterAbilityProximityAura affliction="Touhou_Yaoshou_Shouren05_Effect_Aunn" strength="1" maxdistance="800"
@@ -2844,7 +3642,6 @@
                                               allowself="false" requiresalive="true"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--铃仙·优昙华院·因幡-->
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Reisen_Character_Effect"/>
@@ -2862,7 +3659,30 @@
                 <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.8"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--因幡天为-->
+    </Talent>
+
+    <!--因幡天为-->
+    <Talent identifier="Yokai_Yaoshou_Shouren05_Tewi">
+        <Icon texture="%ModDir%/Images/Talents/TewiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren05_Tewi"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_Yaoshou_Shouren05_Effect" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="4.9">
+            <Abilities>
+                <CharacterAbilityProximityAura affliction="Touhou_Yaoshou_Shouren05_Effect_Aunn" strength="1" maxdistance="800"
+                                              gateaffliction="Touhou_Aunn_Character_Effect"
+                                              allowself="false" requiresalive="true"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="7.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tewi_Character_Effect"/>
@@ -2904,12 +3724,17 @@
     <Talent identifier="Touhou_Yaoshou_Shouren06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Yaoshou_Shouren06"/>
+    </Talent>
+
+    <!--阿吽-->
+    <Talent identifier="Yokai_Yaoshou_Shouren06_Aunn">
+        <Icon texture="%ModDir%/Images/Talents/AunnTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren06_Aunn"/>
         <AbilityGroupInterval interval="0.5">
             <Abilities>
                 <CharacterAbilityModifyStatToLevel stattype="MaximumHealthMultiplier" statperlevel="0.0075" maxlevel="20"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--高丽野阿吽-->
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Aunn_Character_Effect"/>
@@ -2950,7 +3775,17 @@
                 <CharacterAbilityGiveFlag flagtype="IgnoredByEnemyAI"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--铃仙·优昙华院·因幡-->
+    </Talent>
+
+    <!--铃仙-->
+    <Talent identifier="Yokai_Yaoshou_Shouren06_Reisen">
+        <Icon texture="%ModDir%/Images/Talents/ReisenTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren06_Reisen"/>
+        <AbilityGroupInterval interval="0.5">
+            <Abilities>
+                <CharacterAbilityModifyStatToLevel stattype="MaximumHealthMultiplier" statperlevel="0.0075" maxlevel="20"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Reisen_Character_Effect"/>
@@ -2976,7 +3811,17 @@
                 <CharacterAbilityModifyAffliction afflictionidentifiers="gunshotwound" addedmultiplier="0.05"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--因幡天为-->
+    </Talent>
+
+    <!--因幡天为-->
+    <Talent identifier="Yokai_Yaoshou_Shouren06_Tewi">
+        <Icon texture="%ModDir%/Images/Talents/TewiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren06_Tewi"/>
+        <AbilityGroupInterval interval="0.5">
+            <Abilities>
+                <CharacterAbilityModifyStatToLevel stattype="MaximumHealthMultiplier" statperlevel="0.0075" maxlevel="20"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="OnAttacked">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tewi_Character_Effect"/>
@@ -3012,7 +3857,12 @@
     <Talent identifier="Touhou_Yaoshou_Shouren07" trackedstat="Touhou_Yaoshou_Shouren07_Tewi_Counter" trackedmax="8">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Defense.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Yaoshou_Shouren07"/>
-        <!--高丽野阿吽-->
+    </Talent>
+
+    <!--阿吽-->
+    <Talent identifier="Yokai_Yaoshou_Shouren07_Aunn">
+        <Icon texture="%ModDir%/Images/Talents/AunnTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren07_Aunn"/>
         <AbilityGroupEffect abilityeffecttype="OnAttacked">
             <Conditions>
                 <AbilityConditionNearbyCharacterCount distance="500" targettypes="Ally,Alive,NotSelf" count="1"/>
@@ -3023,7 +3873,12 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.2"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--铃仙·优昙华院·因幡-->
+    </Talent>
+
+    <!--铃仙-->
+    <Talent identifier="Yokai_Yaoshou_Shouren07_Reisen">
+        <Icon texture="%ModDir%/Images/Talents/ReisenTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren07_Reisen"/>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Reisen_Character_Effect"/>
@@ -3044,7 +3899,12 @@
                 <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.85"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--因幡天为-->
+    </Talent>
+
+    <!--因幡天为-->
+    <Talent identifier="Yokai_Yaoshou_Shouren07_Tewi" trackedstat="Touhou_Yaoshou_Shouren07_Tewi_Counter" trackedmax="8">
+        <Icon texture="%ModDir%/Images/Talents/TewiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Yaoshou_Shouren07_Tewi"/>
         <AbilityGroupEffect abilityeffecttype="OnCrewKillCharacter">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tewi_Character_Effect"/>
@@ -3249,6 +4109,12 @@
     <Talent identifier="Touhou_Tiangou05" trackedstat="Touhou_Tiangou05_Counter" trackedmax="5">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Tiangou05"/>
+    </Talent>
+
+    <!--文文-->
+    <Talent identifier="Yokai_Tiangou05_Aya" trackedstat="Touhou_Tiangou05_Counter" trackedmax="5">
+        <Icon texture="%ModDir%/Images/Talents/AyaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tiangou05_Aya"/>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionLevelsBehindHighest levelsbehind="1"/>
@@ -3267,7 +4133,6 @@
                 <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.9"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--射命丸文-->
         <AbilityGroupEffect abilityeffecttype="OnLocationDiscovered">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Aya_Character_Effect"/>
@@ -3290,7 +4155,31 @@
                 <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.9"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--椛-->
+        <AddedRecipe itemidentifier="Touhou_Aya_Token"/>
+    </Talent>
+
+    <!--椛-->
+    <Talent identifier="Yokai_Tiangou05_Momizi">
+        <Icon texture="%ModDir%/Images/Talents/MomiziTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tiangou05_Momizi"/>
+        <AbilityGroupInterval interval="9.9">
+            <Conditions>
+                <AbilityConditionLevelsBehindHighest levelsbehind="1"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="9.9">
+            <Conditions>
+                <AbilityConditionLevelsBehindHighest levelsbehind="1" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyResistance resistanceid="damage" multiplier="0.9"/>
+                <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.9"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Momizi_Character_Effect"/>
@@ -3311,7 +4200,6 @@
                 <CharacterAbilityModifyStatToSkill stattype="BuffDurationMultiplier" maxvalue="0.3" skillidentifier="weapons"/>
             </Abilities>
         </AbilityGroupInterval>
-        <AddedRecipe itemidentifier="Touhou_Aya_Token"/>
     </Talent>
 
     <!--领地意识 当自己的潜艇遭受攻击后，一定时间内将操作炮塔的射速提高25%。这个效果有2分钟冷却。
@@ -3320,6 +4208,12 @@
     <Talent identifier="Touhou_Tiangou06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Tiangou06"/>
+    </Talent>
+
+    <!--文文-->
+    <Talent identifier="Yokai_Tiangou06_Aya">
+        <Icon texture="%ModDir%/Images/Talents/AyaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tiangou06_Aya"/>
         <AbilityGroupEffect abilityeffecttype="AfterSubmarineAttacked">
             <Conditions>
                 <AbilityConditionEvasiveManeuvers/>
@@ -3336,7 +4230,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupEffect>
-        <!--射命丸文-->
         <AbilityGroupInterval interval="2.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Aya_Character_Effect"/>
@@ -3348,7 +4241,28 @@
                 <CharacterAbilityModifyStat stattype="MeleeAttackSpeed" value="0.1"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--椛-->
+    </Talent>
+
+    <!--椛-->
+    <Talent identifier="Yokai_Tiangou06_Momizi">
+        <Icon texture="%ModDir%/Images/Talents/MomiziTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tiangou06_Momizi"/>
+        <AbilityGroupEffect abilityeffecttype="AfterSubmarineAttacked">
+            <Conditions>
+                <AbilityConditionEvasiveManeuvers/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tiangou06_Effect_CD" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="This" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Tiangou06_Effect" amount="1.0"/>
+                            <Affliction identifier="Touhou_Tiangou06_Effect_CD" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval interval="1.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Momizi_Character_Effect"/>
@@ -3385,7 +4299,12 @@
     <Talent identifier="Touhou_Tiangou07">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Tiangou07"/>
-        <!--射命丸文-->
+    </Talent>
+
+    <!--文文-->
+    <Talent identifier="Yokai_Tiangou07_Aya">
+        <Icon texture="%ModDir%/Images/Talents/AyaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tiangou07_Aya"/>
         <AbilityGroupInterval interval="3.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Aya_Character_Effect"/>
@@ -3403,7 +4322,12 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.15"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--椛-->
+    </Talent>
+
+    <!--椛-->
+    <Talent identifier="Yokai_Tiangou07_Momizi">
+        <Icon texture="%ModDir%/Images/Talents/MomiziTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tiangou07_Momizi"/>
         <AbilityGroupInterval interval="3.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Momizi_Character_Effect"/>
@@ -3571,6 +4495,12 @@
     <Talent identifier="Touhou_Tianren_Xianren05" trackedstat="Touhou_Tiangou05_Counter" trackedmax="10">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Tianren_Xianren05"/>
+    </Talent>
+
+    <!--天子-->
+    <Talent identifier="Yokai_Tianren_Xianren05_Tenshi" trackedstat="Touhou_Tiangou05_Counter" trackedmax="10">
+        <Icon texture="%ModDir%/Images/Talents/TenshiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tianren_Xianren05_Tenshi"/>
         <AbilityGroupEffect abilityeffecttype="None">
             <Abilities>
                 <CharacterAbilityGiveStat stattype="TeamAttackMultiplier" value="-0.1"/>
@@ -3601,7 +4531,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupEffect>
-        <!--比那名居天子-->
         <AbilityGroupEffect abilityeffecttype="OnAllMissionsCompleted">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tenshi_Character_Effect"/>
@@ -3628,13 +4557,12 @@
     <Talent identifier="Touhou_Tianren_Xianren06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Indirect_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Tianren_Xianren06"/>
-        <!--技能上限改用自定义能力（见 CSharp/Shared/SkillCap.cs）：原版 flag 只能一刀切到全局 200、换天赋还带得走。旧写法留档：
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Abilities>
-                <CharacterAbilityGiveFlag flagtype="GainSkillPastMaximum"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        -->
+    </Talent>
+
+    <!--天子-->
+    <Talent identifier="Yokai_Tianren_Xianren06_Tenshi">
+        <Icon texture="%ModDir%/Images/Talents/TenshiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tianren_Xianren06_Tenshi"/>
         <AbilityGroupInterval Interval="4.9">
             <Abilities>
                 <CharacterAbilitySkillCap maxskill="150"/>
@@ -3645,7 +4573,6 @@
                 <CharacterAbilityGiveStat stattype="RepairSpeed" value="-0.35"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--比那名居天子-->
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tenshi_Character_Effect"/>
@@ -3674,7 +4601,12 @@
     <Talent identifier="Touhou_Tianren_Xianren07">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_Tianren_Xianren07"/>
-        <!--比那名居天子-->
+    </Talent>
+
+    <!--天子-->
+    <Talent identifier="Yokai_Tianren_Xianren07_Tenshi">
+        <Icon texture="%ModDir%/Images/Talents/TenshiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_Tianren_Xianren07_Tenshi"/>
         <AbilityGroupEffect abilityeffecttype="None">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tenshi_Character_Effect"/>
@@ -3780,6 +4712,12 @@
     <Talent identifier="Touhou_ShenMing04">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_ShenMing04"/>
+    </Talent>
+
+    <!--秦心-->
+    <Talent identifier="Yokai_ShenMing04_Kokoro">
+        <Icon texture="%ModDir%/Images/Talents/KokoroTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing04_Kokoro"/>
         <AbilityGroupInterval interval="4.9">
             <Conditions>
                 <AbilityConditionAboveVitality vitalitypercentage="0.5"/>
@@ -3794,7 +4732,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--秦心-->
         <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kokoro_Character_Effect"/>
@@ -3837,7 +4774,26 @@
                 <CharacterAbilityModifyStat stattype="RangedSpreadReduction" value="0.177"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--神绮-->
+    </Talent>
+
+    <!--神绮-->
+    <Talent identifier="Yokai_ShenMing04_Shinki">
+        <Icon texture="%ModDir%/Images/Talents/ShinkiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing04_Shinki"/>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionAboveVitality vitalitypercentage="0.5"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_ShenMing04_Effect" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="9.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shinki_Character_Effect"/>
@@ -3852,7 +4808,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-
         <AbilityGroupEffect abilityeffecttype="OnAnyMissionCompleted">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shinki_Character_Effect"/>
@@ -3862,8 +4817,26 @@
                 <CharacterAbilityPutItem itemidentifier="Touhou_Makai_Essence"/>
             </Abilities>
         </AbilityGroupEffect>
+    </Talent>
 
-        <!--键山雏-->
+    <!--键山雏-->
+    <Talent identifier="Yokai_ShenMing04_Kagiyama_Hina">
+        <Icon texture="%ModDir%/Images/Talents/Kagiyama_HinaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing04_Kagiyama_Hina"/>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionAboveVitality vitalitypercentage="0.5"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_ShenMing04_Effect" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="4.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kagiyama_Hina_Character_Effect"/>
@@ -3889,13 +4862,10 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--遗忘之物 生命值大于50%时，增加15%技能水平
-    穿着紫苑装束+时：每有1点魔法能力，增加0.1%最大生命值，最多15%。每有1级，减少0.5%减益效果持续时间，最多10%
-    穿着女苑装束+时：每有1点魔法能力，增加0.1最大生命值，最多15%。每有1级，增级2%增益效果持续时间，最多40%
-    -->
-    <Talent identifier="Touhou_ShenMing04_02">
-        <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
-        <Description tag="talentdescription.Touhou_ShenMing04_02"/>
+    <!--紫苑-->
+    <Talent identifier="Yokai_ShenMing04_02_Shion">
+        <Icon texture="%ModDir%/Images/Talents/ShionTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing04_02_Shion"/>
         <AbilityGroupInterval interval="4.9">
             <Conditions>
                 <AbilityConditionAboveVitality vitalitypercentage="0.5"/>
@@ -3910,7 +4880,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupInterval>
-        <!--依神紫苑-->
         <AbilityGroupInterval interval="10.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shion_Character_Effect"/>
@@ -3937,7 +4906,26 @@
                 <CharacterAbilityModifyStatToLevel stattype="DebuffDurationMultiplier" statperlevel="-0.005" maxlevel="20"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--依神女苑-->
+    </Talent>
+
+    <!--女苑-->
+    <Talent identifier="Yokai_ShenMing04_02_Jyoon">
+        <Icon texture="%ModDir%/Images/Talents/JyoonTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing04_02_Jyoon"/>
+        <AbilityGroupInterval interval="4.9">
+            <Conditions>
+                <AbilityConditionAboveVitality vitalitypercentage="0.5"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Touhou_ShenMing04_Effect" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="10.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Jyoon_Character_Effect"/>
@@ -3966,6 +4954,11 @@
         </AbilityGroupInterval>
     </Talent>
 
+    <!--遗忘之物 生命值大于50%时，增加15%技能水平
+    穿着紫苑装束+时：每有1点魔法能力，增加0.1%最大生命值，最多15%。每有1级，减少0.5%减益效果持续时间，最多10%
+    穿着女苑装束+时：每有1点魔法能力，增加0.1最大生命值，最多15%。每有1级，增级2%增益效果持续时间，最多40%
+    -->
+
 
     <!--无形信仰 完成巡回后若无人死亡，则获得的金钱增加10%
         穿着秦心装束+时：巡回开始时，获得10分钟强化：增加10%最大生命值、烧伤抗性和所有攻击伤害
@@ -3974,6 +4967,12 @@
     <Talent identifier="Touhou_ShenMing05">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_ShenMing05"/>
+    </Talent>
+
+    <!--秦心-->
+    <Talent identifier="Yokai_ShenMing05_Kokoro">
+        <Icon texture="%ModDir%/Images/Talents/KokoroTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing05_Kokoro"/>
         <AbilityGroupEffect abilityeffecttype="OnGainMissionMoney">
             <Conditions>
                 <AbilityConditionNoCrewDied/>
@@ -3982,7 +4981,6 @@
                 <CharacterAbilityModifyValue multiplyvalue="1.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--秦心-->
         <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
             <Abilities>
                 <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing05_Kokoro_Counter"/>
@@ -4004,7 +5002,25 @@
                 <CharacterAbilityGivePermanentStat statidentifier="Touhou_ShenMing05_Kokoro_Counter" value="1"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--神绮-->
+    </Talent>
+
+    <!--神绮-->
+    <Talent identifier="Yokai_ShenMing05_Shinki">
+        <Icon texture="%ModDir%/Images/Talents/ShinkiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing05_Shinki"/>
+        <AbilityGroupEffect abilityeffecttype="OnGainMissionMoney">
+            <Conditions>
+                <AbilityConditionNoCrewDied/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyValue multiplyvalue="1.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing05_Kokoro_Counter"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval interval="10.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shinki_Character_Effect"/>
@@ -4035,7 +5051,25 @@
                 <CharacterAbilityModifyStatToLevel stattype="MaximumHealthMultiplier" statperlevel="0.005" maxlevel="20"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--键山雏-->
+    </Talent>
+
+    <!--键山雏-->
+    <Talent identifier="Yokai_ShenMing05_Kagiyama_Hina">
+        <Icon texture="%ModDir%/Images/Talents/Kagiyama_HinaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing05_Kagiyama_Hina"/>
+        <AbilityGroupEffect abilityeffecttype="OnGainMissionMoney">
+            <Conditions>
+                <AbilityConditionNoCrewDied/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyValue multiplyvalue="1.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing05_Kokoro_Counter"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kagiyama_Hina_Character_Effect"/>
@@ -4056,15 +5090,10 @@
         </AbilityGroupInterval>
     </Talent>
 
-
-
-    <!--无形信仰 完成巡回后若无人死亡，则获得的金钱增加10%
-        穿着紫苑装束+时：增加20%眩晕抗性，造成的眩晕增加10%
-        穿着女苑装束+时：增加10%debuff抗性和眩晕抗性，减少15%远程攻击散布
-        -->
-    <Talent identifier="Touhou_ShenMing05_02">
-        <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
-        <Description tag="talentdescription.Touhou_ShenMing05_02"/>
+    <!--紫苑-->
+    <Talent identifier="Yokai_ShenMing05_02_Shion">
+        <Icon texture="%ModDir%/Images/Talents/ShionTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing05_02_Shion"/>
         <AbilityGroupEffect abilityeffecttype="OnGainMissionMoney">
             <Conditions>
                 <AbilityConditionNoCrewDied/>
@@ -4073,7 +5102,6 @@
                 <CharacterAbilityModifyValue multiplyvalue="1.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--依神紫苑-->
         <AbilityGroupInterval interval="10.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shion_Character_Effect"/>
@@ -4091,7 +5119,20 @@
                 <CharacterAbilityModifyAffliction afflictionidentifiers="stun" addedmultiplier="0.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--依神女苑-->
+    </Talent>
+
+    <!--女苑-->
+    <Talent identifier="Yokai_ShenMing05_02_Jyoon">
+        <Icon texture="%ModDir%/Images/Talents/JyoonTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing05_02_Jyoon"/>
+        <AbilityGroupEffect abilityeffecttype="OnGainMissionMoney">
+            <Conditions>
+                <AbilityConditionNoCrewDied/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyValue multiplyvalue="1.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupInterval interval="10.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Jyoon_Character_Effect"/>
@@ -4111,6 +5152,13 @@
         </AbilityGroupInterval>
     </Talent>
 
+
+
+    <!--无形信仰 完成巡回后若无人死亡，则获得的金钱增加10%
+        穿着紫苑装束+时：增加20%眩晕抗性，造成的眩晕增加10%
+        穿着女苑装束+时：增加10%debuff抗性和眩晕抗性，减少15%远程攻击散布
+        -->
+
     <!--神话传说 一个巡回4次，受到攻击后的一分钟内，增加15%烧伤抗性和最大生命值
         穿着秦心装束+时：抓取符合条件的生物时，有概率额外学习一次感情。感情总数超过33个后，强化主要感情：
         喜：造成的烧伤增加10%，远程弹幕附加少量烧伤
@@ -4122,6 +5170,12 @@
     <Talent identifier="Touhou_ShenMing06" trackedstat="Touhou_ShenMing06_Counter" trackedmax="5">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_ShenMing06"/>
+    </Talent>
+
+    <!--秦心-->
+    <Talent identifier="Yokai_ShenMing06_Kokoro" trackedstat="Touhou_ShenMing06_Counter" trackedmax="5">
+        <Icon texture="%ModDir%/Images/Talents/KokoroTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing06_Kokoro"/>
         <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
             <Abilities>
                 <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing06_Counter"/>
@@ -4150,7 +5204,6 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupEffect>
-        <!--秦心-->
         <AbilityGroupEffect abilityeffecttype="OnLootCharacter">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kokoro_Character_Effect"/>
@@ -4214,7 +5267,6 @@
                 <CharacterAbilityHitAffliction affliction="burn" strength="4" onceperattack="true"/>
             </Abilities>
         </AbilityGroupEffect>
-
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kokoro_Character_Effect"/>
@@ -4236,7 +5288,6 @@
                 <CharacterAbilityGiveAffliction affliction="slow" strength="3.0"/>
             </Abilities>
         </AbilityGroupEffect>
-
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kokoro_Character_Effect"/>
@@ -4286,52 +5337,12 @@
                 <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.15"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--神绮-->
-        <AbilityGroupInterval Interval="3.0">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shinki_Character_Effect"/>
-                <AbilityConditionAboveVitality vitalitypercentage="1.0"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityModifyResistance resistanceid="poison" multiplier="0.0"/>
-                <CharacterAbilityModifyResistance resistanceid="paralysis" multiplier="0.0"/>
-                <CharacterAbilityModifyResistance resistanceid="psychosis" multiplier="0.0"/>
-                <CharacterAbilityModifyResistance resistanceid="drunk" multiplier="0.0"/>
-                <CharacterAbilityModifyResistance resistanceid="nausea" multiplier="0.0"/>
-                <CharacterAbilityModifyResistance resistanceid="hallucinating" multiplier="0.0"/>
-                <CharacterAbilityModifyResistance resistanceid="concussion" multiplier="0.0"/>
-                <CharacterAbilityModifyResistance resistanceid="Sleepless_Nightmare" multiplier="0.0"/>
-            </Abilities>
-        </AbilityGroupInterval>
-        <!--键山雏-->
-        <AbilityGroupEffect abilityeffecttype="OnAttacked">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kagiyama_Hina_Character_Effect"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.1"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupInterval Interval="5.0">
-            <Conditions>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kagiyama_Hina_Character_Effect"/>
-                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Misfortune_Curse"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.75"/>
-                <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.75"/>
-            </Abilities>
-        </AbilityGroupInterval>
     </Talent>
 
-
-    <!--神话传说 一个巡回4次，受到攻击后的一分钟内，增加15%烧伤抗性和最大生命值
-        穿着紫苑装束+时：弹幕伤害增加10%，对人类造成的伤害增加5%，对非人类造成的穿甲增加10%
-        穿着女苑装束+时：弹幕伤害增加10%，受到的伤害减少10%，增加10%技能水平
-        -->
-    <Talent identifier="Touhou_ShenMing06_02" trackedstat="Touhou_ShenMing06_Counter" trackedmax="5">
-        <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
-        <Description tag="talentdescription.Touhou_ShenMing06_02"/>
+    <!--神绮-->
+    <Talent identifier="Yokai_ShenMing06_Shinki" trackedstat="Touhou_ShenMing06_Counter" trackedmax="5">
+        <Icon texture="%ModDir%/Images/Talents/ShinkiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing06_Shinki"/>
         <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
             <Abilities>
                 <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing06_Counter"/>
@@ -4360,7 +5371,108 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupEffect>
-        <!--依神紫苑-->
+        <AbilityGroupInterval Interval="3.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shinki_Character_Effect"/>
+                <AbilityConditionAboveVitality vitalitypercentage="1.0"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyResistance resistanceid="poison" multiplier="0.0"/>
+                <CharacterAbilityModifyResistance resistanceid="paralysis" multiplier="0.0"/>
+                <CharacterAbilityModifyResistance resistanceid="psychosis" multiplier="0.0"/>
+                <CharacterAbilityModifyResistance resistanceid="drunk" multiplier="0.0"/>
+                <CharacterAbilityModifyResistance resistanceid="nausea" multiplier="0.0"/>
+                <CharacterAbilityModifyResistance resistanceid="hallucinating" multiplier="0.0"/>
+                <CharacterAbilityModifyResistance resistanceid="concussion" multiplier="0.0"/>
+                <CharacterAbilityModifyResistance resistanceid="Sleepless_Nightmare" multiplier="0.0"/>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--键山雏-->
+    <Talent identifier="Yokai_ShenMing06_Kagiyama_Hina" trackedstat="Touhou_ShenMing06_Counter" trackedmax="5">
+        <Icon texture="%ModDir%/Images/Talents/Kagiyama_HinaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing06_Kagiyama_Hina"/>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing06_Counter"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_ShenMing06_Counter" min="4" invert="true"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_ShenMing06_Effect" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_ShenMing06_Counter" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_ShenMing06_Counter" min="4" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" targetlimb="Torso" delay="0.1" disabledeltatime="true">
+                            <Affliction identifier="Touhou_ShenMing06_Effect" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kagiyama_Hina_Character_Effect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval Interval="5.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kagiyama_Hina_Character_Effect"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Misfortune_Curse"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.75"/>
+                <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.75"/>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--紫苑-->
+    <Talent identifier="Yokai_ShenMing06_02_Shion" trackedstat="Touhou_ShenMing06_Counter" trackedmax="5">
+        <Icon texture="%ModDir%/Images/Talents/ShionTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing06_02_Shion"/>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing06_Counter"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_ShenMing06_Counter" min="4" invert="true"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_ShenMing06_Effect" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_ShenMing06_Counter" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_ShenMing06_Counter" min="4" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" targetlimb="Torso" delay="0.1" disabledeltatime="true">
+                            <Affliction identifier="Touhou_ShenMing06_Effect" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shion_Character_Effect"/>
@@ -4394,7 +5506,40 @@
                 <CharacterAbilityModifyAttackData addedpenetration="0.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--依神女苑-->
+    </Talent>
+
+    <!--女苑-->
+    <Talent identifier="Yokai_ShenMing06_02_Jyoon" trackedstat="Touhou_ShenMing06_Counter" trackedmax="5">
+        <Icon texture="%ModDir%/Images/Talents/JyoonTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing06_02_Jyoon"/>
+        <AbilityGroupEffect abilityeffecttype="OnRoundEnd">
+            <Abilities>
+                <CharacterAbilityResetPermanentStat statidentifier="Touhou_ShenMing06_Counter"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_ShenMing06_Counter" min="4" invert="true"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_ShenMing06_Effect" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="Touhou_ShenMing06_Counter" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="Touhou_ShenMing06_Counter" min="4" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects applytoself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" targetlimb="Torso" delay="0.1" disabledeltatime="true">
+                            <Affliction identifier="Touhou_ShenMing06_Effect" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Jyoon_Character_Effect"/>
@@ -4429,6 +5574,12 @@
     </Talent>
 
 
+    <!--神话传说 一个巡回4次，受到攻击后的一分钟内，增加15%烧伤抗性和最大生命值
+        穿着紫苑装束+时：弹幕伤害增加10%，对人类造成的伤害增加5%，对非人类造成的穿甲增加10%
+        穿着女苑装束+时：弹幕伤害增加10%，受到的伤害减少10%，增加10%技能水平
+        -->
+
+
     <!--本源力量
         穿着秦心装束+时：站立不动时，受到攻击有30%概率减少30%受到的伤害。行走时，远程攻击散布减少10%。奔跑时，近战攻击伤害增加50%
         穿着神绮装束+时：对血量不满的生物造成额外20%的伤害。只要自己血量不满，受到的伤害减少20%
@@ -4436,7 +5587,12 @@
     <Talent identifier="Touhou_ShenMing07">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Indirect_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Touhou_ShenMing07"/>
-        <!--秦心-->
+    </Talent>
+
+    <!--秦心-->
+    <Talent identifier="Yokai_ShenMing07_Kokoro">
+        <Icon texture="%ModDir%/Images/Talents/KokoroTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing07_Kokoro"/>
         <AbilityGroupInterval interval="0.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kokoro_Character_Effect"/>
@@ -4481,7 +5637,12 @@
                 <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.5"/>
             </Abilities>
         </AbilityGroupInterval>
-        <!--神绮-->
+    </Talent>
+
+    <!--神绮-->
+    <Talent identifier="Yokai_ShenMing07_Shinki">
+        <Icon texture="%ModDir%/Images/Talents/ShinkiTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing07_Shinki"/>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shinki_Character_Effect"/>
@@ -4503,7 +5664,12 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.2"/>
             </Abilities>
         </AbilityGroupEffect>
-        <!--键山雏-->
+    </Talent>
+
+    <!--键山雏-->
+    <Talent identifier="Yokai_ShenMing07_Kagiyama_Hina">
+        <Icon texture="%ModDir%/Images/Talents/Kagiyama_HinaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing07_Kagiyama_Hina"/>
         <AbilityGroupInterval interval="0.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Kagiyama_Hina_Character_Effect"/>
@@ -4535,15 +5701,10 @@
         </AbilityGroupInterval>
     </Talent>
 
-
-    <!--本源力量
-        穿着紫苑装束+时：增加10%弹幕伤害。弹幕攻击对拥有厄运缠身的敌人造成伤害后，会立刻削减15%最大生命值
-        穿着女苑装束+时：增加15%最大生命值，减少20%友军伤害
-        -->
-    <Talent identifier="Touhou_ShenMing07_02">
-        <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Indirect_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
-        <Description tag="talentdescription.Touhou_ShenMing07_02"/>
-        <!--依神紫苑-->
+    <!--紫苑-->
+    <Talent identifier="Yokai_ShenMing07_02_Shion">
+        <Icon texture="%ModDir%/Images/Talents/ShionTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing07_02_Shion"/>
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shion_Character_Effect"/>
@@ -4553,7 +5714,6 @@
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
             </Abilities>
         </AbilityGroupEffect>
-
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Shion_Character_Effect"/>
@@ -4574,8 +5734,12 @@
                 </CharacterAbilityApplyStatusEffects>
             </Abilities>
         </AbilityGroupEffect>
+    </Talent>
 
-        <!--依神女苑-->
+    <!--女苑-->
+    <Talent identifier="Yokai_ShenMing07_02_Jyoon">
+        <Icon texture="%ModDir%/Images/Talents/JyoonTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Yokai_ShenMing07_02_Jyoon"/>
         <AbilityGroupInterval interval="10.0">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Jyoon_Character_Effect"/>
@@ -4586,4 +5750,10 @@
             </Abilities>
         </AbilityGroupInterval>
     </Talent>
+
+
+    <!--本源力量
+        穿着紫苑装束+时：增加10%弹幕伤害。弹幕攻击对拥有厄运缠身的敌人造成伤害后，会立刻削减15%最大生命值
+        穿着女苑装束+时：增加15%最大生命值，减少20%友军伤害
+        -->
 </Talents>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--朱鹭子天赋「无名的读书妖怪」（角色天赋，不进 TalentTrees.xml；由装束+ 的 GiveTalentInfo 授予）
+    原则：能写进天赋的都写天赋，affliction 只留推不掉的载体（装束标记 / 书页层数 / 上限 / 技能水平 / 免死）。
+    所有能力组都带装束标记条件，脱掉装束立刻失效。
+    数值口径见 Docs/朱鹭子_装束天赋_实现设计.md §14：书页层数存在容器 aff 上，
+    没出血效应用 Touhou_Tokiko_Cap10（上限 10）、有 MRE_Effect_Tokiko 用 Cap15（上限 15）。
+    门槛百分比按各自容器算 —— ≥5 层：Cap10 0.5 / Cap15 0.3333；≥8 层：Cap10 0.8 / Cap15 0.5333；
+    满层：各自 1.0。容器由 Lua 续期，天赋里不能施加（施加会把 Strength 盖掉）。-->
+<Talents>
+    <Talent identifier="TokikoTalent">
+        <!--临时借神绮的天赋图，等朱鹭子自己的画好再换-->
+        <Icon texture="%ModDir%/Images/Talents/TokikoTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.TokikoTalent"/>
+
+        <!--===== 装束代价：最大生命 -10%、经验获取 -15%、近战伤害 -20% =====-->
+        <AbilityGroupInterval interval="2.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="-0.1"/>
+                <CharacterAbilityModifyStat stattype="ExperienceGainMultiplier" value="-0.15"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="-0.2"/>
+            </Abilities>
+        </AbilityGroupInterval>
+
+        <!--===== 药物使用效果 +10% =====-->
+        <AbilityGroupInterval interval="2.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MedicalItemEffectivenessMultiplier" value="0.1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+
+        <!--===== 生命低于 50%：移动速度 +8%、远程伤害 +10% =====-->
+        <AbilityGroupInterval interval="2.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionAboveVitality vitalitypercentage="0.5" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.08"/>
+                <CharacterAbilityModifyStat stattype="RangedAttackMultiplier" value="0.1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+
+        <!--===== 书页 ≥5 层：技能获取速度 +25%、缓慢恢复 damage / bleeding（10 层容器 / 15 层容器各一条）=====-->
+        <AbilityGroupInterval interval="5.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Cap10" minimumPercentage="0.5"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="SkillGainSpeed" value="0.25"/>
+                <CharacterAbilityApplyStatusEffects SetUser="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <ReduceAffliction type="damage" amount="0.2"/>
+                            <ReduceAffliction type="bleeding" amount="0.4"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="5.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Cap15" minimumPercentage="0.3333"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="SkillGainSpeed" value="0.25"/>
+                <CharacterAbilityApplyStatusEffects SetUser="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <ReduceAffliction type="damage" amount="0.2"/>
+                            <ReduceAffliction type="bleeding" amount="0.4"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+
+        <!--===== 书页 ≥8 层：受到的伤害 -10%（两个容器各一条）=====-->
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Cap10" minimumPercentage="0.8"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Cap15" minimumPercentage="0.5333"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+
+        <!--===== 书页满层：技能水平 +10%（容器自己满层就算，两条分支）=====-->
+        <AbilityGroupInterval interval="2.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Cap10" minimumPercentage="1.0"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Tokiko_FullMark" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="2.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Character_Effect"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Tokiko_Cap15" minimumPercentage="1.0"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Touhou_Tokiko_FullMark" amount="1"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+
+    </Talent>
+</Talents>

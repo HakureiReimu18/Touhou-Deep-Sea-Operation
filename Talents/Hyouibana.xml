@@ -726,10 +726,10 @@
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionAttackData tags="Touhou_Magic_Danmu" ignorenonharmfulattacks="true" weapontype="Ranged"/>
-                <AbilityConditionServerRandom randomchance="0.05"/>
+                <AbilityConditionServerRandom randomchance="0.15"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityHitAffliction affliction="burn" strength="0.45"/>
+                <CharacterAbilityHitAffliction affliction="burn" strength="0.45"  onceperattack="true" dividebylimbcount="true" cooldown="0.2"/>
             </Abilities>
         </AbilityGroupEffect>
     </Talent>
@@ -778,7 +778,7 @@
                 <AbilityConditionServerRandom randomchance="0.05"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityHitAffliction affliction="stun" strength="0.05"/>
+                <CharacterAbilityHitAffliction affliction="stun" strength="0.05" onceperattack="true" dividebylimbcount="true" cooldown="0.2"/>
             </Abilities>
         </AbilityGroupEffect>
     </Talent>
@@ -1505,7 +1505,7 @@
 
     <!--凭依紫苑-->
     <Talent identifier="Hyouibana_Shion">
-        <Icon texture="%ModDir%/Images/Talents/Kagiyama_HinaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Icon texture="%ModDir%/Images/Talents/ShionTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
         <Description tag="talentdescription.Hyouibana_Shion"/>
         <AbilityGroupInterval interval="9.9">
             <Abilities>
@@ -1555,7 +1555,7 @@
 
     <!--凭依女苑-->
     <Talent identifier="Hyouibana_Jyoon">
-        <Icon texture="%ModDir%/Images/Talents/Kagiyama_HinaTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Icon texture="%ModDir%/Images/Talents/JyoonTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
         <Description tag="talentdescription.Hyouibana_Jyoon"/>
         <AbilityGroupInterval interval="9.9">
             <Abilities>
@@ -1593,6 +1593,46 @@
         <AbilityGroupInterval Interval="10.0">
             <Abilities>
                 <CharacterAbilityModifyResistance resistanceid="poison" multiplier="0.7"/>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--凭依红美铃-->
+    <Talent identifier="Hyouibana_Hong_Meirin">
+        <Icon texture="%ModDir%/Images/Talents/Hong_MeirinTalent.png" sheetindex="0,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.Hyouibana_Hong_Meirin"/>
+        <AbilityGroupInterval interval="9.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="Hyouibana_Jyoon_Effect" amount="10.0"/>
+                            <Affliction identifier="Hyouibana_Effect_Flag" amount="10.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="9.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Hyouibana_Effect_Prefect"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" Duration="10.0"
+                                      multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Hyouibana_Effect_Prefect_Jyoon" amount="10.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+
+        <AbilityGroupInterval Interval="10.0">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.05"/>
+                <CharacterAbilityModifyStat stattype="MeleeAttackMultiplier" value="0.1"/>
             </Abilities>
         </AbilityGroupInterval>
     </Talent>

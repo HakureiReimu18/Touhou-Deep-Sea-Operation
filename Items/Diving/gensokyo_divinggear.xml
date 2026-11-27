@@ -2,10 +2,10 @@
 <Items>
 
     <!--幻想潜水服-->
-    <Item name="" identifier="gensokyo_divinggear" subcategory="Touhou" category="Diving,Equipment"
+    <Item name="" aliases="gensokyo_divinggear" identifier="Touhou_gensokyo_divinggear" subcategory="Touhou" category="Diving,Equipment"
           tags="diving,deepdiving,divinggear_wearableindoors,provocative,Touhou_Divinggear" scale="0.5" fireproof="true" description=""
           allowdroppingonswapwith="diving" impactsoundtag="impact_metal_heavy">
-        <Price baseprice="60000" sold="false" minleveldifficulty="45">
+        <Price baseprice="66000" sold="false" minleveldifficulty="45">
             <Price storeidentifier="merchantoutpost" multiplier="0.95" sold="false"/>
             <Price storeidentifier="merchantcity" multiplier="0.95" sold="false" minavailable="1"/>
             <Price storeidentifier="merchantresearch" multiplier="1.3" sold="false" minavailable="1"/>
@@ -13,17 +13,17 @@
             <Price storeidentifier="merchantmine" multiplier="1.25" sold="false"/>
         </Price>
         <Deconstruct time="15">
-            <Item identifier="Power_Point" amount="3"/>
-            <Item identifier="Score_Point" amount="3"/>
+            <Item identifier="Touhou_Power_Point" amount="3"/>
+            <Item identifier="Touhou_Score_Point" amount="3"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiresrecipe="true" requiredtime="20">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiresrecipe="true" requiredtime="20">
             <RequiredSkill identifier="mechanical" level="90"/>
             <RequiredSkill identifier="electrical" level="90"/>
             <RequiredSkill identifier="medical" level="90"/>
             <RequiredItem tag="tsm_touhou_item_3" amount="3"/>
-            <RequiredItem identifier="Power_Point" amount="3"/>
+            <RequiredItem identifier="Touhou_Power_Point" amount="3"/>
             <RequiredItem identifier="organicfiber" amount="3"/>
-            <RequiredItem identifier="Score_Point" amount="3"/>
+            <RequiredItem identifier="Touhou_Score_Point" amount="3"/>
         </Fabricate>
         <InventoryIcon texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_3.png" sourcerect="0,0,64,64" origin="0.5,0.5"/>
         <!--
@@ -100,24 +100,24 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.9"/>
 
-            <StatusEffect type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_HullAir" type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
             <!-- Refill oxygen when the suit is contained. -->
-            <StatusEffect type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankCabinetRefill" type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
                 <Conditional Voltage="gt 0.01" targetcontainer="true" targetgrandparent="true" targetitemcomponent="Powered"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAir" type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
                           targetslot="0">
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained" Condition="0.04" comparison="And" targetslot="0" Interval="1.0" Duration="1.0">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWornRefill" type="OnWearing" target="Contained" Condition="0.04" comparison="And" targetslot="0" Interval="1.0" Duration="1.0">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" HullOxygenPercentage="gt 50"/>
                 <Conditional InWater="false"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
             <!-- consume oxygen if not in water and there's not enough oxygen in the hull -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.04" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankDryUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.04" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -127,7 +127,7 @@
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
             <!-- consume oxygen if in water -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.08" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWetUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.08" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -167,7 +167,7 @@
         <ItemContainer capacity="0" hideitems="true" containedstateindicatorstyle="tank" containedstateindicatorslot="0" slotsperrow="2">
             <Containable identifiers="oxygentank,oxygeniteshard,oxygenitetank,oxygensource"/>
             <SlotIcon slotindex="0" texture="Content/UI/ContainerIndicators.png" sourcerect="1,93,120,29" origin="0.5,0.45"/>
-            <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="384,448,64,64" origin="0.5,0.5"/>
+            <SlotIcon slotindex="1" texture="%ModDir%/Images/UI/Touhou_Auto_Inject_Icon.png" sourcerect="0,0,128,128" origin="0.5,0.5"/>
             <SlotIcon slotindex="2" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="3" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="4" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
@@ -269,13 +269,13 @@
             <Price storeidentifier="merchantmine" multiplier="1.25" sold="false"/>
         </Price>
         <Deconstruct time="10">
-            <Item identifier="Magic_Material" amount="3"/>
+            <Item identifier="Touhou_Magic_Material" amount="3"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="30">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="30">
             <RequiredSkill identifier="Touhou_Magic" level="70"/>
             <RequiredSkill identifier="medical" level="50"/>
-            <RequiredItem identifier="Power_Point"/>
-            <RequiredItem identifier="Seven_Elements_Alchemical_Fake" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+            <RequiredItem identifier="Touhou_Seven_Elements_Alchemical_Fake" amount="2"/>
             <RequiredItem identifier="organicfiber" amount="4"/>
         </Fabricate>
         <InventoryIcon texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_6.png" sourcerect="0,0,64,64" origin="0.5,0.5"/>
@@ -357,24 +357,24 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.6"/>
 
-            <StatusEffect type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_HullAir" type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
             <!-- Refill oxygen when the suit is contained. -->
-            <StatusEffect type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankCabinetRefill" type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
                 <Conditional Voltage="gt 0.01" targetcontainer="true" targetgrandparent="true" targetitemcomponent="Powered"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAir" type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
                           targetslot="0">
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained" Condition="0.04" comparison="And" targetslot="0" Interval="1.0" Duration="1.0">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWornRefill" type="OnWearing" target="Contained" Condition="0.04" comparison="And" targetslot="0" Interval="1.0" Duration="1.0">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" HullOxygenPercentage="gt 50"/>
                 <Conditional InWater="false"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
             <!-- consume oxygen if not in water and there's not enough oxygen in the hull -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.07" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankDryUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.07" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -384,7 +384,7 @@
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
             <!-- consume oxygen if in water -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.14" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWetUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.14" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -512,7 +512,7 @@
     </Item>
 
     <!--秘境潜水服-->
-    <Item name="" identifier="Ether_Divinggear" subcategory="Touhou" category="Diving,Equipment"
+    <Item name="" aliases="Ether_Divinggear" identifier="Touhou_Ether_Divinggear" subcategory="Touhou" category="Diving,Equipment"
           tags="diving,deepdiving,divinggear_wearableindoors,provocative,Touhou_Divinggear" scale="0.5" fireproof="true" description=""
           allowdroppingonswapwith="diving" impactsoundtag="impact_metal_heavy">
         <PreferredContainer primary="divingsuitcontainer"/>
@@ -526,12 +526,12 @@
             <Price storeidentifier="merchantmine" multiplier="1.25" sold="false"/>
         </Price>
         <Deconstruct time="10">
-            <Item identifier="Magic_Material" amount="4"/>
+            <Item identifier="Touhou_Magic_Material" amount="4"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="25">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="25">
             <RequiredSkill identifier="medical" level="50"/>
             <RequiredSkill identifier="Touhou_Magic" level="20"/>
-            <RequiredItem identifier="Magic_Material" amount="4"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="4"/>
             <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
             <RequiredItem identifier="organicfiber" amount="4"/>
         </Fabricate>
@@ -617,22 +617,22 @@
 
 
             <!-- Refill oxygen when the suit is contained. -->
-            <StatusEffect type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankCabinetRefill" type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
                 <Conditional Voltage="gt 0.01" targetcontainer="true" targetgrandparent="true" targetitemcomponent="Powered"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAir" type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
                           targetslot="0">
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained" Condition="0.04" comparison="And" targetslot="0" Interval="1.0" Duration="1.0">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWornRefill" type="OnWearing" target="Contained" Condition="0.04" comparison="And" targetslot="0" Interval="1.0" Duration="1.0">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" HullOxygenPercentage="gt 50"/>
                 <Conditional InWater="false"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
             <!-- consume oxygen if not in water and there's not enough oxygen in the hull -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.1" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankDryUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.1" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -642,7 +642,7 @@
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
             <!-- consume oxygen if in water -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.2" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWetUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.2" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -764,10 +764,10 @@
     </Item>
 
     <!--魔力披纱（白）-->
-    <Item name="" identifier="Magic_Veil" subcategory="Touhou" category="Diving,Equipment"
+    <Item name="" aliases="Magic_Veil" identifier="Touhou_Magic_Veil" subcategory="Touhou" category="Diving,Equipment"
           tags="mediumitem,bigitem,diving,deepdiving,divinggear_wearableindoors,provocative,Magic_Veil,Touhou_Divinggear,deepdivinglarge,Touhou_SelfOxygen" scale="0.25" fireproof="true" description=""
           allowdroppingonswapwith="diving" impactsoundtag="impact_metal_heavy">
-        <Price baseprice="4000" minleveldifficulty="30">
+        <Price baseprice="2600" minleveldifficulty="30">
             <Price storeidentifier="merchantoutpost" multiplier="0.95" sold="false"/>
             <Price storeidentifier="merchantcity" multiplier="0.95" minavailable="1"/>
             <Price storeidentifier="merchantresearch" multiplier="1.3" minavailable="1"/>
@@ -776,13 +776,12 @@
         </Price>
         <Deconstruct time="5">
             <Item identifier="organicfiber" amount="4"/>
-            <Item identifier="Power_Point"/>
+            <Item identifier="Touhou_Score_Point"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="15">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="15">
             <RequiredSkill identifier="Touhou_Magic" level="50"/>
-            <RequiredItem identifier="Touhou_Bottle_Element" amount="5"/>
-            <RequiredItem identifier="Seven_Elements_Alchemical_Fake"/>
-            <RequiredItem identifier="Power_Point"/>
+            <RequiredItem identifier="Touhou_Bottle_Element" amount="3"/>
+            <RequiredItem identifier="Touhou_Score_Point" amount="2"/>
             <RequiredItem identifier="organicfiber" amount="4"/>
         </Fabricate>
         <InventoryIcon texture="%ModDir%/Images/Divinggear/Magic_Veil.png" sourcerect="0,0,196,244" origin="0.5,0.5"/>
@@ -860,16 +859,16 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.5"/>
             <!--自动填满氧气 -->
-            <StatusEffect type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
-            <StatusEffect type="Always" target="This" Condition="0.4" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilIdleAir" type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilRecharge" type="Always" target="This" Condition="0.4" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
                 <Conditional HullOxygenPercentage="gt 50"/>
                 <Conditional InWater="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAir" type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
                 <Conditional IsDead="false"/>
                 <Conditional condition="gt 0.0"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAlarm" type="OnWearing" target="This" comparison="and">
                 <Conditional condition="lt 5.0"/>
                 <Conditional condition="gte 0.0"/>
                 <Sound file="Content/Items/WarningBeepSlow.ogg" range="250" loop="true"/>
@@ -882,7 +881,7 @@
 
             <!--魔力披纱效果-->
             <StatusEffect type="OnWearing" target="Character" Interval="3.0" Duration="3.0">
-                <Affliction identifier="Magic_Veil_Effect01" strength="10"/>
+                <Affliction identifier="Magic_Veil_Starter_Effect" strength="10"/>
             </StatusEffect>
             <StatusEffect type="OnWearing" target="Character" interval="5">
                 <GiveTalentInfo giverandom="false" talentidentifiers="Gensokyo_Divinggear_Talent"/>
@@ -892,7 +891,7 @@
                             damagesound="LimbArmor" deflectprojectiles="true"/>
             <damagemodifier armorsector="0.0,360.0" afflictiontypes="bleeding,infection" damagemultiplier="0.5" probabilitymultiplier="0.6"
                             damagesound="LimbArmor" deflectprojectiles="true"/>
-            <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.3" damagesound="LimbArmor"
+            <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.5" damagesound="LimbArmor"
                             deflectprojectiles="true"/>
             <damagemodifier armorsector="0.0,360.0" afflictiontypes="debuff" damagemultiplier="0.85" damagesound="LimbArmor"
                             deflectprojectiles="true"/>
@@ -989,7 +988,7 @@
     </Item>
 
     <!--魔力披纱(粉)-->
-    <Item name="" identifier="Magic_Veil02" subcategory="Touhou" category="Diving,Equipment" variantof="Magic_Veil"
+    <Item name="" aliases="Magic_Veil02" identifier="Touhou_Magic_Veil02" subcategory="Touhou" category="Diving,Equipment" variantof="Touhou_Magic_Veil"
           tags="mediumitem,bigitem,diving,deepdiving,divinggear_wearableindoors,provocative,Magic_Veil,Touhou_Divinggear,deepdivinglarge,Touhou_SelfOxygen" scale="0.25" fireproof="true" description=""
           allowdroppingonswapwith="diving" impactsoundtag="impact_metal_heavy">
         <Sprite name="Combat Diving Suit Item" texture="%ModDir%/Images/Divinggear/Magic_Veil02.png" sourcerect="0,0,196,244" depth="0.45"
@@ -1053,16 +1052,16 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.5"/>
             <!--自动填满氧气 -->
-            <StatusEffect type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
-            <StatusEffect type="Always" target="This" Condition="0.4" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilIdleAir" type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilRecharge" type="Always" target="This" Condition="0.4" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
                 <Conditional HullOxygenPercentage="gt 50"/>
                 <Conditional InWater="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAir" type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
                 <Conditional IsDead="false"/>
                 <Conditional condition="gt 0.0"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAlarm" type="OnWearing" target="This" comparison="and">
                 <Conditional condition="lt 5.0"/>
                 <Conditional condition="gte 0.0"/>
                 <Sound file="Content/Items/WarningBeepSlow.ogg" range="250" loop="true"/>
@@ -1075,7 +1074,7 @@
 
             <!--魔力披纱效果-->
             <StatusEffect type="OnWearing" target="Character" Interval="3.0" Duration="3.0">
-                <Affliction identifier="Magic_Veil_Effect01" strength="10"/>
+                <Affliction identifier="Magic_Veil_Starter_Effect" strength="10"/>
             </StatusEffect>
             <StatusEffect type="OnWearing" target="Character" interval="5">
                 <GiveTalentInfo giverandom="false" talentidentifiers="Gensokyo_Divinggear_Talent"/>
@@ -1085,7 +1084,7 @@
                             damagesound="LimbArmor" deflectprojectiles="true"/>
             <damagemodifier armorsector="0.0,360.0" afflictiontypes="bleeding,infection" damagemultiplier="0.5" probabilitymultiplier="0.6"
                             damagesound="LimbArmor" deflectprojectiles="true"/>
-            <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.3" damagesound="LimbArmor"
+            <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.5" damagesound="LimbArmor"
                             deflectprojectiles="true"/>
             <damagemodifier armorsector="0.0,360.0" afflictiontypes="debuff" damagemultiplier="0.85" damagesound="LimbArmor"
                             deflectprojectiles="true"/>
@@ -1096,6 +1095,229 @@
             <SkillModifier skillidentifier="medical" skillvalue="10"/>
             <SkillModifier skillidentifier="Touhou_Magic" skillvalue="35"/>
         </Wearable>
+    </Item>
+
+    <!--月光斗篷-->
+    <Item name="" identifier="Touhou_Moonlight_Cloak" subcategory="Touhou" category="Diving,Equipment"
+          tags="mediumitem,bigitem,diving,deepdiving,divinggear_wearableindoors,provocative,Touhou_Divinggear,deepdivinglarge,Touhou_SelfOxygen" scale="0.25" fireproof="true" description=""
+          allowdroppingonswapwith="diving" impactsoundtag="impact_metal_heavy">
+        <Price baseprice="8000" minleveldifficulty="30">
+            <Price storeidentifier="merchantoutpost" multiplier="0.95" sold="false"/>
+            <Price storeidentifier="merchantcity" multiplier="0.95" minavailable="1"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.3" minavailable="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1.25" sold="false"/>
+            <Price storeidentifier="merchantmine" multiplier="1.25" sold="false"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="organicfiber" amount="4"/>
+            <Item identifier="Touhou_Power_Point"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="15">
+            <RequiredSkill identifier="Touhou_Magic" level="50"/>
+            <RequiredItem identifier="Touhou_Bottle_Element" amount="5"/>
+            <RequiredItem identifier="Touhou_Seven_Elements_Alchemical_Fake"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+            <RequiredItem identifier="organicfiber" amount="4"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Divinggear/Moonlight_Cloak.png" sourcerect="0,0,168,292" origin="0.5,0.5"/>
+        <!--
+      <Sprite name="Diving Suit" texture="DivingSuit_Item.png" sourcerect="157,0,90,307" depth="0.55" origin="0.4888889,0.5439739" />
+      -->
+        <Sprite name="Combat Diving Suit Item" texture="%ModDir%/Images/Divinggear/Moonlight_Cloak.png" sourcerect="0,0,168,292" depth="0.45"
+                origin="0.5,0.5"/>
+        <Body radius="40" width="34" density="11"/>
+        <CustomInterface canbeselected="false" drawhudwhenequipped="false">
+            <GuiFrame relativesize="0.1,0.08" anchor="BottomLeft" absoluteoffset="20,148" style="ItemUI_Transparent"/>
+            <TickBox text="Text.Touhou_Light" IsOn="true">
+                <StatusEffect type="OnUse" target="This" IsOn="true" setvalue="true">
+                    <RequiredItem items="Touhou_White_Hooked_Jade,Touhou_Peace_Hooked_Jade" type="Contained"/>
+                </StatusEffect>
+                <StatusEffect type="OnSecondaryUse" target="This" IsOn="false" setvalue="true" />
+            </TickBox>
+        </CustomInterface>
+        <Wearable slots="OuterClothes" msg="ItemMsgEquipSelect" displaycontainedstatus="true" canbeselected="false" canbepicked="true"
+                  pickkey="Select">
+            <sprite name="Combat Diving Suit Helmet Wearable" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" limb="Head"
+                    inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.65" hidelimb="false" alphaclipotherwearables="false"
+                    sourcerect="32,32,32,32" origin="0.5,0.5">
+                <LightComponent range="1600.0" lightcolor="140,140,140,130" powerconsumption="infinity" IsOn="true">
+                    <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="395,15,1,1" origin="0.15,0"/>
+                </LightComponent>
+            </sprite>
+            <sprite name="Combat Diving Suit Torso" texture="%ModDir%/Images/Divinggear/Moonlight_Cloak.png" sourcerect="0,0,168,292" origin="0.855,0.185" scale="0.92" rotation="2"
+                    limb="Torso" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="false"
+                    inheritsourcerect="false"/>
+            <sprite name="Combat Diving Suit Right Hand" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="RightHand" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Left Hand" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="LeftHand" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Right Lower Arm" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="RightArm" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Left Lower Arm" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="LeftArm" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Right Upper Arm" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="RightForearm" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Left Upper Arm" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="LeftForearm" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Waist" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32" limb="Waist"
+                    hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true" inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Right Thigh" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="RightThigh" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Left Thigh" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="LeftThigh" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Right Leg" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="RightLeg" hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true"
+                    inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Left Leg" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32" limb="LeftLeg"
+                    hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true" inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Left Shoe" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="LeftFoot" sound="footstep_armor_heavy" hidelimb="false" inherittexturescale="true" hideotherwearables="false"
+                    inheritorigin="true" inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit Right Shoe" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32"
+                    limb="RightFoot" sound="footstep_armor_heavy" hidelimb="false" inherittexturescale="true" hideotherwearables="false"
+                    inheritorigin="true" inheritsourcerect="true"/>
+            <sprite name="Combat Diving Suit HumanTail" texture="%ModDir%/Images/Divinggear/Yin_Yang_Orb_0.png" sourcerect="32,32,32,32" limb="Tail"
+                    hidelimb="false" inherittexturescale="true" hideotherwearables="false" inheritorigin="true" inheritsourcerect="true"/>
+            <StatusEffect type="OnWearing" target="Character" HideFace="true" ObstructVision="false" PressureProtection="8000.0"
+                          LowPassMultiplier="0.7" setvalue="true" Interval="1.0" Duration="1.0" disabledeltatime="true">
+            </StatusEffect>
+            <StatusEffect type="OnWearing" target="Character" PressureProtection="9000.0" setvalue="true" Interval="1.0" Duration="1.0">
+                <RequiredItem items="Touhou_Smooth_Hooked_Jade" type="Contained"/>
+            </StatusEffect>
+            <StatusEffect type="OnWearing" target="Character" Interval="1.0" Duration="1.0">
+                <TriggerAnimation Type="Walk" filename="HumanWalk" priority="10" ExpectedSpecies="Human"/>
+            </StatusEffect>
+            <StatValue stattype="FlowResistance" value="0.5"/>
+            <!--自动填满氧气 -->
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilIdleAir" type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilRecharge" type="Always" target="This" Condition="0.4" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
+                <Conditional HullOxygenPercentage="gt 50"/>
+                <Conditional InWater="false"/>
+            </StatusEffect>
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAir" type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
+                <Conditional IsDead="false"/>
+                <Conditional condition="gt 0.0"/>
+            </StatusEffect>
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAlarm" type="OnWearing" target="This" comparison="and">
+                <Conditional condition="lt 5.0"/>
+                <Conditional condition="gte 0.0"/>
+                <Sound file="Content/Items/WarningBeepSlow.ogg" range="250" loop="true"/>
+            </StatusEffect>
+
+            <StatusEffect type="OnWearing" target="This,Character" voltage="1.0" interval="1.0" duration="1.0" setvalue="true" comparison="and">
+                <Conditional IsLocalPlayer="true" />
+                <RequiredItem items="Touhou_White_Hooked_Jade,Touhou_Peace_Hooked_Jade" type="Contained"/>
+            </StatusEffect>
+
+            <StatusEffect type="OnWearing" target="Character" Interval="1.0" disabledeltatime="true">
+                <Affliction identifier="Touhou_Moonlight_Cloak_Resistance" strength="1"/>
+            </StatusEffect>
+            <StatusEffect type="OnWearing" target="Character" interval="5">
+                <GiveTalentInfo giverandom="false" talentidentifiers="Gensokyo_Divinggear_Talent"/>
+            </StatusEffect>
+
+            <damagemodifier armorsector="0.0,360.0" afflictiontypes="damage" damagemultiplier="0.88"
+                            damagesound="LimbArmor" deflectprojectiles="true"/>
+            <damagemodifier armorsector="0.0,360.0" afflictiontypes="bleeding,infection" damagemultiplier="0.5" probabilitymultiplier="0.6"
+                            damagesound="LimbArmor" deflectprojectiles="true"/>
+            <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.3" damagesound="LimbArmor"
+                            deflectprojectiles="true"/>
+            <damagemodifier armorsector="0.0,360.0" afflictiontypes="debuff" damagemultiplier="0.85" damagesound="LimbArmor"
+                            deflectprojectiles="true"/>
+            <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="stun" damagemultiplier="0.55" damagesound="LimbArmor"
+                            deflectprojectiles="true"/>
+            <SkillModifier skillidentifier="medical" skillvalue="10"/>
+            <SkillModifier skillidentifier="Touhou_Magic" skillvalue="35"/>
+        </Wearable>
+        <ItemContainer capacity="0" hideitems="true" slotsperrow="2">
+            <Containable identifiers="oxygentank,weldingfueltank,oxygeniteshard,oxygenitetank,incendiumfueltank,oxygensource"/>
+            <SlotIcon slotindex="0" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
+            <SlotIcon slotindex="1" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
+            <SlotIcon slotindex="2" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
+            <SlotIcon slotindex="3" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
+            <SubContainer capacity="4" maxstacksize="1">
+                <Containable items="Touhou_Hooked_Jade"/>
+                <Containable items="Touhou_Peace_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect02" strength="10"/>
+                    </StatusEffect>
+                    <StatusEffect type="OnContaining" target="This" Interval="1.0" TargetItemComponent="CustomInterface" drawhudwhenequipped="true"
+                                  setvalue="true"/>
+                    <StatusEffect type="OnRemoved" target="This" TargetItemComponent="CustomInterface" drawhudwhenequipped="false" setvalue="true"/>
+                </Containable>
+                <Containable items="Touhou_Hard_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect03" strength="10"/>
+                    </StatusEffect>
+                </Containable>
+                <Containable items="Touhou_Soft_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect04" strength="10"/>
+                    </StatusEffect>
+                </Containable>
+                <Containable items="Touhou_Warm_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect05" strength="10"/>
+                    </StatusEffect>
+                </Containable>
+                <Containable items="Touhou_Boiling_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect06" strength="10"/>
+                    </StatusEffect>
+                </Containable>
+                <Containable items="Touhou_Icy_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect07" strength="10"/>
+                    </StatusEffect>
+                </Containable>
+                <Containable items="Touhou_White_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect08" strength="10"/>
+                    </StatusEffect>
+                    <StatusEffect type="OnContaining" target="This" Interval="1.0" TargetItemComponent="CustomInterface" drawhudwhenequipped="true"
+                                  setvalue="true"/>
+                    <StatusEffect type="OnRemoved" target="This" TargetItemComponent="CustomInterface" drawhudwhenequipped="false" setvalue="true"/>
+                </Containable>
+                <Containable items="Touhou_Black_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Character,Contained" Interval="10.0" setvalue="true"
+                                  multiplyafflictionsbymaxvitality="true">
+                        <Affliction identifier="Boudary_Divinggear_Effect09" strength="10"/>
+                    </StatusEffect>
+                </Containable>
+<!--                <Containable items="Touhou_Hooked_Jade">
+                    <StatusEffect type="OnWearing" target="Contained" Interval="1.0" disabledeltatime="true" condition="-0.01">
+                        <Conditional Touhou_Hooked_Jade_Condition_Down_Effect="gt 0" TargetContainer="true" TargetGrandparent="true"/>
+                    </StatusEffect>
+                    <StatusEffect type="OnWearing" target="Contained" Interval="1.0" disabledeltatime="true" condition="-0.01">
+                        <Conditional Touhou_Hooked_Jade_Condition_Down_Effect="gt 20" TargetContainer="true" TargetGrandparent="true"/>
+                    </StatusEffect>
+                    <StatusEffect type="OnWearing" target="Contained" Interval="1.0" disabledeltatime="true" condition="-0.02">
+                        <Conditional Touhou_Hooked_Jade_Condition_Down_Effect="gt 40" TargetContainer="true" TargetGrandparent="true"/>
+                    </StatusEffect>
+                    <StatusEffect type="OnWearing" target="Contained" Interval="1.0" disabledeltatime="true" condition="-0.02">
+                        <Conditional Touhou_Hooked_Jade_Condition_Down_Effect="gt 60" TargetContainer="true" TargetGrandparent="true"/>
+                    </StatusEffect>
+                </Containable>-->
+            </SubContainer>
+        </ItemContainer>
+        <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="0,-50" handle1="-10,-20" handle2="10,-20" holdangle="45"
+                  msg="ItemMsgPickUpUse" canbeselected="false" canbepicked="true" pickkey="Use"/>
+        <aitarget maxsightrange="1500"/>
     </Item>
 
     <!--二色莲花蝶-->
@@ -1111,11 +1333,11 @@
         </Price>
         <Deconstruct time="10">
             <Item identifier="organicfiber" amount="4"/>
-            <Item identifier="Power_Point" amount="2"/>
+            <Item identifier="Touhou_Power_Point" amount="2"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="15">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="15">
             <RequiredSkill identifier="Touhou_Magic" level="50"/>
-            <RequiredItem identifier="Seven_Elements_Alchemical" amount="2"/>
+            <RequiredItem identifier="Touhou_Seven_Elements_Alchemical" amount="2"/>
             <RequiredItem identifier="Touhou_Precious_Metal"/>
             <RequiredItem identifier="organicfiber" amount="4"/>
         </Fabricate>
@@ -1197,16 +1419,16 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.8"/>
             <!--自动填满氧气 -->
-            <StatusEffect type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
-            <StatusEffect type="Always" target="This" Condition="0.1" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilIdleAir" type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilRecharge" type="Always" target="This" Condition="0.1" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
                 <Conditional HullOxygenPercentage="gt 50"/>
                 <Conditional InWater="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAir" type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
                 <Conditional IsDead="false"/>
                 <Conditional condition="gt 0.0"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAlarm" type="OnWearing" target="This" comparison="and">
                 <Conditional condition="lt 5.0"/>
                 <Conditional condition="gte 0.0"/>
                 <Sound file="Content/Items/WarningBeepSlow.ogg" range="250" loop="true"/>
@@ -1256,7 +1478,7 @@
         </Wearable>
         <ItemContainer capacity="0" hideitems="true" slotsperrow="2">
             <Containable identifiers="oxygentank,oxygeniteshard,oxygenitetank,oxygensource"/>
-            <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="384,448,64,64" origin="0.5,0.5"/>
+            <SlotIcon slotindex="0" texture="%ModDir%/Images/UI/Touhou_Auto_Inject_Icon.png" sourcerect="0,0,128,128" origin="0.5,0.5"/>
             <SlotIcon slotindex="1" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="2" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="3" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
@@ -1356,10 +1578,10 @@
             <Price storeidentifier="merchantmine" multiplier="1.25"/>
         </Price>
         <Deconstruct time="15">
-            <Item identifier="Score_Point" />
+            <Item identifier="Touhou_Score_Point" />
             <Item identifier="steel" amount="6"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="10">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
             <RequiredSkill identifier="mechanical" level="20"/>
             <RequiredSkill identifier="weapons" level="20"/>
             <RequiredSkill identifier="Touhou_Magic" level="20"/>
@@ -1367,7 +1589,7 @@
             <RequiredItem identifier="steel" amount="6"/>
             <RequiredItem identifier="ballisticfiber" amount="4"/>
             <RequiredItem identifier="organicfiber" amount="4"/>
-            <RequiredItem identifier="Score_Point" amount="4"/>
+            <RequiredItem identifier="Touhou_Score_Point" amount="4"/>
         </Fabricate>
         <InventoryIcon texture="%ModDir%/Images/Divinggear/Touhou_Hyouibana_Armor/Touhou_Hyouibana_Armor00.png" origin="0.5,0.5"
                        sourcerect="321,86,96,190"/>
@@ -1426,13 +1648,13 @@
                 <Affliction identifier="Touhou_Hyouibana_Armor_Effect_No_Fuel" strength="10"/>
             </StatusEffect>
 
-            <StatusEffect type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_HullAir" type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
             <!-- Refill oxygen when the suit is contained. -->
-            <StatusEffect type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankCabinetRefill" type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
                 <Conditional Voltage="gt 0.01" targetcontainer="true" targetgrandparent="true" targetitemcomponent="Powered"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAir" type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
                           targetslot="0">
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
@@ -1443,7 +1665,7 @@
                             <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false" />
                         </StatusEffect>-->
             <!-- consume oxygen if not in water and there's not enough oxygen in the hull -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.06" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankDryUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.06" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -1453,7 +1675,7 @@
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
             <!-- consume oxygen if in water -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.12" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWetUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.12" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -1495,7 +1717,7 @@
             <SlotIcon slotindex="0" texture="Content/UI/ContainerIndicators.png" sourcerect="1,93,120,29" origin="0.5,0.45"/>
             <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="192,448,64,64" origin="0.5,0.5"/>
             <SlotIcon slotindex="2" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
-            <StatusEffect type="OnWearing" target="Contained" targetslot="0" playsoundonrequireditemfailure="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAlarm" type="OnWearing" target="Contained" targetslot="0" playsoundonrequireditemfailure="true">
                 <RequiredItem items="oxygensource" type="Contained" targetslot="0" matchonempty="true"/>
                 <Conditional condition="lte 0.0"/>
                 <Sound file="Content/Items/WarningBeep.ogg" range="500" loop="true"/>
@@ -1603,12 +1825,12 @@
         <Deconstruct time="10">
             <Item identifier="Touhou_Hyouibana_Armor_Basic"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="10">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
             <RequiredSkill identifier="mechanical" level="70"/>
             <RequiredSkill identifier="weapons" level="70"/>
             <RequiredSkill identifier="Touhou_Magic" level="70"/>
             <RequiredItem identifier="Touhou_Hyouibana_Armor_Basic"/>
-            <RequiredItem identifier="Seven_Elements_Alchemical" amount="2"/>
+            <RequiredItem identifier="Touhou_Seven_Elements_Alchemical" amount="2"/>
             <RequiredItem identifier="Touhou_Base_Metal" amount="6"/>
         </Fabricate>
         <!--
@@ -1689,13 +1911,13 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.2"/>
 
-            <StatusEffect type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_HullAir" type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
             <!-- Refill oxygen when the suit is contained. -->
-            <StatusEffect type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankCabinetRefill" type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
                 <Conditional Voltage="gt 0.01" targetcontainer="true" targetgrandparent="true" targetitemcomponent="Powered"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAir" type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
                           targetslot="0">
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
@@ -1706,7 +1928,7 @@
                             <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false" />
                         </StatusEffect>-->
             <!-- consume oxygen if not in water and there's not enough oxygen in the hull -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.02" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankDryUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.02" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -1716,7 +1938,7 @@
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
             <!-- consume oxygen if in water -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.04" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWetUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.04" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -1765,7 +1987,7 @@
             <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="192,448,64,64" origin="0.5,0.5"/>
             <SlotIcon slotindex="2" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="3" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
-            <StatusEffect type="OnWearing" target="Contained" targetslot="0" playsoundonrequireditemfailure="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAlarm" type="OnWearing" target="Contained" targetslot="0" playsoundonrequireditemfailure="true">
                 <RequiredItem items="oxygensource" type="Contained" targetslot="0" matchonempty="true"/>
                 <Conditional condition="lte 0.0"/>
                 <Sound file="Content/Items/WarningBeep.ogg" range="500" loop="true"/>
@@ -1878,7 +2100,7 @@
         <Deconstruct time="15">
             <Item identifier="Touhou_Hyouibana_Armor_Alchemical"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="10">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
             <RequiredSkill identifier="Touhou_Magic" level="100"/>
             <RequiredItem identifier="Touhou_Hyouibana_Armor_Alchemical"/>
             <RequiredItem tag="tsm_touhou_item_3" amount="3"/>
@@ -1972,13 +2194,13 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.5"/>
 
-            <StatusEffect type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_HullAir" type="OnWearing" target="Character" OxygenAvailable="0.0" UseHullOxygen="true"/>
             <!-- Refill oxygen when the suit is contained. -->
-            <StatusEffect type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankCabinetRefill" type="OnContained" target="Contained" Condition="1.0" targetslot="0" interval="1" disabledeltatime="true">
                 <Conditional Voltage="gt 0.01" targetcontainer="true" targetgrandparent="true" targetitemcomponent="Powered"/>
                 <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAir" type="OnWearing" target="Contained,Character" UseHullOxygen="false" OxygenAvailable="1000.0" comparison="And"
                           targetslot="0">
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
@@ -1989,7 +2211,7 @@
                             <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false" />
                         </StatusEffect>-->
             <!-- consume oxygen if not in water and there's not enough oxygen in the hull -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.02" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankDryUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.02" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -1999,7 +2221,7 @@
                 <RequiredItem items="oxygensource" type="Contained"/>
             </StatusEffect>
             <!-- consume oxygen if in water -->
-            <StatusEffect type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.04" comparison="And" targetslot="0" Interval="1.0"
+            <StatusEffect statuseffecttags="th_suitoxygen_TankWetUse" type="OnWearing" target="Contained" UseHullOxygen="false" Condition="-0.04" comparison="And" targetslot="0" Interval="1.0"
                           disabledeltatime="true">
                 <Conditional targetcontainer="true" targetgrandparent="true" IsDead="false"/>
                 <Conditional targetcontainer="true" targetgrandparent="true" DecreasedOxygenConsumption="lt 99"/>
@@ -2050,7 +2272,7 @@
             <SlotIcon slotindex="3" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="4" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="5" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
-            <StatusEffect type="OnWearing" target="Contained" targetslot="0" playsoundonrequireditemfailure="true">
+            <StatusEffect statuseffecttags="th_suitoxygen_TankAlarm" type="OnWearing" target="Contained" targetslot="0" playsoundonrequireditemfailure="true">
                 <RequiredItem items="oxygensource" type="Contained" targetslot="0" matchonempty="true"/>
                 <Conditional condition="lte 0.0"/>
                 <Sound file="Content/Items/WarningBeep.ogg" range="500" loop="true"/>
@@ -2511,7 +2733,7 @@
         <Deconstruct time="5">
             <Item identifier="organicfiber" amount="4"/>
         </Deconstruct>
-        <Fabricate suitablefabricators="Magic_Altar" requiredtime="15">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="15">
             <RequiredSkill identifier="Touhou_Magic" level="50"/>
             <RequiredItem identifier="Touhou_Bottle_Element" amount="5"/>
             <RequiredItem tag="tsm_touhou_item_3" />
@@ -2592,16 +2814,16 @@
             </StatusEffect>
             <StatValue stattype="FlowResistance" value="0.5"/>
             <!--自动填满氧气 -->
-            <StatusEffect type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
-            <StatusEffect type="Always" target="This" Condition="0.4" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilIdleAir" type="OnWearing" target="This" OxygenAvailable="0.0" UseHullOxygen="true"/>
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilRecharge" type="Always" target="This" Condition="0.4" targetslot="0" comparison="And" Interval="1.0" Duration="1.0">
                 <Conditional HullOxygenPercentage="gt 50"/>
                 <Conditional InWater="false"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAir" type="OnWearing" target="This,Character" OxygenAvailable="1000.0" Condition="-0.04" comparison="and">
                 <Conditional IsDead="false"/>
                 <Conditional condition="gt 0.0"/>
             </StatusEffect>
-            <StatusEffect type="OnWearing" target="This" comparison="and">
+            <StatusEffect statuseffecttags="th_suitoxygen_VeilAlarm" type="OnWearing" target="This" comparison="and">
                 <Conditional condition="lt 5.0"/>
                 <Conditional condition="gte 0.0"/>
                 <Sound file="Content/Items/WarningBeepSlow.ogg" range="250" loop="true"/>
@@ -2638,7 +2860,7 @@
         </Wearable>
         <ItemContainer capacity="0" hideitems="true" slotsperrow="2">
             <Containable identifiers="oxygentank,weldingfueltank,oxygeniteshard,oxygenitetank,incendiumfueltank,oxygensource"/>
-            <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="384,448,64,64" origin="0.5,0.5"/>
+            <SlotIcon slotindex="0" texture="%ModDir%/Images/UI/Touhou_Auto_Inject_Icon.png" sourcerect="0,0,128,128" origin="0.5,0.5"/>
             <SlotIcon slotindex="1" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="2" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>
             <SlotIcon slotindex="3" texture="%ModDir%/Images/Tools/Touhou_Hooked_Jade_Indicator.png" sourcerect="0,0,68,68" origin="0.5,0.5"/>

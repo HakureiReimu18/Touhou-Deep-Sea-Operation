@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Items>
-    <Item name="" identifier="touhousprayer" subcategory="Touhou" category="Equipment" Tags="smallitem,tool" cargocontaineridentifier="metalcrate"
-          description="" Scale="0.5" impactsoundtag="impact_metal_light">
+    <Item name="东方喷漆器" identifier="touhousprayer" subcategory="Touhou" category="Equipment" Tags="smallitem,tool" cargocontaineridentifier="metalcrate" description="" Scale="0.5"
+          impactsoundtag="impact_metal_light">
         <PreferredContainer primary="engcab"/>
         <PreferredContainer secondary="wreckstoragecab,abandonedstoragecab" amount="1" spawnprobability="0.05"/>
         <PreferredContainer primary="wreckengcab,abandonedengcab,outpostengcab" amount="1" spawnprobability="0.1"/>
@@ -30,16 +30,14 @@
         </Fabricate>
         <Body width="150" height="60" density="25"/>
         <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="50,-10" handle1="-39,-20" handle2="-10,-10" msg="ItemMsgPickUpSelect"/>
-        <RangedWeapon reload="0.5" holdtrigger="true" barrelpos="34,8" spread="0" unskilledspread="0" drawhudwhenequipped="true" crosshairscale="0.1"
-                      combatPriority="10" maxchargetime="0.75">
+        <RangedWeapon reload="0.5" holdtrigger="true" barrelpos="34,8" spread="0" unskilledspread="0" drawhudwhenequipped="true" crosshairscale="0.1" combatPriority="10"
+                      maxchargetime="0.75">
             <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256"/>
             <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256"/>
-            <ParticleEmitter particle="FlareBubbles" scalemin="1.4" scalemax="1.8" particleamount="14" anglemin="0" anglemax="360" velocitymin="0"
-                             velocitymax="50"/>
-            <ParticleEmitter particle="GlowDot" scalemin="4.0" scalemax="4.0" particleamount="20" anglemin="0" anglemax="360" velocitymin="0"
-                             velocitymax="0" colormultiplier="10,235,195,255"/>
-            <ParticleEmitterCharge particle="chargenucleargun" particlespersecond="60" scalemultiplier="0.75,0.75" scalemin="1.0" scalemax="1.0"
-                                   anglemin="0" anglemax="359"/>
+            <ParticleEmitter particle="FlareBubbles" scalemin="1.4" scalemax="1.8" particleamount="14" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50"/>
+            <ParticleEmitter particle="GlowDot" scalemin="4.0" scalemax="4.0" particleamount="20" anglemin="0" anglemax="360" velocitymin="0" velocitymax="0"
+                             colormultiplier="10,235,195,255"/>
+            <ParticleEmitterCharge particle="chargenucleargun" particlespersecond="60" scalemultiplier="0.75,0.75" scalemin="1.0" scalemax="1.0" anglemin="0" anglemax="359"/>
             <Sound file="Content/Items/JobGear/Engineer/WEAPONS_rapidFissileAccelerator.ogg" type="OnUse" range="3000" selectionmode="Random"/>
             <Sound file="Content/Items/JobGear/Engineer/WEAPONS_rapidFissileAccelerator2.ogg" type="OnUse" range="3000"/>
             <Sound file="Content/Items/JobGear/Engineer/WEAPONS_rapidFissileAccelerator3.ogg" type="OnUse" range="3000"/>
@@ -50,10 +48,998 @@
             </StatusEffect>
             <RequiredItems items="touhoupaint" type="Contained" msg="ItemMsgTouhouPaintRequired"/>
         </RangedWeapon>
-        <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="8,-35" containedspritedepth="0.56"
-                       containedstateindicatorstyle="tank">
+        <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="8,-35" containedspritedepth="0.56" containedstateindicatorstyle="tank">
             <Containable items="touhoupaint"/>
         </ItemContainer>
         <aitarget sightrange="2000" soundrange="500" fadeouttime="3"/>
+    </Item>
+
+    <Item name="附魔台" identifier="Touhou_Enchanting_Station" tags="enchantingstation,donttakeitems,dontsellitems" category="Machine" subcategory="Touhou" linkable="true"
+          allowedlinks="fabricator,deconstructor,locker" description="" scale="0.5" damagedbyexplosions="true" GrabWhenSelected="true" explosiondamagemultiplier="0.2"
+          isshootable="true">
+        <Price baseprice="500">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantcity" multiplier="1.0" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1.0" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.1" sold="true" maxavailable="1"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="steel" amount="2"/>
+            <Item identifier="fpgacircuit" amount="1"/>
+            <Item identifier="plastic" amount="1"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="fabricator" requiredtime="15">
+            <RequiredSkill identifier="Touhou_Magic" level="45"/>
+            <RequiredSkill identifier="mechanical" level="40"/>
+            <RequiredItem identifier="steel" amount="3"/>
+            <RequiredItem identifier="fpgacircuit" amount="2"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="2"/>
+        </Fabricate>
+        <Body width="160" height="100" density="30"/>
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
+            <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.70" setvalue="true"/>
+        </Holdable>
+        <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="256,960,64,64" origin="0.5,0.45"/>
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Enchanting_Station.png" sourcerect="0,0,200,196" depth="0.8"/>
+        <LightComponent range="60.0" lightcolor="170,120,255,150" powerconsumption="5" IsOn="true" castshadows="false" alphablend="false" allowingameediting="false">
+            <sprite texture="Content/Items/Command/navigatorLights.png" depth="0.025" sourcerect="688,339,336,288" alpha="1.0"/>
+            <IsActiveConditional conditionpercentage="gt 0"/>
+        </LightComponent>
+        <Deconstructor canbeselected="true" showoutput="false" powerconsumption="0.0" deconstructitemssimultaneously="true" msg="ItemMsgInteractSelect" DeconstructionSpeed="6.0"
+                       activatebuttontext="enchantingstation.invalidinput" infotext="enchantingstation.empty.infotext" infoareawidth="0.7">
+            <GuiFrame relativesize="0.35,0.48" style="ItemUI" anchor="Center"/>
+            <sound file="Content/Items/Fabricators/Deconstructor.ogg" type="OnActive" range="1000.0" loop="true"/>
+            <poweronsound file="Content/Items/PowerOnLight3.ogg" range="300" loop="false"/>
+            <StatusEffect type="InWater" target="This" condition="-0.5"/>
+        </Deconstructor>
+        <ConnectionPanel selectkey="Action" canbeselected="true" hudpriority="10" msg="ItemMsgRewireScrewdriver">
+            <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
+            <RequiredSkill identifier="electrical" level="55"/>
+            <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
+                <Sound file="Content/Sounds/Damage/Electrocution1.ogg" range="1000"/>
+                <Explosion range="100.0" force="1.0" flames="false" shockwave="false" sparks="true" underwaterbubble="false"/>
+                <Affliction identifier="stun" strength="4" probability="0.5"/>
+                <Affliction identifier="electricshock" strength="60"/>
+                <Affliction identifier="burn" strength="5"/>
+                <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12"/>
+            </StatusEffect>
+            <RequiredItem items="screwdriver" type="Equipped"/>
+            <input name="toggle" displayname="connection.togglestate"/>
+            <output name="condition_out" displayname="connection.conditionout"/>
+        </ConnectionPanel>
+        <Repairable selectkey="Action" header="mechanicalrepairsheader" deteriorationspeed="0.50" mindeteriorationdelay="60" maxdeteriorationdelay="120" RepairThreshold="80"
+                    fixDurationHighSkill="15" fixDurationLowSkill="35" msg="ItemMsgRepairWrench" hudpriority="10">
+            <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,280" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI"/>
+            <RequiredSkill identifier="mechanical" level="70"/>
+            <RequiredItem items="wrench" type="Equipped"/>
+            <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10" velocitymax="10" mincondition="0.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50" mincondition="15.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60" mincondition="0.0" maxcondition="15.0"/>
+            <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
+                <Sound file="Content/Items/MechanicalRepairFail.ogg" range="1000"/>
+                <Affliction identifier="lacerations" strength="5"/>
+                <Affliction identifier="stun" strength="4"/>
+            </StatusEffect>
+        </Repairable>
+        <ItemContainer capacity="2" maxstacksize="1" canbeselected="true" hideitems="true" hudpos="0.6,0.4" slotsperrow="2" uilabel="enchantingstation.input" allowuioverlap="true">
+            <Containable items="weapon,tool,equipment,diving,medical,smallitem,Touhou_Divinggear"/>
+        </ItemContainer>
+        <ItemContainer capacity="3" maxstacksize="1" canbeselected="true" hideitems="true" hudpos="0.5,0.65" slotsperrow="3" uilabel="enchantingstation.output"
+                       allowuioverlap="true">
+            <Containable items="weapon,tool,equipment,diving,medical,smallitem,Touhou_Divinggear"/>
+        </ItemContainer>
+    </Item>
+    <Item name="附魔核心" identifier="affixes_1" category="Material" subcategory="Touhou" Tags="smallitem,affixes_material_1" maxstacksize="32" maxstacksizecharacterinventory="8"
+          canbepicked="true" description="" cargocontaineridentifier="metalcrate" scale="0.25" impactsoundtag="impact_metal_light">
+        <PreferredContainer primary="mineralcab" secondary="storagecab"/>
+        <PreferredContainer primary="ruinstorage,ruinstoragesmall" amount="2" spawnprobability="0.05"/>
+        <PreferredContainer primary="ruinstoragelarge" minamount="1" maxamount="3" spawnprobability="0.1"/>
+        <PreferredContainer primary="ruintreasure" minamount="2" maxamount="3" spawnprobability="0.12"/>
+        <Price baseprice="700" sold="false">
+            <Price storeidentifier="merchantoutpost" multiplier="2.1"/>
+            <Price storeidentifier="merchantcity" multiplier="2.25"/>
+            <Price storeidentifier="merchantresearch" multiplier="2.1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="2.1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.75"/>
+            <Price storeidentifier="Merchant_Kawasiro_Nitori" multiplier="1.2" maxavailable="6" sold="true"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="iron"/>
+        </Deconstruct>
+        <!-- TODO: sprite and inventory icon -->
+        <LightComponent lightcolor="160,175,187,225" range="100" powerconsumption="0" flicker="0.0" flickerspeed="0.5" pulsefrequency="0.4" pulseamount="0" ison="true"
+                        drawbehindsubs="true">
+            <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5,0.5"/>
+        </LightComponent>
+        <ContainedSprite texture="%ModDir%/Images/Materials/Touhou_Affixes_Material.png" usewhenattached="true" decorativespritebehavior="HideWhenNotVisible" depth="0.55"
+                         sourcerect="0,0,133,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Materials/Touhou_Affixes_Material.png" depth="0.3" sourcerect="0,0,133,200" origin="0.5,0.5"/>
+        <Body radius="100" width="100" density="10"/>
+        <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgUsePlasmaCutter" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false"/>
+    </Item>
+    <Item name="附魔棱镜" identifier="affixes_2" category="Material" subcategory="Touhou" Tags="smallitem,affixes_material_2" maxstacksize="32" maxstacksizecharacterinventory="8"
+          canbepicked="true" description="" cargocontaineridentifier="metalcrate" scale="0.25" impactsoundtag="impact_metal_light">
+        <PreferredContainer primary="mineralcab" secondary="storagecab"/>
+        <Price baseprice="100" sold="false">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1"/>
+            <Price storeidentifier="merchantcity" multiplier="1.25"/>
+            <Price storeidentifier="merchantresearch"/>
+            <Price storeidentifier="merchantmilitary"/>
+            <Price storeidentifier="merchantmine" multiplier="0.75"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="iron"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3" amount="2">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="iron" amount="2"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+        </Fabricate>
+        <!-- TODO: sprite and inventory icon -->
+        <LightComponent lightcolor="160,175,187,225" range="100" powerconsumption="0" flicker="0.0" flickerspeed="0.5" pulsefrequency="0.4" pulseamount="0" ison="true"
+                        drawbehindsubs="true">
+            <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5,0.5"/>
+        </LightComponent>
+        <ContainedSprite texture="%ModDir%/Images/Materials/Touhou_Affixes_Material.png" usewhenattached="true" decorativespritebehavior="HideWhenNotVisible" depth="0.55"
+                         sourcerect="157,0,112,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Materials/Touhou_Affixes_Material.png" depth="0.3" sourcerect="157,0,112,200" origin="0.5,0.5"/>
+        <Body radius="100" width="100" density="10"/>
+        <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgUsePlasmaCutter" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false"/>
+    </Item>
+    <Item name="附魔核心" identifier="affixes_3" category="Material" subcategory="Touhou" Tags="smallitem,affixes_material_3" maxstacksize="32" maxstacksizecharacterinventory="8"
+          canbepicked="true" description="" cargocontaineridentifier="metalcrate" scale="0.25" impactsoundtag="impact_metal_light">
+        <PreferredContainer primary="mineralcab" secondary="storagecab"/>
+        <Price baseprice="25" sold="false">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1"/>
+            <Price storeidentifier="merchantcity" multiplier="1.25"/>
+            <Price storeidentifier="merchantresearch"/>
+            <Price storeidentifier="merchantmilitary"/>
+            <Price storeidentifier="merchantmine" multiplier="0.75"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="iron"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="10"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="iron" amount="2"/>
+            <RequiredItem identifier="silicon"/>
+            <RequiredItem identifier="carbon" amount="2"/>
+        </Fabricate>
+        <!-- TODO: sprite and inventory icon -->
+        <LightComponent lightcolor="160,175,187,225" range="100" powerconsumption="0" flicker="0.0" flickerspeed="0.5" pulsefrequency="0.4" pulseamount="0" ison="true"
+                        drawbehindsubs="true">
+            <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5,0.5"/>
+        </LightComponent>
+        <ContainedSprite texture="%ModDir%/Images/Materials/Touhou_Affixes_Material.png" usewhenattached="true" decorativespritebehavior="HideWhenNotVisible" depth="0.55"
+                         sourcerect="293,0,212,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Materials/Touhou_Affixes_Material.png" depth="0.3" sourcerect="293,0,212,200" origin="0.5,0.5"/>
+        <Body radius="100" width="100" density="10"/>
+        <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgUsePlasmaCutter" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false"/>
+    </Item>
+    <!-- 附魔石：万能词缀载体。本身可被附魔任意词缀（不检查适用性）；
+           带词缀后放入附魔台与目标物品一起，作为材料被消耗，把词缀覆盖到目标物品上。
+           不可堆叠：词缀绑定单个物品实体，堆叠会导致一整叠共享/丢失词缀 -->
+    <Item name="附魔石" identifier="affixes_stone" category="Material" subcategory="Touhou" Tags="smallitem,affixes_stone" maxstacksize="1" maxstacksizecharacterinventory="1"
+          canbepicked="true" description="" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+        <PreferredContainer primary="mineralcab" secondary="storagecab"/>
+        <Price baseprice="250" sold="false">
+            <Price storeidentifier="merchantoutpost" multiplier="2.1"/>
+            <Price storeidentifier="merchantcity" multiplier="2.25"/>
+            <Price storeidentifier="merchantresearch" multiplier="2.1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="2.1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.75"/>
+            <Price storeidentifier="Merchant_Kawasiro_Nitori" multiplier="1.5" maxavailable="5" sold="true"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="iron"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="35"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+        </Fabricate>
+        <LightComponent lightcolor="200,150,255,225" range="100" powerconsumption="0" flicker="0.0" flickerspeed="0.5" pulsefrequency="0.4" pulseamount="0" ison="true"
+                        drawbehindsubs="true">
+            <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5,0.5"/>
+        </LightComponent>
+        <ContainedSprite texture="%ModDir%/Images/Materials/Touhou_Enchantment_Stone.png" usewhenattached="true" decorativespritebehavior="HideWhenNotVisible" depth="0.55"
+                         sourcerect="0,0,64,64" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Materials/Touhou_Enchantment_Stone.png" depth="0.3" sourcerect="0,0,64,64" origin="0.5,0.5"/>
+        <Body radius="40" width="20" density="10"/>
+        <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgUsePlasmaCutter" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false"/>
+    </Item>
+    <!-- ============================================================
+           羁绊护符（伤害共担系统）
+           逻辑全部在 CSharp/Shared/Bond*.cs（服务端权威）：
+             穿戴检测 = 任意装备槽内带 Bond_Charm 标签的物品（不限槽位）
+             容器槽 0 = 公式核心（Bond_Core，决定承伤曲线函数族）
+             容器槽 1 = 调制芯片（Bond_Chip，决定曲线参数档位）
+           ============================================================ -->
+    <Item name="绑定护符" identifier="Touhou_Bond_Charm" category="Equipment" subcategory="Touhou"
+          tags="Bond_Charm,smallitem,Touhou_Wearable_Equipment,Touhou_Condition_Loss_Rate_0.1" Scale="0.25" impactsoundtag="impact_metal_light">
+        <PreferredContainer primary="generalstore" secondary="merchantoutpost,merchantcity"/>
+        <Price baseprice="400" sold="true">
+            <Price storeidentifier="merchantgeneral" multiplier="1.0"/>
+            <Price storeidentifier="merchantoutpost" multiplier="1.0"/>
+            <Price storeidentifier="merchantcity" multiplier="0.9"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic" amount="2"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Charm.png" sourcerect="0,0,116,160" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Charm.png" depth="0.55" sourcerect="0,0,116,160" origin="0.5,0.5"/>
+        <Body width="116" height="116" density="10"/>
+        <WifiComponent range="65000.0" LinkToChat="true" MinChatMessageInterval="0.0"/>
+        <!-- 耳机槽/头饰槽皆可佩戴；Any 让其可被拿在手中与放入背包 -->
+        <Wearable type="Wearable" slots="Headset,Any" msg="ItemMsgPickUpSelect"/>
+        <!-- 槽 0：公式核心；槽 1：调制芯片。白名单写死 identifier，防止塞入无关物品 -->
+        <ItemContainer capacity="1" maxstacksize="1" hideitems="false">
+            <Containable items="Bond_Core"/>
+            <SubContainer capacity="1" maxstacksize="1">
+                <Containable items="Bond_Chip"/>
+            </SubContainer>
+        </ItemContainer>
+    </Item>
+    <!-- ============ 公式核心 ×4（tags="Bond_Core"，决定函数族）============ -->
+    <Item name="公式核心·均契" identifier="Touhou_Bond_Core_Linear" category="Equipment" subcategory="Touhou" tags="Bond_Core,smallitem" Scale="0.2"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" sourcerect="0,1,255,277" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" depth="0.56" sourcerect="0,1,255,277" origin="0.5,0.5"/>
+        <Body width="256" height="256" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+        </Fabricate>
+    </Item>
+    <Item name="公式核心·庇护" identifier="Touhou_Bond_Core_Logistic" category="Equipment" subcategory="Touhou" tags="Bond_Core,smallitem" Scale="0.2"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" sourcerect="279,0,267,273" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" depth="0.56" sourcerect="279,0,267,273" origin="0.5,0.5"/>
+        <Body width="256" height="256" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+        </Fabricate>
+    </Item>
+    <Item name="公式核心·潮汐" identifier="Touhou_Bond_Core_Sine" category="Equipment" subcategory="Touhou" tags="Bond_Core,smallitem" Scale="0.2"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" sourcerect="570,0,271,272" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" depth="0.56" sourcerect="570,0,271,272" origin="0.5,0.5"/>
+        <Body width="256" height="256" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+        </Fabricate>
+    </Item>
+    <Item name="公式核心·蓄能" identifier="Touhou_Bond_Core_Power" category="Equipment" subcategory="Touhou" tags="Bond_Core,smallitem" Scale="0.2"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" sourcerect="865,1,266,287" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Core.png" depth="0.56" sourcerect="865,1,266,287" origin="0.5,0.5"/>
+        <Body width="256" height="256" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+        </Fabricate>
+    </Item>
+    <!-- ============ 调制芯片 ×9（tags="Bond_Chip"，决定参数档位）============
+           振幅 amp：Mk.I/II/III = 0.3/0.4/0.5（曲线摆幅）
+           陡度 k  ：Mk.I/II/III = 2/3/5（庇护 S 曲线陡峭程度）
+           周期 T  ：Mk.I/II/III = 10s/15s/25s（潮汐正弦周期）
+           代码按 identifier 尾号解析档位，勿改命名规则 -->
+    <Item name="振幅芯片 Mk.I" identifier="Touhou_Bond_Chip_Amp1" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="0,0,120,89" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="0,0,120,89" origin="0.5,0.5"/>
+        <Body width="120" height="89" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="振幅芯片 Mk.II" identifier="Touhou_Bond_Chip_Amp2" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="129,0,120,89" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="129,0,120,89" origin="0.5,0.5"/>
+        <Body width="120" height="89" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="振幅芯片 Mk.III" identifier="Touhou_Bond_Chip_Amp3" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="258,0,120,89" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="258,0,120,89" origin="0.5,0.5"/>
+        <Body width="120" height="89" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="陡度芯片 Mk.I" identifier="Touhou_Bond_Chip_K1" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="0,99,120,90" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="0,99,120,90" origin="0.5,0.5"/>
+        <Body width="120" height="90" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="陡度芯片 Mk.II" identifier="Touhou_Bond_Chip_K2" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="129,99,120,90" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="129,99,120,90" origin="0.5,0.5"/>
+        <Body width="120" height="90" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="陡度芯片 Mk.III" identifier="Touhou_Bond_Chip_K3" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="258,99,120,90" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="258,99,120,90" origin="0.5,0.5"/>
+        <Body width="120" height="90" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="周期芯片 Mk.I" identifier="Touhou_Bond_Chip_T1" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="0,199,120,87" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="0,199,120,87" origin="0.5,0.5"/>
+        <Body width="120" height="87" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="周期芯片 Mk.II" identifier="Touhou_Bond_Chip_T2" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="129,199,120,87" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="129,199,120,87" origin="0.5,0.5"/>
+        <Body width="120" height="87" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="周期芯片 Mk.III" identifier="Touhou_Bond_Chip_T3" category="Equipment" subcategory="Touhou" tags="Bond_Chip,smallitem" Scale="0.35"
+          impactsoundtag="impact_metal_light">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" sourcerect="258,199,120,87" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Bond_Chip.png" depth="0.57" sourcerect="258,199,120,87" origin="0.5,0.5"/>
+        <Body width="120" height="87" density="10"/>
+        <Holdable slots="Any" holdpos="0,0" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="3">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+        </Fabricate>
+    </Item>
+    <Item name="" identifier="Touhou_Assistant_Arcane_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Assistant_Arcane_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="Touhou_Magic" level="60"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Assistant_Mystic_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Assistant_Mystic_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="weapons" level="60"/>
+            <RequiredItem identifier="uranium" amount="2"/>
+            <RequiredItem identifier="Touhou_Bottle_Element"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <!--沿用原版技能书的握持方式；资格校验和消耗由服务器拦截，失败不扣书。-->
+    <Item name="" identifier="Touhou_Captain_Arcane_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Captain_Arcane_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="helm" level="80"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Captain_Mystic_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Captain_Mystic_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="helm" level="80"/>
+            <RequiredItem identifier="uranium" amount="2"/>
+            <RequiredItem identifier="Touhou_Bottle_Element"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Doctor_Arcane_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Doctor_Arcane_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="medical" level="80"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Doctor_Mystic_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Doctor_Mystic_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="medical" level="80"/>
+            <RequiredItem identifier="uranium" amount="2"/>
+            <RequiredItem identifier="Touhou_Bottle_Element"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <!--沿用原版技能书的握持方式；资格校验和消耗由服务器拦截，失败不扣书。-->
+    <Item name="" identifier="Touhou_Engineer_Arcane_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Engineer_Arcane_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="electrical" level="80"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Engineer_Mystic_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Engineer_Mystic_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="electrical" level="80"/>
+            <RequiredItem identifier="uranium" amount="2"/>
+            <RequiredItem identifier="Touhou_Bottle_Element"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Mechanic_Arcane_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Mechanic_Arcane_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="mechanical" level="80"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Mechanic_Mystic_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Mechanic_Mystic_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="mechanical" level="80"/>
+            <RequiredItem identifier="uranium" amount="2"/>
+            <RequiredItem identifier="Touhou_Bottle_Element"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <!--配方先沿用现有同侧异传书，制作技能换成安全官的武器水平。-->
+    <Item name="" identifier="Touhou_Security_Arcane_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Security_Arcane_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="weapons" level="80"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="0,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <Item name="" identifier="Touhou_Security_Mystic_Book" category="Misc" subcategory="Touhou" tags="smallitem,Touhou_Security_Mystic_Book" maxstacksize="1" scale="0.1"
+          impactsoundtag="impact_soft">
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="weapons" level="80"/>
+            <RequiredItem identifier="uranium" amount="2"/>
+            <RequiredItem identifier="Touhou_Bottle_Element"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="Touhou_Power_Point"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Engineer_Job_Book.png" sourcerect="136,0,128,200" depth="0.6" origin="0.5,0.5"/>
+        <Body width="128" height="200" density="10"/>
+        <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true"
+                     msg="ItemMsgPickUpSelect"/>
+    </Item>
+    <!--
+      修复锚点系统（步 1 原型）。
+      1-4 号锚点：红/蓝/黄/绿四色，每色最多 3 个，右键瞄准后左键安装，永不损坏，平时休眠。
+      1-3 号修复罐：黑=修船壳结构 / 白=治疗 / 紫=修电器与机械；小型 100 耐久用 1 次、大型 400 耐久用 4 次。
+      激发器：全船唯一，4×1 槽位，每格一格罐子 + 独立触发按钮，不通电，会坏，用原版工具修。
+      锚点颜色只是分组频道，罐子颜色决定效果，两边互不绑定。
+      逻辑在 CSharp/Shared/RepairAnchor/ 与 CSharp/Client/RepairAnchor/。
+    -->
+    <Item name="修复锚点激发器" identifier="Touhou_RepairActivator" category="Machine" subcategory="Touhou" scale="0.3" tags="Touhou_RepairActivator,dontsellitems"
+          pickdistance="150" health="100" impactsoundtag="impact_metal_heavy" GrabWhenSelected="true" isshootable="true"
+          description="【异常封锁局·现场维护装具】四格频道，分别接四色锚点。塞进修复罐、按下对应按钮，就可以激活内容物。">
+        <Price baseprice="600" sold="false">
+            <Price storeidentifier="merchantoutpost" multiplier="1"/>
+            <Price storeidentifier="merchantcity" multiplier="1"/>
+            <Price storeidentifier="merchantresearch" multiplier="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1"/>
+            <Price storeidentifier="merchantmine" multiplier="1"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="steel" />
+        </Deconstruct>
+        <Fabricate suitablefabricators="fabricator" requiredtime="10">
+            <RequiredSkill identifier="mechanical" level="40"/>
+            <RequiredItem identifier="Touhou_Score_Point" amount="2"/>
+            <RequiredItem identifier="steel" amount="2"/>
+            <RequiredItem identifier="fpgacircuit" amount="1"/>
+        </Fabricate>
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="0,0,447,345" origin="0.5,0.5" depth="0.8"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="0,0,447,345" origin="0.5,0.5"/>
+        <Body width="448" height="345" density="10"/>
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="false">
+            <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.95" setvalue="true"/>
+        </Holdable>
+        <!-- 四个罐位；原生容器界面会被自定义面板隐藏 -->
+        <ItemContainer capacity="4" slotsperrow="1" maxstacksize="1" hideitems="true" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.3" anchor="Center" style="ItemUI"/>
+            <Containable items="Touhou_RepairCan"/>
+        </ItemContainer>
+        <RepairActivator canbeselected="true" updatewhenbroken="true"/>
+        <Repairable selectkey="Use" header="mechanicalrepairsheader" msg="ItemMsgRepairWrench" hudpriority="10" DeteriorationSpeed="0.05" MinDeteriorationDelay="60"
+                    MaxDeteriorationDelay="240" RepairThreshold="80" FixDurationLowSkill="25" FixDurationHighSkill="5" CanBePicked="False">
+            <!-- 原生 Repairable 创建按钮时直接用这个框，不能省。 -->
+            <GuiFrame relativesize="0.2,0.2" minsize="400,220" maxsize="480,300" anchor="CenterRight" relativeoffset="-0.01,0.0" style="ItemUI"/>
+            <RequiredSkill identifier="mechanical" level="40"/>
+            <RequiredItem items="wrench" type="Equipped"/>
+        </Repairable>
+    </Item>
+    <Item name="修复锚点控制器" identifier="Touhou_RepairRemote" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.15"
+          allowedlinks="Touhou_RepairActivator">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="843,380,153,354" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="843,380,153,354" origin="0.5,0.5"/>
+        <Body width="153" height="354" density="10"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="plastic" amount="1"/>
+            <RequiredItem identifier="fpgacircuit" amount="1"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any,RightHand,LeftHand" pickkey="Select" controlpose="false" aimable="false"/>
+        <RepairRemote canbeselected="true" drawhudwhenequipped="true" updatewhenbroken="true"/>
+    </Item>
+
+    <!-- ========== 1-4 号锚点：四色频道，安装后才在线 ========== -->
+    <Item name="修复锚点·红" identifier="Touhou_RepairAnchor_Red" category="Misc" subcategory="Touhou" scale="0.1" tags="Touhou_RepairAnchor,smallitem" pickdistance="100"
+          indestructible="true" isshootable="true" description="【1 号频道】拿在手里，右键瞄准后左键安装，把这片区域登记进激发器的红格。地上散放或收在背包里不生效。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="465,0,291,294" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="465,0,291,294" origin="0.5,0.5"/>
+        <Body width="291" height="294" density="10"/>
+        <RepairAnchor color="Red"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="plastic" amount="1"/>
+            <RequiredItem identifier="fpgacircuit" amount="1"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any,RightHand,LeftHand" pickkey="Use" selectkey="Select" msg="ItemMsgPickupSelect" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="2.5" aimpos="35,-10"
+                  handle1="0,0" controlpose="false" attachable="true" reattachable="true" aimable="true"/>
+    </Item>
+    <Item name="修复锚点·蓝" identifier="Touhou_RepairAnchor_Blue" category="Misc" subcategory="Touhou" scale="0.1" tags="Touhou_RepairAnchor,smallitem" pickdistance="100"
+          indestructible="true" isshootable="true" description="【2 号频道】拿在手里，右键瞄准后左键安装，把这片区域登记进激发器的蓝格。地上散放或收在背包里不生效。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="774,0,291,294" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="774,0,291,294" origin="0.5,0.5"/>
+        <Body width="291" height="294" density="10"/>
+        <RepairAnchor color="Blue"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="plastic" amount="1"/>
+            <RequiredItem identifier="fpgacircuit" amount="1"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any,RightHand,LeftHand" pickkey="Use" selectkey="Select" msg="ItemMsgPickupSelect" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="2.5" aimpos="35,-10"
+                  handle1="0,0" controlpose="false" attachable="true" reattachable="true" aimable="true"/>
+    </Item>
+    <Item name="修复锚点·黄" identifier="Touhou_RepairAnchor_Yellow" category="Misc" subcategory="Touhou" scale="0.1" tags="Touhou_RepairAnchor,smallitem" pickdistance="100"
+          indestructible="true" isshootable="true" description="【3 号频道】拿在手里，右键瞄准后左键安装，把这片区域登记进激发器的黄格。地上散放或收在背包里不生效。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1083,0,291,294" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1083,0,291,294" origin="0.5,0.5"/>
+        <Body width="291" height="294" density="10"/>
+        <RepairAnchor color="Yellow"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="plastic" amount="1"/>
+            <RequiredItem identifier="fpgacircuit" amount="1"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any,RightHand,LeftHand" pickkey="Use" selectkey="Select" msg="ItemMsgPickupSelect" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="2.5" aimpos="35,-10"
+                  handle1="0,0" controlpose="false" attachable="true" reattachable="true" aimable="true"/>
+    </Item>
+    <Item name="修复锚点·绿" identifier="Touhou_RepairAnchor_Green" category="Misc" subcategory="Touhou" scale="0.1" tags="Touhou_RepairAnchor,smallitem" pickdistance="100"
+          indestructible="true" isshootable="true" description="【4 号频道】拿在手里，右键瞄准后左键安装，把这片区域登记进激发器的绿格。地上散放或收在背包里不生效。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1393,0,291,294" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1393,0,291,294" origin="0.5,0.5"/>
+        <Body width="291" height="294" density="10"/>
+        <RepairAnchor color="Green"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="plastic" amount="1"/>
+            <RequiredItem identifier="fpgacircuit" amount="1"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any,RightHand,LeftHand" pickkey="Use" selectkey="Select" msg="ItemMsgPickupSelect" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="2.5" aimpos="35,-10"
+                  handle1="0,0" controlpose="false" attachable="true" reattachable="true" aimable="true"/>
+    </Item>
+    <!-- ========== 1-3 号修复罐：黑结构 / 白治疗 / 紫电器机械 ========== -->
+    <Item name="结构修复罐（小型）" identifier="Touhou_RepairCan_Structure_Small" category="Misc" subcategory="Touhou" scale="0.15"
+          tags="Touhou_RepairCan,Touhou_RepairCan_Structure,smallitem" health="100" HideConditionBar="true" maxstacksize="16" maxstacksizecharacterinventory="4"
+          description="【1 号罐·小型】黑色。用于范围修复船体结构。够用一次。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1022,380,189,260" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1022,380,189,260" origin="0.5,0.5"/>
+        <Body width="189" height="260" density="10"/>
+        <RepairCan kind="Structure"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="steel" amount="2"/>
+            <RequiredItem identifier="plastic" />
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any" pickkey="Select" controlpose="false" aimable="false"/>
+    </Item>
+    <Item name="结构修复罐（大型）" identifier="Touhou_RepairCan_Structure_Large" category="Misc" subcategory="Touhou" scale="0.15" maxstacksize="16" maxstacksizecharacterinventory="4"
+          tags="Touhou_RepairCan,Touhou_RepairCan_Structure,smallitem" health="400" HideConditionBar="true" description="【1 号罐·大型】黑色。四次份量。用于修复船体结构。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="0,375,233,364" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="0,375,233,364" origin="0.5,0.5"/>
+        <Body width="233" height="364" density="10"/>
+        <RepairCan kind="Structure"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="steel" amount="6"/>
+            <RequiredItem identifier="iron" amount="6"/>
+            <RequiredItem identifier="plastic" amount="4"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any" pickkey="Select" controlpose="false" aimable="false"/>
+    </Item>
+    <Item name="治疗修复罐（小型）" identifier="Touhou_RepairCan_Medical_Small" category="Misc" subcategory="Touhou" scale="0.15"
+          tags="Touhou_RepairCan,Touhou_RepairCan_Medical,smallitem" health="100" HideConditionBar="true" maxstacksize="16" maxstacksizecharacterinventory="4"
+          description="【2 号罐·小型】白色。提供范围治疗。够用一次。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1250,380,189,260" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1250,380,189,260" origin="0.5,0.5"/>
+        <Body width="189" height="260" density="10"/>
+        <RepairCan kind="Medical"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="Touhou_Treatment_Grenade" />
+            <RequiredItem identifier="plastic" />
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any" pickkey="Select" controlpose="false" aimable="false"/>
+    </Item>
+    <Item name="治疗修复罐（大型）" identifier="Touhou_RepairCan_Medical_Large" category="Misc" subcategory="Touhou" scale="0.15" maxstacksize="16" maxstacksizecharacterinventory="4"
+          tags="Touhou_RepairCan,Touhou_RepairCan_Medical,smallitem" health="400" HideConditionBar="true" description="【2 号罐·大型】白色。四次份量。用于提供范围治疗。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="275,376,233,364" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="275,376,233,364" origin="0.5,0.5"/>
+        <Body width="233" height="364" density="10"/>
+        <RepairCan kind="Medical"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="Touhou_Treatment_Grenade" amount="4"/>
+            <RequiredItem identifier="plastic" amount="3"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any" pickkey="Select" controlpose="false" aimable="false"/>
+    </Item>
+    <Item name="机械修复罐（小型）" identifier="Touhou_RepairCan_Machine_Small" category="Misc" subcategory="Touhou" scale="0.15"
+          tags="Touhou_RepairCan,Touhou_RepairCan_Machine,smallitem" health="100" HideConditionBar="true" maxstacksize="16" maxstacksizecharacterinventory="4"
+          description="【3 号罐·小型】紫色。给周围电器与机械设备提供纳米修复机器人。够用一次。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1478,380,189,260" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="1478,380,189,260" origin="0.5,0.5"/>
+        <Body width="189" height="260" density="10"/>
+        <RepairCan kind="Machine"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="copper" amount="2"/>
+            <RequiredItem identifier="fpgacircuit" amount="2"/>
+            <RequiredItem identifier="plastic" />
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any" pickkey="Select" controlpose="false" aimable="false"/>
+    </Item>
+    <Item name="机械修复罐（大型）" identifier="Touhou_RepairCan_Machine_Large" category="Misc" subcategory="Touhou" scale="0.15" maxstacksize="16" maxstacksizecharacterinventory="4"
+          tags="Touhou_RepairCan,Touhou_RepairCan_Machine,smallitem" health="400" HideConditionBar="true" description="【3 号罐·大型】紫色。四次份量。用于快速修复周围设备。">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="549,376,233,364" origin="0.5,0.5" depth="0.75"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_RepairAnchor_Atlas.png" sourcerect="549,376,233,364" origin="0.5,0.5"/>
+        <Body width="233" height="364" density="10"/>
+        <RepairCan kind="Machine"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="8">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="copper" amount="6"/>
+            <RequiredItem identifier="fpgacircuit" amount="6"/>
+            <RequiredItem identifier="plastic" amount="4"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="plastic"/>
+        </Deconstruct>
+        <Holdable slots="Any" pickkey="Select" controlpose="false" aimable="false"/>
+    </Item>
+    <Item name="" identifier="Touhou_Kappa_Wrist_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.24" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="8,8,120,92" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="8,8,120,92" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="98" height="64" density="15"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="12">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="copper"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+        </Wearable>
+    </Item>
+
+    <Item name="" identifier="Touhou_Hakurei_Wrist_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.19" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="136,8,160,130" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="136,8,160,130" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="113" height="107" density="10"/>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="12">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+            <RequiredItem identifier="Touhou_Plant_Extract"/>
+            <RequiredItem identifier="plastic"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+        </Wearable>
+    </Item>
+    <Item name="" identifier="Touhou_Stored_Wound_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.13" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="304,8,272,200" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="304,8,272,200" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="217" height="218" density="12"/>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="14">
+            <RequiredSkill identifier="Touhou_Magic" level="28"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+        </Wearable>
+    </Item>
+
+    <Item name="" identifier="Touhou_Impact_Wrist_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.24" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="584,8,120,87" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="584,8,120,87" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="96" height="72" density="12"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="14">
+            <RequiredSkill identifier="mechanical" level="25"/>
+            <RequiredItem identifier="steel"/>
+            <RequiredItem identifier="rubber"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+        </Wearable>
+    </Item>
+
+    <Item name="" identifier="Touhou_Moriya_Foot_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.13" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="8,264,272,179" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="8,264,272,179" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="176" height="218" density="12"/>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="14">
+            <RequiredSkill identifier="Touhou_Magic" level="20"/>
+            <RequiredItem identifier="Touhou_Plant_Extract"/>
+            <RequiredItem identifier="rubber"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="LeftLeg,LeftFoot" slots="Any,LeftLegProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+            <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms_Wear.png" sourcerect="4,68,104,36" limb="LeftThigh" origin="0.465,0.5" scale="0.395" inheritlimbdepth="true" relativedepth="0" inheritscale="true" ignoretexturescale="true" canbehiddenbyotherwearables="true" compress="false"/>
+        </Wearable>
+    </Item>
+
+    <Item name="" identifier="Touhou_Bunbun_Foot_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.23" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="288,264,146,109" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="288,264,146,109" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="117" height="45" density="12"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="14">
+            <RequiredSkill identifier="mechanical" level="20"/>
+            <RequiredItem identifier="aluminium"/>
+            <RequiredItem identifier="rubber"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="RightLeg,RightFoot" slots="Any,RightLegProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+            <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms_Wear.png" sourcerect="112,68,104,47" limb="RightThigh" origin="0.465,0.5" scale="0.395" inheritlimbdepth="true" relativedepth="0" inheritscale="true" ignoretexturescale="true" canbehiddenbyotherwearables="true" compress="false"/>
+        </Wearable>
+    </Item>
+
+    <Item name="" identifier="Touhou_Tenshi_Foot_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.13" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="442,264,272,169" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="442,264,272,169" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="206" height="218" density="12"/>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="14">
+            <RequiredSkill identifier="Touhou_Magic" level="28"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+            <RequiredItem identifier="titaniumaluminiumalloy"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="LeftLeg,LeftFoot" slots="Any,LeftLegProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+            <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms_Wear.png" sourcerect="220,68,104,34" limb="LeftThigh" origin="0.465,0.5" scale="0.3911" inheritlimbdepth="true" relativedepth="0" inheritscale="true" ignoretexturescale="true" canbehiddenbyotherwearables="true" compress="false"/>
+        </Wearable>
+    </Item>
+
+    <Item name="" identifier="Touhou_Raiko_Foot_Charm" category="Equipment" subcategory="Touhou" tags="smallitem" scale="0.24" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" hideconditionbar="true">
+        <InventoryIcon texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="722,264,120,77" origin="0.5,0.5" compress="false"/>
+        <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms.png" sourcerect="722,264,120,77" depth="0.57" origin="0.5,0.5" compress="false"/>
+        <Body width="96" height="70" density="12"/>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="14">
+            <RequiredSkill identifier="Touhou_Magic" level="28"/>
+            <RequiredItem identifier="fpgacircuit"/>
+            <RequiredItem identifier="copper"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
+        </Fabricate>
+        <Wearable prostheticslimbtypes="RightLeg,RightFoot" slots="Any,RightLegProsthetic" msg="ItemMsgPickUpSelect" autoequipwhenfull="false">
+            <Sprite texture="%ModDir%/Images/Tools/Touhou_Limb_Charms_Wear.png" sourcerect="328,68,104,35" limb="RightThigh" origin="0.465,0.5" scale="0.3911" inheritlimbdepth="true" relativedepth="0" inheritscale="true" ignoretexturescale="true" canbehiddenbyotherwearables="true" compress="false"/>
+        </Wearable>
     </Item>
 </Items>

@@ -107,7 +107,7 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--修行 根据当前魔法能力的水平，提高相应10%的移动速度、远程射击速度。最多20%-->
+    <!--修行 每有1点魔法能力，增加0.1%远程射击速度，最多15%。每有1%远程攻击伤害加成，增加0.5%最大生命值，最多15%。-->
     <Talent identifier="Talents_Magician_Primary06">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Ranged.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Talents_Magician_Primary06"/>
@@ -116,17 +116,20 @@
                 <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="200" invert="true"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStatToSkill stattype="MovementSpeed" maxvalue="0.1" skillidentifier="Touhou_Magic"/>
                 <CharacterAbilityModifyStatToSkill stattype="RangedAttackSpeed" maxvalue="0.1" skillidentifier="Touhou_Magic"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="10.0">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="200" />
+                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="150" />
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.2"/>
-                <CharacterAbilityModifyStat stattype="RangedAttackSpeed" value="0.2"/>
+                <CharacterAbilityModifyStat stattype="RangedAttackSpeed" value="0.15"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.5">
+            <Abilities>
+                <CharacterAbilityModifyStatToStat stattype="MaximumHealthMultiplier" sourcestats="RangedAttackMultiplier" multiplier="0.1" maxvalue="0.15"/>
             </Abilities>
         </AbilityGroupInterval>
     </Talent>
@@ -165,7 +168,7 @@
             </Abilities>
         </AbilityGroupEffect>
         <AddedRecipe itemidentifier="Touhou_Winchester"/>
-        <AddedRecipe itemidentifier="Exorcism_Bullet"/>
+        <AddedRecipe itemidentifier="Touhou_Exorcism_Bullet"/>
     </Talent>
 
     <!--宴会 食用任意料理后效果的生效期间，获得15点额外生命值。每次巡回结束后，如果没有人死亡，则恢复所有人一部分的物理伤害、烧伤、出血、失血和死神之税。-->
@@ -269,7 +272,8 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--超出常识 获得对灵气紊乱25%的抗性，当魔法能力不满70但大于30时，为所有技能（原版技能）提供5点加成；大于70时，提供10点加成。-->
+    <!--超出常识 获得对灵气紊乱25%的抗性，增加10%技能水平。附魔时不再出现破损分类的词条，普通词条出现概率降低-->
+    <!--affixbroken/normal/rare/epic/legendary/specialmultiplier-->
     <Talent identifier="Enter_Gensokyo">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Enter_Gensokyo"/>
@@ -278,34 +282,28 @@
                 <CharacterAbilityModifyResistance resistanceid="Reiki_Side_Effect" multiplier="0.75"/>
             </Abilities>
         </AbilityGroupInterval>
-        <AbilityGroupEffect abilityeffecttype="None">
+        <AbilityGroupInterval interval="4.9">
             <Conditions>
-                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="70" invert="true"/>
-                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="30"/>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Patchouli_Character_Effect"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityGiveStat stattype="ElectricalSkillBonus" value="5"/>
-                <CharacterAbilityGiveStat stattype="HelmSkillBonus" value="5"/>
-                <CharacterAbilityGiveStat stattype="MechanicalSkillBonus" value="5"/>
-                <CharacterAbilityGiveStat stattype="MedicalSkillBonus" value="5"/>
-                <CharacterAbilityGiveStat stattype="WeaponsSkillBonus" value="5"/>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="Enter_Gensokyo_Effect" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
             </Abilities>
-        </AbilityGroupEffect>
+        </AbilityGroupInterval>
         <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasSkill skillidentifier="Touhou_Magic" minvalue="70"/>
-            </Conditions>
             <Abilities>
-                <CharacterAbilityGiveStat stattype="ElectricalSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="HelmSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="MechanicalSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="MedicalSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="WeaponsSkillBonus" value="10"/>
+                <CharacterAbilityAffixBoost affixbrokenmultiplier="0" affixnormalmultiplier="0.5"/>
             </Abilities>
         </AbilityGroupEffect>
     </Talent>
 
-    <!--居酒屋 拥有对醉酒的50%的抗性。饮用任意饮品后效果的生效期间，提高15%烧伤抗性、出血抗性，并增加10%最大生命值。解锁配方：啤酒，友谊果汁-->
+    <!--居酒屋 拥有对醉酒的50%的抗性。饮用任意饮品后效果的生效期间，增加10%弹幕伤害。解锁配方：啤酒，友谊果汁-->
     <Talent identifier="Izakaya">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Defense.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Izakaya"/>
@@ -323,23 +321,22 @@
                 <CharacterAbilityModifyResistance resistanceid="nausea" multiplier="0.2"/>
             </Abilities>
         </AbilityGroupInterval>
-        <AbilityGroupInterval interval="8.0">
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Drinks_Effect01" />
+                <AbilityConditionAttackData tags="Touhou_Magic_Danmu" ignorenonharmfulattacks="true" weapontype="Ranged"/>
             </Conditions>
             <Abilities>
-                <CharacterAbilityModifyResistance resistanceid="burn" multiplier="0.85"/>
-                <CharacterAbilityModifyResistance resistanceid="bleeding" multiplier="0.85"/>
-                <CharacterAbilityModifyStat stattype="MaximumHealthMultiplier" value="0.1"/>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1"/>
             </Abilities>
-        </AbilityGroupInterval>
+        </AbilityGroupEffect>
         <AddedRecipe itemidentifier="Touhou_Beer"/>
         <AddedRecipe itemidentifier="Touhou_Friendship_Juice"/>
     </Talent>
 
     <!--留心，AnyMission和AllMissions写法不同，有一个s的差别，记得留心-->
 
-    <!--幻想入 巡回完成任意任务时获得所有技能和魔法能力1.5点，给予其他船员0.5点。为魔法使/魔法少女角色装束+提供额外效果。解锁配方：幻想潜水服-->
+    <!--幻想入 巡回完成任意任务时获得所有技能和魔法能力1.5点，给予其他船员0.5点。为魔法使/魔法少女角色装束+提供额外效果。最大技能水平上限提高至120。解锁配方：幻想潜水服-->
     <Talent identifier="Gensokyo_Divinggear_Unlocked">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Buff.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Gensokyo_Divinggear_Unlocked"/>
@@ -371,6 +368,11 @@
                 </CharacterAbilityApplyStatusEffectsToAllies>
             </Abilities>
         </AbilityGroupEffect>
+        <AbilityGroupInterval interval="4.9">
+            <Abilities>
+                <CharacterAbilitySkillCap maxskill="120"/>
+            </Abilities>
+        </AbilityGroupInterval>
         <AbilityGroupInterval interval="4.9">
             <Conditions>
                 <AbilityConditionHasAffliction afflictionidentifier="Touhou_Patchouli_Character_Effect"/>
@@ -425,6 +427,8 @@
                         </StatusEffect>
                     </StatusEffects>
                 </CharacterAbilityApplyStatusEffects>
+                <!-- 爱丽丝：物理伤害抗性10%，烧伤抗性由 Effect04 提供20% -->
+                <CharacterAbilityModifyResistance resistanceid="damage" multiplier="0.9"/>
             </Abilities>
         </AbilityGroupInterval>
         <AbilityGroupInterval interval="4.9">
@@ -504,7 +508,7 @@
                 <CharacterAbilityModifyAttackData addedpenetration="0.1"/>
             </Abilities>
         </AbilityGroupEffect>
-        <AddedRecipe itemidentifier="gensokyo_divinggear"/>
+        <AddedRecipe itemidentifier="Touhou_gensokyo_divinggear"/>
     </Talent>
 
     <!--炼金无限 瓶装元素的购买价格降低25%，双手部位的物理伤害抗性和烧伤抗性提高5%，解锁配方：回收日、月符卡-->
@@ -702,8 +706,8 @@
                 <CharacterAbilityModifyResistance resistanceid="damage" multiplier="0.9"/>
             </Abilities>
         </AbilityGroupInterval>
-        <AddedRecipe itemidentifier="Seven_Elements_Alchemical"/>
-        <AddedRecipe itemidentifier="Power_Point"/>
+        <AddedRecipe itemidentifier="Touhou_Seven_Elements_Alchemical"/>
+        <AddedRecipe itemidentifier="Touhou_Power_Point"/>
     </Talent>
 
     <!--旅行法师 完成巡回后，若无人死亡，则获得一本《魔法教学》，同时潜艇成员中等级小于15的成员获取经验值的速度加快20%-->
@@ -850,14 +854,13 @@
         </AbilityGroupInterval>
     </Talent>
 
-    <!--远见卓识 每次巡回能额外接受一个任务，获得的声望增加25%，允许全速拖动生物-->
+    <!--远见卓识 每次巡回能额外接受一个任务，允许全速拖动生物-->
     <Talent identifier="Power_Point_Efficient_Synthesis">
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Support.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.Power_Point_Efficient_Synthesis"/>
         <AbilityGroupEffect abilityeffecttype="None">
             <Abilities>
                 <CharacterAbilityGiveStat stattype="ExtraMissionCount" value="1"/>
-                <CharacterAbilityGiveStat stattype="ReputationGainMultiplier" value="0.25"/>
             </Abilities>
         </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="None">
@@ -867,10 +870,26 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <!--魔法天才 制作魔法相关物品时，有概率不消耗其中一个材料。解锁配方：MEID-->
+    <!--魔法天才 获得最多30点魔力护盾，可减少15%受到的伤害，受击会减少魔力护盾。制作魔法相关物品时，有概率不消耗其中一个材料。附魔武器时，有更高概率出现更好的附魔词条。解锁配方：MEID。-->
     <Talent identifier="MEID_Unlocked">
+<!--        护盾数值写在 CharacterAbilityMagicShield 的 magicshield* 属性上：上限、每秒回复、回盾血量门槛；
+        附魔品质加成写在独立的 CharacterAbilityAffixBoost 组件上（affixbroken/normal/rare/epic/legendary/specialmultiplier，不写按 1 倍）。-->
         <Icon texture="%ModDir%/Images/Talents/Touhou_Talents_Direct_Damage.png" sheetindex="0,0" sheetelementsize="400,400"/>
         <Description tag="talentdescription.MEID_Unlocked"/>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="Touhou_Security_MagicShield"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.15"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityMagicShield magicshieldmax="30" magicshieldrecovery="0.3" magicshieldthreshold="0.75"/>
+                <CharacterAbilityAffixBoost affixlegendarymultiplier="2" affixspecialmultiplier="2"/>
+            </Abilities>
+        </AbilityGroupEffect>
         <AbilityGroupEffect abilityeffecttype="OnItemFabricatedIngredients">
             <Conditions>
                 <AbilityConditionServerRandom randomChance="0.4" />

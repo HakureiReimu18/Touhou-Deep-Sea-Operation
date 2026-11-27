@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Ragdoll type="Yuyuko" Texture="%ModDir%/Images/Characters/Monster_Yuyuko/Monster_Yuyuko_Phase2.png" LimbScale="0.6" JointScale="0.6" TextureScale="1" SourceRectScale="1" SpritesheetOrientation="0" MainLimb="Torso" CanWalk="False" CanEnterSubmarine="False" Draggable="False" ImpactTolerance="1000">
+  <collider Radius="180" Height="240" BodyType="Dynamic" TouhouColliderDensity="160" />
+  <limb ID="0" Name="YuyukoCore" Type="Torso" Radius="180" Height="240" Density="192" AngularDamping="20" Friction="0.1" Restitution="0" HealthIndex="0" Flip="False" IgnoreCollisions="False" CanBeSeveredAlive="False" AttackPriority="1">
+    <sprite SourceRect="1854,980,268,416" Origin="0.56716418,0.60336538" Depth="0.44" />
+    <attack Ranged="True" TargetType="Any" Range="3600" DamageRange="3600" MinRange="1100" Duration="0.5" CoolDown="2.8" SecondaryCoolDown="0.65" CoolDownRandomFactor="0" RequiredAngle="180" RequiredAngleToShoot="0" AimRotationTorque="0" StructureDamage="0" ItemDamage="0" Force="0" Torque="0" AfterAttack="FallBackUntilCanAttack" FullSpeedAfterAttack="False" Blink="True" ApplyForceOnLimbs="1,2">
+      <StatusEffect type="OnUse" target="UseTarget">
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="-36" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="-24" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="-12" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="0" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="12" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="24" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="36" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="UseTarget" statuseffecttags="touhou_yuyuko_return_seed">
+        <SpawnItem identifier="Touhou_Yuyuko_ButterflySeed" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <ParticleEmitter particle="Touhou_Yuyuko_CircleInner" particleamount="1" particlespersecond="0" velocitymin="0" velocitymax="0" />
+        <ParticleEmitter particle="Touhou_Yuyuko_ButterflyPink" particleamount="8" particlespersecond="0" anglemin="0" anglemax="360" velocitymin="35" velocitymax="90" />
+        <Sound file="%ModDir%/Sounds/Weapons/Sakuya_Knife_Throw01.ogg" range="8000" volume="0.5" />
+      </StatusEffect>
+    </attack>
+  </limb>
+  <limb ID="1" Name="LeftWing" Type="None" Width="20" Height="20" Density="0.1" AngularDamping="12" HealthIndex="0" Flip="False" IgnoreCollisions="True" CanBeSeveredAlive="False" AttackPriority="0" BlinkFrequency="999999" BlinkDurationIn="0.15" BlinkHoldTime="0.06" BlinkDurationOut="0.65" BlinkRotationIn="-10" BlinkRotationOut="0" BlinkForce="20" OnlyBlinkInWater="False" BlinkTransitionIn="Smooth" BlinkTransitionOut="Smooth">
+    <!-- 两翼共用摆动相位，自己的遮罩只固定翅根。 -->
+    <deformablesprite SourceRect="62,230,1610,2066" Origin="0.98881988,0.50435624" Depth="0.46" subdivisions="8,6">
+      <spritedeformation type="custom" Resolution="5,5" Frequency="0" Amplitude="0.5" Sync="99" BlendMode="Add" row0="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row1="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row2="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row3="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row4="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" />
+      <spritedeformation type="custom" Resolution="5,5" Frequency="3.7" Amplitude="0.45" Sync="100" BlendMode="Add" UseMovementSine="False" StopWhenHostIsDead="True" row0="0.25,-0.06 0.25,-0.06 0.25,-0.06 0.25,-0.06 0.25,-0.06" row1="0.25,-0.03 0.25,-0.03 0.25,-0.03 0.25,-0.03 0.25,-0.03" row2="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row3="0.25,0.03 0.25,0.03 0.25,0.03 0.25,0.03 0.25,0.03" row4="0.25,0.06 0.25,0.06 0.25,0.06 0.25,0.06 0.25,0.06" />
+      <spritedeformation type="custom" Resolution="5,5" Frequency="0" Amplitude="1" Sync="-1" BlendMode="Multiply" row0="1,1 0.75,0.75 0.4,0.4 0,0 0,0" row1="1,1 0.75,0.75 0.4,0.4 0,0 0,0" row2="1,1 0.75,0.75 0.4,0.4 0,0 0,0" row3="1,1 0.75,0.75 0.4,0.4 0,0 0,0" row4="1,1 0.75,0.75 0.4,0.4 0,0 0,0" />
+    </deformablesprite>
+    <!-- 发光图沿用同一张翅面和网格，别让亮边留在原地。 -->
+    <lightsource target="character" Color="255,210,240,180" Range="120" CastShadows="False" PulseFrequency="0.3" PulseAmount="0.12">
+      <Conditional IsDead="false" />
+      <deformablesprite Texture="%ModDir%/Images/Characters/Monster_Yuyuko/Monster_Yuyuko_Phase2.png" SourceRect="62,230,1610,2066" Origin="0.98881988,0.50435624" subdivisions="8,6" alpha="0.58" />
+    </lightsource>
+    <StatusEffect type="OnActive" target="This" randomoffset="40">
+      <Conditional IsDead="false" />
+      <ParticleEmitter particle="Touhou_Yuyuko_Petal" particlespersecond="8" particleamount="0" copyentityangle="true" anglemin="110" anglemax="250" distancemin="140" distancemax="540" velocitymin="12" velocitymax="36" />
+      <ParticleEmitter particle="Touhou_Yuyuko_WingGlow" particlespersecond="3" particleamount="0" copyentityangle="true" anglemin="135" anglemax="225" distancemin="250" distancemax="700" velocitymin="10" velocitymax="40" />
+    </StatusEffect>
+  </limb>
+  <joint Name="CoreWing1" Limb1="0" Limb2="1" Limb1Anchor="-150,0" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="-14" UpperLimit="14" Stiffness="0.2" WeldJoint="False" />
+  <limb ID="2" Name="RightWing" Type="None" Width="20" Height="20" Density="0.1" AngularDamping="12" HealthIndex="0" Flip="False" IgnoreCollisions="True" CanBeSeveredAlive="False" AttackPriority="0" BlinkFrequency="999999" BlinkDurationIn="0.15" BlinkHoldTime="0.06" BlinkDurationOut="0.65" BlinkRotationIn="10" BlinkRotationOut="0" BlinkForce="20" OnlyBlinkInWater="False" BlinkTransitionIn="Smooth" BlinkTransitionOut="Smooth">
+    <!-- 两翼共用摆动相位，自己的遮罩只固定翅根。 -->
+    <deformablesprite SourceRect="2332,248,1608,2046" Origin="0.01119403,0.50048876" Depth="0.46" subdivisions="8,6">
+      <spritedeformation type="custom" Resolution="5,5" Frequency="0" Amplitude="0.5" Sync="99" BlendMode="Add" row0="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row1="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row2="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row3="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row4="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" />
+      <spritedeformation type="custom" Resolution="5,5" Frequency="3.7" Amplitude="0.45" Sync="100" BlendMode="Add" UseMovementSine="False" StopWhenHostIsDead="True" row0="0.25,-0.06 0.25,-0.06 0.25,-0.06 0.25,-0.06 0.25,-0.06" row1="0.25,-0.03 0.25,-0.03 0.25,-0.03 0.25,-0.03 0.25,-0.03" row2="0.25,0 0.25,0 0.25,0 0.25,0 0.25,0" row3="0.25,0.03 0.25,0.03 0.25,0.03 0.25,0.03 0.25,0.03" row4="0.25,0.06 0.25,0.06 0.25,0.06 0.25,0.06 0.25,0.06" />
+      <spritedeformation type="custom" Resolution="5,5" Frequency="0" Amplitude="1" Sync="-1" BlendMode="Multiply" row0="0,0 0,0 -0.4,0.4 -0.75,0.75 -1,1" row1="0,0 0,0 -0.4,0.4 -0.75,0.75 -1,1" row2="0,0 0,0 -0.4,0.4 -0.75,0.75 -1,1" row3="0,0 0,0 -0.4,0.4 -0.75,0.75 -1,1" row4="0,0 0,0 -0.4,0.4 -0.75,0.75 -1,1" />
+    </deformablesprite>
+    <!-- 发光图沿用同一张翅面和网格，别让亮边留在原地。 -->
+    <lightsource target="character" Color="255,210,240,180" Range="120" CastShadows="False" PulseFrequency="0.3" PulseAmount="0.12">
+      <Conditional IsDead="false" />
+      <deformablesprite Texture="%ModDir%/Images/Characters/Monster_Yuyuko/Monster_Yuyuko_Phase2.png" SourceRect="2332,248,1608,2046" Origin="0.01119403,0.50048876" subdivisions="8,6" alpha="0.58" />
+    </lightsource>
+    <StatusEffect type="OnActive" target="This" randomoffset="40">
+      <Conditional IsDead="false" />
+      <ParticleEmitter particle="Touhou_Yuyuko_Petal" particlespersecond="8" particleamount="0" copyentityangle="true" anglemin="-70" anglemax="70" distancemin="140" distancemax="540" velocitymin="12" velocitymax="36" />
+      <ParticleEmitter particle="Touhou_Yuyuko_WingGlow" particlespersecond="3" particleamount="0" copyentityangle="true" anglemin="-45" anglemax="45" distancemin="250" distancemax="700" velocitymin="10" velocitymax="40" />
+    </StatusEffect>
+  </limb>
+  <joint Name="CoreWing2" Limb1="0" Limb2="2" Limb1Anchor="150,0" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="-14" UpperLimit="14" Stiffness="0.2" WeldJoint="False" />
+  <limb ID="3" Name="LeftWingRoot" Type="None" Radius="320" Density="1.6" AngularDamping="20" Friction="0.05" Restitution="0" Hide="True" HealthIndex="0" Flip="False" IgnoreCollisions="False" CanBeSeveredAlive="False" AttackPriority="0.35">
+    <sprite SourceRect="0,0,1,1" Origin="0.5,0.5" Depth="0.46" />
+    <damagemodifier DamageMultiplier="0.35" ArmorSector="0,360" AfflictionTypes="damage,burn,bleeding" />
+  </limb>
+  <joint Name="CoreHitLeft" Limb1="0" Limb2="3" Limb1Anchor="-480,0" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="0" UpperLimit="0" WeldJoint="True" />
+  <limb ID="4" Name="RightWingRoot" Type="None" Radius="320" Density="1.6" AngularDamping="20" Friction="0.05" Restitution="0" Hide="True" HealthIndex="0" Flip="False" IgnoreCollisions="False" CanBeSeveredAlive="False" AttackPriority="0.35">
+    <sprite SourceRect="0,0,1,1" Origin="0.5,0.5" Depth="0.46" />
+    <damagemodifier DamageMultiplier="0.35" ArmorSector="0,360" AfflictionTypes="damage,burn,bleeding" />
+  </limb>
+  <joint Name="CoreHitRight" Limb1="0" Limb2="4" Limb1Anchor="480,0" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="0" UpperLimit="0" WeldJoint="True" />
+  <limb ID="5" Name="LeftUpperWingHit" Type="None" Radius="220" Width="650" Density="0.8" AngularDamping="20" Friction="0.05" Restitution="0" Hide="True" HealthIndex="0" Flip="False" IgnoreCollisions="False" CanBeSeveredAlive="False" AttackPriority="0.2">
+    <sprite SourceRect="0,0,1,1" Origin="0.5,0.5" Depth="0.46" />
+    <damagemodifier DamageMultiplier="0.2" ArmorSector="0,360" AfflictionTypes="damage,burn,bleeding" />
+  </limb>
+  <joint Name="LeftUpperWingHitJoint" Limb1="0" Limb2="5" Limb1Anchor="-1100,600" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="-33" UpperLimit="-33" />
+  <limb ID="6" Name="LeftLowerWingHit" Type="None" Radius="220" Width="650" Density="0.8" AngularDamping="20" Friction="0.05" Restitution="0" Hide="True" HealthIndex="0" Flip="False" IgnoreCollisions="False" CanBeSeveredAlive="False" AttackPriority="0.2">
+    <sprite SourceRect="0,0,1,1" Origin="0.5,0.5" Depth="0.46" />
+    <damagemodifier DamageMultiplier="0.2" ArmorSector="0,360" AfflictionTypes="damage,burn,bleeding" />
+  </limb>
+  <joint Name="LeftLowerWingHitJoint" Limb1="0" Limb2="6" Limb1Anchor="-1000,-650" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="38" UpperLimit="38" />
+  <limb ID="7" Name="RightUpperWingHit" Type="None" Radius="220" Width="650" Density="0.8" AngularDamping="20" Friction="0.05" Restitution="0" Hide="True" HealthIndex="0" Flip="False" IgnoreCollisions="False" CanBeSeveredAlive="False" AttackPriority="0.2">
+    <sprite SourceRect="0,0,1,1" Origin="0.5,0.5" Depth="0.46" />
+    <damagemodifier DamageMultiplier="0.2" ArmorSector="0,360" AfflictionTypes="damage,burn,bleeding" />
+  </limb>
+  <joint Name="RightUpperWingHitJoint" Limb1="0" Limb2="7" Limb1Anchor="1100,600" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="33" UpperLimit="33" />
+  <limb ID="8" Name="RightLowerWingHit" Type="None" Radius="220" Width="650" Density="0.8" AngularDamping="20" Friction="0.05" Restitution="0" Hide="True" HealthIndex="0" Flip="False" IgnoreCollisions="False" CanBeSeveredAlive="False" AttackPriority="0.2">
+    <sprite SourceRect="0,0,1,1" Origin="0.5,0.5" Depth="0.46" />
+    <damagemodifier DamageMultiplier="0.2" ArmorSector="0,360" AfflictionTypes="damage,burn,bleeding" />
+  </limb>
+  <joint Name="RightLowerWingHitJoint" Limb1="0" Limb2="8" Limb1Anchor="1000,-650" Limb2Anchor="0,0" CanBeSevered="False" LimitEnabled="True" LowerLimit="-38" UpperLimit="-38" />
+  <limb ID="9" Name="MeleeController" Type="None" Width="20" Height="20" Density="0.1" Hide="True" HealthIndex="0" Flip="False" IgnoreCollisions="True" CanBeSeveredAlive="False" AttackPriority="0">
+    <sprite SourceRect="0,0,1,1" Origin="0.5,0.5" Depth="0.46" />
+    <attack Ranged="False" TargetType="Any" Range="2000" DamageRange="950" Duration="0.95" CoolDown="4.4" SecondaryCoolDown="1.15" CoolDownRandomFactor="0.1" Priority="0.5" StructureDamage="170" ItemDamage="45" TargetImpulse="7" SubmarineImpactMultiplier="1.5" Force="0" Torque="0" AfterAttack="FallBackUntilCanAttack" FullSpeedAfterAttack="False" Blink="True" ApplyForceOnLimbs="1,2">
+      <Affliction identifier="blunttrauma" strength="35" />
+      <Affliction identifier="lacerations" strength="15" />
+      <StatusEffect type="OnUse" target="This">
+        <ParticleEmitter particle="Touhou_Yuyuko_Petal" particleamount="20" particlespersecond="0" anglemin="0" anglemax="360" velocitymin="40" velocitymax="100" />
+        <Sound file="Content/Characters/Endworm/ENDWORM_attack2.ogg" range="8000" volume="0.5" />
+      </StatusEffect>
+      <!-- 近战也撒一把弹幕，贴脸时不至于只剩肉搏。 -->
+      <StatusEffect type="OnUse" target="UseTarget">
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="-15" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="0" />
+        <SpawnItem identifier="Touhou_Yuyuko_PetalShot" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="15" />
+        <SpawnItem identifier="Touhou_Yuyuko_ButterflySeed" spawnposition="This" count="1" aimspread="0" rotationtype="Target" rotation="0" />
+      </StatusEffect>
+    </attack>
+  </limb>
+  <joint Name="CoreMeleeController" Limb1="0" Limb2="9" Limb1Anchor="0,0" Limb2Anchor="0,0" CanBeSevered="False" WeldJoint="True" />
+</Ragdoll>

@@ -1,20 +1,10 @@
-﻿<Items>
+<?xml version='1.0' encoding='utf-8'?>
+<Items>
     <!--炼金桌-->
-    <Item
-            name=""
-            identifier="Alchemy_Table"
-            tags="Alchemy_Table"
-            width="254"
-            height="147"
-            pickdistance="150"
-            texturescale="0.5,0.5"
-            scale="0.5"
-            category="Machine"
-            GrabWhenSelected="true"
-            subcategory="Touhou"
-            isshootable="true">
-        <sprite texture="%ModDir%/Images/General_Items/Alchemy_Table.png" sourcerect="0,0,320,280" depth="0.79" premultiplyalpha="false"
-                origin="0.5,0.5"/>
+    <Item name="炼金桌" aliases="Alchemy_Table" identifier="Touhou_Alchemy_Table" tags="Alchemy_Table" width="254" height="147" pickdistance="150" texturescale="0.5,0.5"
+          scale="0.5" category="Machine"
+          GrabWhenSelected="true" subcategory="Touhou" isshootable="true">
+        <sprite texture="%ModDir%/Images/General_Items/Alchemy_Table.png" sourcerect="0,0,320,280" depth="0.79" premultiplyalpha="false" origin="0.5,0.5"/>
         <Price baseprice="900">
             <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
             <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
@@ -24,45 +14,50 @@
         </Price>
         <Deconstruct time="5">
             <Item identifier="Touhou_Plant_Extract"/>
-            <Item identifier="Magic_Material"/>
+            <Item identifier="Touhou_Magic_Material"/>
         </Deconstruct>
         <Fabricate suitablefabricators="fabricator" requiredtime="10">
             <RequiredSkill identifier="medical" level="60"/>
             <RequiredSkill identifier="mechanical" level="60"/>
             <RequiredItem identifier="Touhou_Plant_Extract" amount="4"/>
             <RequiredItem identifier="carbon" amount="4"/>
-            <RequiredItem identifier="Magic_Material"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
         </Fabricate>
         <Body width="160" height="160" density="30"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
         </Holdable>
         <UpgradePreviewSprite texture="Content/UI/WeaponUI.png" sourcerect="134,969,54,45" origin="0.5,0.45"/>
-        <LightComponent range="200.0" powerconsumption="0" lightcolor="255,200,70,111" IsOn="true" castshadows="false" allowingameediting="false">
+        <!-- 状态灯：常亮改成由 TouhouAlchemyTable 置位（炼制中亮） -->
+        <LightComponent range="200.0" powerconsumption="0" lightcolor="255,200,70,255" IsOn="false" castshadows="false" allowingameediting="false">
             <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="0,0,1,1" origin="0.15,0"/>
+            <!-- 炼制中的循环音：灯亮即响、结算即停。
+                 必须直接挂 sound 并写 type="OnActive"；包进 StatusEffect 的话每帧都会被 Apply 一次，
+                 声音被反复重启，听感是一阵一阵的电音。 -->
+            <sound file="%ModDir%/Sounds/Machine/Magic_Altar_Running.ogg" type="OnActive" range="1200" volume="3.0" loop="true"/>
         </LightComponent>
 
-        <Deconstructor canbeselected="true" showoutput="false" powerconsumption="0.0" deconstructitemssimultaneously="true"
-                       msg="ItemMsgInteractSelect" DeconstructionSpeed="5"
-                       activatebuttontext="Alchemy_Table.invalidinput" infotext="Alchemy_Table.empty.infotext" infoareawidth="0.7">
-            <GuiFrame relativesize="0.35,0.48" style="ItemUI" anchor="Center"/>
-            <sound file="Content/Items/Fabricators/Deconstructor.ogg" type="OnActive" range="1000.0" loop="true"/>
-            <poweronsound file="Content/Items/PowerOnLight3.ogg" range="300" loop="false"/>
-        </Deconstructor>
-        <ItemContainer capacity="2" maxstacksize="1" canbeselected="true" hideitems="true" hudpos="0.6, 0.4" slotsperrow="2"
-                       uilabel="Alchemy_Table_Input" allowuioverlap="true">
-            <Containable items="Touhou_Base_Metal,smallitem,mediumitem"/>
+        <!-- 状态机本体：主料 + 辅料 → 产物，配方表在 Config/alchemy.xml -->
+        <TouhouAlchemyTable/>
+        <!-- 容器顺序即组件取用顺序：第 1 主料、第 2 辅料、第 3 输出。
+             三个容器都不限 Containable：辅料里有 iron/copper/lead/Gilead_Branch 这类普通材料，
+             产物也跨多个 tag，限了会大量配方用不了；放错东西由组件报 "这一对材料没有对应配方"。 -->
+        <!-- 三个容器都靠堆叠装料：主料/辅料各 1 格，能堆多少由物品自身的 maxstacksize 决定。
+             堆叠时同一格里是多个独立物品实例，Condition 各算各的，精炼推进度不会串。
+             点一次按钮会一直炼到料不够、辅料用完或输出栏放不下为止。 -->
+        <ItemContainer capacity="1" maxstacksize="64" canbeselected="true" hideitems="true" hudpos="0.6, 0.4" slotsperrow="1" uilabel="touhou.alchemy.parent.hint"
+                       allowuioverlap="true">
         </ItemContainer>
-        <ItemContainer capacity="6" maxstacksize="63" canbeselected="true" hideitems="true" hudpos="0.5, 0.8" slotsperrow="3"
-                       uilabel="Alchemy_Table_Output" allowuioverlap="true">
-            <Containable items="Touhou_Base_Metal,smallitem,mediumitem"/>
+        <ItemContainer capacity="3" maxstacksize="64" canbeselected="true" hideitems="true" hudpos="0.5, 0.6" slotsperrow="3" uilabel="touhou.alchemy.catalyst.hint"
+                       allowuioverlap="true">
+        </ItemContainer>
+        <ItemContainer capacity="8" maxstacksize="63" canbeselected="true" hideitems="true" hudpos="0.5, 0.8" slotsperrow="4" uilabel="touhou.alchemy.output.hint"
+                       allowuioverlap="true">
         </ItemContainer>
 
-        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360"
-                    maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15"
-                    msg="ItemMsgRepairScrewdriver" hudpriority="10">
+        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360" maxdeteriorationdelay="720"
+                    mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15" msg="ItemMsgRepairScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,216" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI"/>
             <RequiredSkill identifier="Touhou_Magic" level="55"/>
             <RequiredItem items="wrench" type="Equipped"/>
@@ -70,10 +65,10 @@
                 <Sound file="Content/Sounds/Damage/Electrocution1.ogg" range="1000"/>
                 <Affliction identifier="stun" strength="5"/>
             </StatusEffect>
-            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5"
-                             scalemax="1.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100"
-                             velocitymax="500" particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemin="0"
+                             anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
+            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100" velocitymax="500"
+                             particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
         </Repairable>
 
@@ -93,20 +88,9 @@
     </Item>
 
     <!--仪式台-->
-    <Item
-            name="仪式台"
-            identifier="Magic_Altar"
-            tags="Magic_Altar,donttakeitems,dontsellitems"
-            subcategory="Touhou"
-            category="Machine"
-            linkable="true"
-            allowedlinks="deconstructor,medcabinet,locker,toxcontainer"
-            scale="0.45"
-            description=""
-            damagedbyexplosions="true"
-            GrabWhenSelected="true"
-            explosiondamagemultiplier="0.2"
-            isshootable="true">
+    <Item name="仪式台" aliases="Magic_Altar" identifier="Touhou_Magic_Altar" tags="Magic_Altar,donttakeitems,dontsellitems" subcategory="Touhou" category="Machine" linkable="true"
+          allowedlinks="deconstructor,medcabinet,locker,toxcontainer" scale="0.45" description="" damagedbyexplosions="true" GrabWhenSelected="true" explosiondamagemultiplier="0.2"
+          isshootable="true">
 
         <Upgrade gameversion="0.10.0.0" scale="*0.5"/>
         <Upgrade gameversion="0.10.4.0">
@@ -129,17 +113,15 @@
             <RequiredItem identifier="carbon" amount="4"/>
         </Fabricate>
         <Body width="160" height="160" density="30"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
         </Holdable>
 
         <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="256,960,64,64" origin="0.5,0.45"/>
         <Sprite texture="%ModDir%/Images/General_Items/Magic_Altar.png" depth="0.8" sourcerect="0,0,360,220" origin="0.5,0.5"/>
 
-        <LightComponent range="30.0" lightcolor="75,50,100,255" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false"
-                        allowingameediting="false">
+        <LightComponent range="30.0" lightcolor="75,50,100,255" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false" allowingameediting="false">
             <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="0,0,1,1" origin="0.15,0"/>
         </LightComponent>
 
@@ -166,9 +148,8 @@
             <output name="condition_out" displayname="connection.conditionout"/>
         </ConnectionPanel>
 
-        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360"
-                    maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15"
-                    msg="ItemMsgRepairScrewdriver" hudpriority="10">
+        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360" maxdeteriorationdelay="720"
+                    mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15" msg="ItemMsgRepairScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,216" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI"/>
             <RequiredSkill identifier="Touhou_Magic" level="55"/>
             <RequiredItem items="wrench" type="Equipped"/>
@@ -177,10 +158,10 @@
                 <Affliction identifier="stun" strength="5"/>
                 <Affliction identifier="burn" strength="5"/>
             </StatusEffect>
-            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5"
-                             scalemax="1.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100"
-                             velocitymax="500" particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemin="0"
+                             anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
+            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100" velocitymax="500"
+                             particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
         </Repairable>
 
@@ -189,33 +170,19 @@
     </Item>
 
     <!--回忆台-->
-    <Item
-            name="回忆台"
-            identifier="Touhou_MRE_Altar"
-            tags="Touhou_MRE_Altar,donttakeitems,dontsellitems"
-            subcategory="Touhou"
-            category="Machine"
-            linkable="true"
-            scale="0.45"
-            description=""
-            HideInEditors="true"
-            damagedbyexplosions="true"
-            GrabWhenSelected="true"
-            explosiondamagemultiplier="0.2"
-            isshootable="true">
+    <Item name="回忆台" identifier="Touhou_MRE_Altar" tags="Touhou_MRE_Altar,donttakeitems,dontsellitems" subcategory="Touhou" category="Machine" linkable="true" scale="0.45"
+          description="" HideInEditors="true" damagedbyexplosions="true" GrabWhenSelected="true" explosiondamagemultiplier="0.2" isshootable="true">
 
         <Body width="160" height="160" density="30"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
         </Holdable>
 
         <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="256,960,64,64" origin="0.5,0.45"/>
         <Sprite texture="%ModDir%/Images/General_Items/Magic_Altar.png" depth="0.8" sourcerect="0,0,360,220" origin="0.5,0.5"/>
 
-        <LightComponent range="30.0" lightcolor="75,50,100,255" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false"
-                        allowingameediting="false">
+        <LightComponent range="30.0" lightcolor="75,50,100,255" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false" allowingameediting="false">
             <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="0,0,1,1" origin="0.15,0"/>
         </LightComponent>
 
@@ -242,9 +209,8 @@
             <output name="condition_out" displayname="connection.conditionout"/>
         </ConnectionPanel>
 
-        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360"
-                    maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15"
-                    msg="ItemMsgRepairScrewdriver" hudpriority="10">
+        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360" maxdeteriorationdelay="720"
+                    mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15" msg="ItemMsgRepairScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,216" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI"/>
             <RequiredSkill identifier="electrical" level="55"/>
             <RequiredItem items="wrench" type="Equipped"/>
@@ -253,10 +219,10 @@
                 <Affliction identifier="stun" strength="5"/>
                 <Affliction identifier="burn" strength="5"/>
             </StatusEffect>
-            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5"
-                             scalemax="1.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100"
-                             velocitymax="500" particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemin="0"
+                             anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
+            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100" velocitymax="500"
+                             particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
         </Repairable>
 
@@ -265,19 +231,8 @@
     </Item>
 
     <!--小型符卡发射器-->
-    <Item name="小型符卡发射器"
-          identifier="Touhou_Small_Spell_Card_Cannon"
-          Tags="turret,Spell_Card_Cannon"
-          subcategory="Touhou"
-          category="Machine"
-          interactthroughwalls="true"
-          Scale="0.5"
-          interactdistance="10"
-          spritecolor="1.0,1.0,1.0,1.0"
-          focusonselected="true"
-          offsetonselected="800"
-          linkable="true"
-          allowedupgrades="Spell_Card_Cannon"
+    <Item name="小型符卡发射器" identifier="Touhou_Small_Spell_Card_Cannon" Tags="turret,Spell_Card_Cannon" subcategory="Touhou" category="Machine" interactthroughwalls="true"
+          Scale="0.5" interactdistance="10" spritecolor="1.0,1.0,1.0,1.0" focusonselected="true" offsetonselected="800" linkable="true" allowedupgrades="Spell_Card_Cannon"
           allowedlinks="Touhou_Small_Spell_Card_Cannon_Loader">
         <Sprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.01" sourcerect="782,34,222,188" canflipy="false"/>
         <MinimapIcon name="Command_Weapons_Coilgun" texture="Content/UI/CommandUIAtlas.png" sourcerect="768,0,128,128"/>
@@ -289,31 +244,10 @@
         <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="7,810,109,65" origin="0.5,0.5"/>
         <StaticBody width="80" radius="80"/>
 
-        <Turret
-                canbeselected="false"
-                spread="1.0"
-                launchimpulse="90.0"
-                characterusable="false"
-                linkable="true"
-                barrelpos="112,82"
-                rotationlimits="180,360"
-                powerconsumption="1000.0"
-                showchargeindicator="true"
-                showprojectileindicator="true"
-                recoildistance="120"
-                reload="0.05"
-                ShotsPerBurst="5"
-                DelayBetweenBursts="0.85"
-                DamageMultiplier="1.05"
-                springstiffnesslowskill="2"
-                springstiffnesshighskill="50"
-                springdampinglowskill="0.5"
-                springdampinghighskill="10"
-                rotationspeedlowskill="1"
-                rotationspeedhighskill="8"
-                firingoffset="0,-190"
-                MaxAngleOffset="5"
-                AICurrentTargetPriorityMultiplier="1">
+        <Turret canbeselected="false" spread="1.0" launchimpulse="90.0" characterusable="false" linkable="true" barrelpos="112,82" rotationlimits="180,360"
+                powerconsumption="1000.0" showchargeindicator="true" showprojectileindicator="true" recoildistance="120" reload="0.05" ShotsPerBurst="5" DelayBetweenBursts="0.85"
+                DamageMultiplier="1.05" springstiffnesslowskill="2" springstiffnesshighskill="50" springdampinglowskill="0.5" springdampinghighskill="10" rotationspeedlowskill="1"
+                rotationspeedhighskill="8" firingoffset="0,-190" MaxAngleOffset="5" AICurrentTargetPriorityMultiplier="1">
             <sound file="Content/Items/Weapons/Coilgun1.ogg" range="10000" type="OnUse"/>
             <sound file="Content/Items/Weapons/Coilgun2.ogg" range="10000" type="OnUse"/>
             <sound file="Content/Items/Weapons/Coilgun3.ogg" range="10000" type="OnUse"/>
@@ -322,7 +256,7 @@
             <sound file="Content/Items/Weapons/Coilgun6.ogg" range="10000" type="OnUse"/>
 
             <WeaponIndicator texture="Content/UI/WeaponUI.png" sourcerect="425,913,66,36" origin="0.24, 0.472"/>
-<!--            <RailSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.011" sourcerect="250,0,88,235" origin="0.505, 0.68"/>-->
+            <!--            <RailSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.011" sourcerect="250,0,88,235" origin="0.505, 0.68"/>-->
             <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.012" sourcerect="789,275,104,274" origin="0.465, 0.92"/>
             <Crosshair texture="%ModDir%/Images/OtherWeapons/Touhou_Rippling_Crosshair.png" sourcerect="0,0,256,256"/>
             <CrosshairPointer texture="%ModDir%/Images/OtherWeapons/Touhou_Rippling_Crosshair.png" sourcerect="256,0,256,256"/>
@@ -330,16 +264,15 @@
             <StartMoveSound file="Content/Items/Weapons/RailgunStart.ogg"/>
             <EndMoveSound file="Content/Items/Weapons/RailgunStop.ogg"/>
 
-<!--            <RequiredSkill identifier="Touhou_Magic" level="50"/>-->
+            <!--            <RequiredSkill identifier="Touhou_Magic" level="50"/>-->
 
-            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="2500" directional="true" IsOn="true" drawbehindsubs="true"
-                            ignorecontinuoustoggle="true" InheritParentIsActive="false">
+            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="2500" directional="true" IsOn="true" drawbehindsubs="true" ignorecontinuoustoggle="true"
+                            InheritParentIsActive="false">
                 <LightTexture texture="Content/Lights/lightcone.png" origin="0.0,0.5" size="1.0,1.0"/>
             </LightComponent>
             <ParticleEmitter particle="muzzleflashcoilgun" particleamount="1" velocitymin="50" velocitymax="100"/>
             <StatusEffect type="OnUse" target="This">
-                <Explosion range="1000.0" structuredamage="0" force="0.01" camerashake="5.0" flames="false" smoke="false" sparks="false"
-                           underwaterbubble="false"/>
+                <Explosion range="1000.0" structuredamage="0" force="0.01" camerashake="5.0" flames="false" smoke="false" sparks="false" underwaterbubble="false"/>
             </StatusEffect>
         </Turret>
 
@@ -359,92 +292,53 @@
         <SkillRequirementHint identifier="weapons" level="50"/>
     </Item>
 
-    <!--高速符卡发射器-->
-    <Item name="高速符卡发射器"
-          identifier="Touhou_Rapidly_Spell_Card_Cannon"
-          Tags="turret,Spell_Card_Cannon"
-          subcategory="Touhou"
-          category="Machine"
-          interactthroughwalls="true"
-          Scale="0.5"
-          interactdistance="10"
-          spritecolor="1.0,1.0,1.0,1.0"
-          focusonselected="true"
-          offsetonselected="800"
-          linkable="true"
-          allowedupgrades="Spell_Card_Cannon"
-          allowedlinks="Touhou_Rapidly_Spell_Card_Cannon_Loader">
+    <!--弹射符卡发射器-->
+    <Item name="弹射符卡发射器" identifier="Touhou_Ricochet_Spell_Card_Cannon" aliases="Touhou_Rapidly_Spell_Card_Cannon,高速符卡发射器"
+          Tags="turret,Spell_Card_Cannon,Touhou_Ricochet_Turret" subcategory="Touhou" category="Machine" interactthroughwalls="true"
+          Scale="0.5" interactdistance="10" spritecolor="1.0,1.0,1.0,1.0" focusonselected="true" offsetonselected="800" linkable="true" allowedupgrades="Spell_Card_Cannon"
+          allowedlinks="Touhou_Ricochet_Spell_Card_Cannon_Loader,Touhou_Shared_Spell_Card_Cannon_Loader,pulselaserloader">
         <Sprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.01" sourcerect="782,34,222,188" canflipy="false"/>
         <MinimapIcon name="Command_Weapons_Coilgun" texture="Content/UI/CommandUIAtlas.png" sourcerect="768,0,128,128"/>
         <SwappableItem price="12000" replacementonuninstall="turrethardpoint" origin="128,215" swapidentifier="basicturret">
             <SchematicSprite texture="Content/UI/WeaponUI.png" sourcerect="256,0,256,389"/>
             <SwapConnectedItem tag="periscope" swapto="periscope"/>
-            <SwapConnectedItem tag="turretammosource" swapto="Touhou_Rapidly_Spell_Card_Cannon_Loader"/>
+            <SwapConnectedItem tag="turretammosource" swapto="Touhou_Ricochet_Spell_Card_Cannon_Loader"/>
         </SwappableItem>
         <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="7,810,109,65" origin="0.5,0.5"/>
         <StaticBody width="80" radius="80"/>
 
-        <Turret
-                canbeselected="false"
-                spread="24.0"
-                launchimpulse="100.0"
-                characterusable="false"
-                linkable="true"
-                barrelpos="118,58"
-                rotationlimits="180,360"
-                powerconsumption="400.0"
-                showchargeindicator="true"
-                showprojectileindicator="true"
-                recoildistance="50"
-                maxchargetime="0.3"
-                reload="0.09"
-                DamageMultiplier="1.1"
-                springstiffnesslowskill="2"
-                springstiffnesshighskill="50"
-                springdampinglowskill="0.5"
-                springdampinghighskill="10"
-                rotationspeedlowskill="1"
-                rotationspeedhighskill="8"
-                firingoffset="-10,-370"
-                MaxAngleOffset="5"
-                AICurrentTargetPriorityMultiplier="1">
-            <StatusEffect type="OnUse" target="This" spread="-0.5" Interval="0.2" disabledeltatime="true">
-                <Conditional spread="gt 1.0"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" spread="+1.0" Interval="1.0" disabledeltatime="true">
-                <Conditional spread="lte 16.0"/>
-            </StatusEffect>
-
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot1.ogg" type="OnUse" range="10000" selectionmode="Random"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot2.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot3.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot4.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot5.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot6.ogg" type="OnUse" range="10000"/>
+        <Turret canbeselected="false" spread="0" launchimpulse="100.0" characterusable="false" linkable="true" barrelpos="118,58" rotationlimits="180,360"
+                powerconsumption="3000" showchargeindicator="true" showprojectileindicator="true" recoildistance="50" maxchargetime="1.0" singlechargedshot="true" reload="0.5"
+                DamageMultiplier="1.0"
+                springstiffnesslowskill="2" springstiffnesshighskill="50" springdampinglowskill="0.5" springdampinghighskill="10" rotationspeedlowskill="1"
+                rotationspeedhighskill="8" firingoffset="-10,-370" MaxAngleOffset="5" AICurrentTargetPriorityMultiplier="1">
+            <Sound file="Content/Items/Weapons/WEAPONS_laserGunShot1.ogg" type="OnUse" range="10000"/>
+            <Sound file="Content/Items/Weapons/WEAPONS_laserGunShot2.ogg" type="OnUse" range="10000"/>
+            <Sound file="Content/Items/Weapons/WEAPONS_laserGunShot3.ogg" type="OnUse" range="10000"/>
+            <Sound file="Content/Items/Weapons/WEAPONS_laserGunShot4.ogg" type="OnUse" range="10000"/>
             <WeaponIndicator texture="Content/UI/WeaponUI.png" sourcerect="575,914,66,32" origin="0.227, 0.531"/>
-            <RailSprite texture="Content/Items/Weapons/Loaders.png" depth="0.011" sourcerect="256,0,212,512" origin="0.425, 0.875"/>
-            <SpinningBarrelSprite spriteamount="5" texture="Content/Items/Weapons/Loaders.png" depth="0.013" sourcerect="468,0,46,296"
-                                  origin="0.1, 1.4"/>
+            <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.012" sourcerect="832,564,128,444" origin="0.578125,0.8873874"/>
             <Crosshair texture="%ModDir%/Images/OtherWeapons/Blunderbuss.png" sourcerect="0,77,108,108"/>
             <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,0,256,256"/>
             <MoveSound file="Content/Items/Weapons/RailgunLoop.ogg"/>
             <StartMoveSound file="Content/Items/Weapons/RailgunStart.ogg"/>
             <EndMoveSound file="Content/Items/Weapons/RailgunStop.ogg"/>
-            <ChargeSound file="Content/Items/Weapons/CHAINGUN_chargeUp_loop.ogg" volume="2" range="10000"/>
+            <ChargeSound file="Content/Items/Weapons/WEAPONS_chargeUp.ogg" volume="2" range="10000"/>
 
-<!--            <RequiredSkill identifier="Touhou_Magic" level="50"/>-->
+            <!--            <RequiredSkill identifier="Touhou_Magic" level="50"/>-->
 
-            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="2500" directional="true" IsOn="true" drawbehindsubs="true"
-                            ignorecontinuoustoggle="true" InheritParentIsActive="false">
+            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="2500" directional="true" IsOn="true" drawbehindsubs="true" ignorecontinuoustoggle="true"
+                            InheritParentIsActive="false">
                 <LightTexture texture="Content/Lights/lightcone.png" origin="0.0,0.5" size="1.0,1.0"/>
             </LightComponent>
             <ParticleEmitter particle="muzzleflashcoilgun" particleamount="1" velocitymin="50" velocitymax="100"/>
             <StatusEffect type="OnUse" target="This">
-                <Explosion range="1000.0" structuredamage="0" force="0.01" camerashake="5.0" flames="false" smoke="false" sparks="false"
-                           underwaterbubble="false"/>
+                <Explosion range="1000.0" structuredamage="0" force="0.01" camerashake="5.0" flames="false" smoke="false" sparks="false" underwaterbubble="false"/>
             </StatusEffect>
         </Turret>
 
+        <!-- 范围按米算；两个倍率分别对应未升级和满级。第二跳填解锁等级，填 0 就关掉。 -->
+        <TouhouRicochet rangemeters="18" basedamagefraction="0.33333334" maxdamagefraction="0.5" secondbouncelevel="1"/>
         <aitarget maxsightrange="3000" maxsoundrange="8000" fadeouttime="5"/>
 
         <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
@@ -461,87 +355,124 @@
         <SkillRequirementHint identifier="weapons" level="50"/>
     </Item>
 
-<!--
-
-    &lt;!&ndash;散射符卡发射器&ndash;&gt;
-    <Item name="散射符卡发射器"
-          identifier="Touhou_Scatter_Spell_Card_Cannon"
-          Tags="turret,Spell_Card_Cannon"
-          subcategory="Touhou"
-          category="Machine"
-          interactthroughwalls="true"
-          Scale="0.5"
-          interactdistance="10"
-          spritecolor="1.0,1.0,1.0,1.0"
-          focusonselected="true"
-          offsetonselected="800"
-          linkable="true"
-          allowedlinks="Touhou_Rapidly_Spell_Card_Cannon_Loader">
+    <Item name="散射符卡发射器" identifier="Touhou_Scatter_Spell_Card_Cannon" Tags="turret,Spell_Card_Cannon" subcategory="Touhou" category="Machine" interactthroughwalls="true"
+          Scale="0.5" interactdistance="10" spritecolor="1.0,1.0,1.0,1.0" focusonselected="true" offsetonselected="800" linkable="true" allowedupgrades="Spell_Card_Cannon"
+          allowedlinks="Touhou_Shared_Spell_Card_Cannon_Loader">
         <Sprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.01" sourcerect="782,34,222,188" canflipy="false"/>
         <MinimapIcon name="Command_Weapons_Coilgun" texture="Content/UI/CommandUIAtlas.png" sourcerect="768,0,128,128"/>
         <SwappableItem price="12000" replacementonuninstall="turrethardpoint" origin="128,215" swapidentifier="basicturret">
             <SchematicSprite texture="Content/UI/WeaponUI.png" sourcerect="256,0,256,389"/>
             <SwapConnectedItem tag="periscope" swapto="periscope"/>
-            <SwapConnectedItem tag="turretammosource" swapto="Touhou_Rapidly_Spell_Card_Cannon_Loader"/>
+            <SwapConnectedItem tag="turretammosource" swapto="Touhou_Shared_Spell_Card_Cannon_Loader"/>
         </SwappableItem>
         <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="7,810,109,65" origin="0.5,0.5"/>
         <StaticBody width="80" radius="80"/>
+        <!-- ========== 蓄力 / 装弹节奏（这些是原版 Turret 属性；连打与装弹由 <ChargedSpellCard> 控制） ==========
+         maxchargetime        蓄力时长（秒），蓄满前不允许开火。本炮 0.8s（蓄力感明显，蓄力音能完整上扬一遍）
+         singlechargedshot    本炮 = true：引擎开火后会把蓄力钳下去，蓄力音因此"开火即停、装弹期静音"；
+                              连打的第 2、3 轮由插件把蓄力补满，不用重新蓄力。这就是"一轮蓄力连打三轮"的实现方式，
+                              所以这一栏别改成 false（改成 false 蓄力会一直停在满格，蓄力音会一直响）
+         reload               同一组连打里，两轮齐射之间的间隔（秒）。本炮 0.5s
+                              （连打的第 2、3 轮由插件补满蓄力，所以这一栏不受 maxchargetime 影响）
+         DamageMultiplier     这一发的伤害倍率（同时作用于 OnImpact 里的爆炸 / 异常强度）
+         spread               原生那一发的随机散布（度）；补射的扇形另由 fanangle 控制，两者叠加。
+                              本炮填 0：炮口转到贴着自家船壳的角度时会被收缩到壳表面，随机散布会让
+                              引擎那一发一出门就蹭到壳、在炮口触发弹药的 OnImpact（补射已经屏蔽自家船体，
+                              引擎那一发没法屏蔽），所以散射效果交给 fanangle 就够了
+         powerconsumption     每次【原生开火】扣的电。补射绕过了原生发射流程、不额外扣电，
+                              所以这一栏 × 一组连打的轮数 = 一整组齐射耗电（想按每发 500 × 5 发 × 3 轮收费就填 7500）
+                              （参考：高速符卡发射器 400/发 ≈ 4400 电/秒）
+         maxactiveprojectiles 只统计炮塔自己发射的射弹，补射不计入（所以限流实际靠节奏，不是这栏）
+         firingrotationspeedmodifier  蓄力期间转塔速度按缓动插值到 55%（越小越笨重）
+         chargesoundwinduppitchslide  蓄力音的音高从 0.5 滑到 1.4（X 最小 0.25、Y 最大 4，原版默认 0.5,1.5）
+         launchimpulse        会加到弹自身的 launchimpulse 上（越大弹越快）
+         barrelpos            炮口位置，要跟着炮管贴图的 pivot 走（换贴图记得一起改）
+         表现三件套：showchargeindicator（HUD 蓄力条）/ <ChargeSound>（蓄力音）/ <ParticleEmitterCharge>（蓄力粒子）
 
-        <Turret
-                canbeselected="false"
-                spread="20.0"
-                launchimpulse="100.0"
-                characterusable="false"
-                linkable="true"
-                barrelpos="128,118"
-                rotationlimits="180,360"
-                powerconsumption="3000.0"
-                showchargeindicator="true"
-                showprojectileindicator="true"
-                recoildistance="50"
-                maxchargetime="0.3"
-                reload="0.7"
-                DamageMultiplier="1.1"
-                springstiffnesslowskill="2"
-                springstiffnesshighskill="50"
-                springdampinglowskill="0.5"
-                springdampinghighskill="10"
-                rotationspeedlowskill="1"
-                rotationspeedhighskill="8"
-                firingoffset="-10,-370"
-                MaxAngleOffset="5"
-                AICurrentTargetPriorityMultiplier="1">
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot1.ogg" type="OnUse" range="10000" selectionmode="Random"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot2.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot3.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot4.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot5.ogg" type="OnUse" range="10000"/>
-            <Sound file="Content/Items/Weapons/WEAPONS_chainGunShot6.ogg" type="OnUse" range="10000"/>
+         ◆ 完整节奏（按当前数值算）：
+           蓄力 0.8s（蓄力音）→ 第 1 轮 5 发 → 0.5s → 第 2 轮 5 发 → 0.5s → 第 3 轮 5 发
+           → 装弹 1.0s（静音，蓄力也不走）→ 再蓄力 0.8s（蓄力音）→ 下一组
+           即：一组 15 发 / 2.8 秒（从第 1 轮算到下一组的第 1 轮），两组之间空档 1.8 秒
+    -->
+        <Turret canbeselected="false" spread="0" launchimpulse="100.0" characterusable="false" linkable="true" barrelpos="128,118" rotationlimits="180,360"
+                powerconsumption="2000.0" showchargeindicator="true" showprojectileindicator="true" recoildistance="80" maxchargetime="0.8" singlechargedshot="true" reload="0.5"
+                DamageMultiplier="1.8" maxactiveprojectiles="12" firingrotationspeedmodifier="0.55" chargesoundwinduppitchslide="0.5,1.4" springstiffnesslowskill="2"
+                springstiffnesshighskill="50" springdampinglowskill="0.5" springdampinghighskill="10" rotationspeedlowskill="1" rotationspeedhighskill="8" firingoffset="-10,-370"
+                MaxAngleOffset="5" AICurrentTargetPriorityMultiplier="1">
+            <!-- ========== 齐射参数（插件 CSharp/Shared/Combat/Weapons/ChargedSpellCard.cs 读取） ==========
+             原版 Turret 构造函数只认自己认识的名字，这个子元素会被直接忽略；
+             插件靠它判断"这台是齐射炮"并取参数。别的炮塔想用同一套齐射，把这一行抄进它的 <Turret> 里即可。
+             注意：必须放在 <Turret> 里面；放到 <Item> 下面会被当成组件名去找类型，报红字。
+
+             burstspercharge  一组连打有几轮（0 = 不限制，完全按引擎的 singlechargedshot 走）。
+                          第 2..N 轮由插件补满蓄力、跳过重新蓄力，只等 reload；打满 N 轮后进入装弹。
+                          填 1 = 每轮都要重新蓄力（想改回单发蓄力炮的节奏就填 1）
+             magazinereload   装弹时间（秒）：一组连打打满后额外等待多久。这段里整段 TryLaunch 被拦掉，
+                          所以蓄力不积累、蓄力音静音；等待结束后还要重新蓄力 maxchargetime 才开下一组。
+                          实际两组间隔 ≈ magazinereload + maxchargetime（本炮 1.0 + 0.8 = 1.8 秒）
+             burstcount   每轮齐射的总弹数（含原生那发）。
+                          1 = 关闭齐射，退化成原生单发蓄力炮；
+                          5 = 原生 1 发 + 补射 4 发，同一帧一起生成（齐射越大，单帧生成尖峰越高）
+             fanangle     补射相对基线的总张角（度），在扇面内均匀对称铺开，正中那一发留给原生弹
+             ammomultiplier  每发弹的弹药耐久倍数，口径是"每发都按这个倍数结算"。
+                          **允许小数**（每发按 1.5 点这样扣），原版弹药盒自己也用 0.2 / 0.25 / 0.5 这种小数：
+                          · 1.5 = 每发扣 1.5 点（模组符卡弹药的原成本是 1/发），小于 1 会被当成 1
+                          · 1 = 每发只扣原成本，和高速符卡发射器同样吃弹（这个炮塔最省的一档）
+                          · 每点耐久换到的伤害 ≈ DamageMultiplier ÷ ammomultiplier：
+                            1.8 ÷ 1.5 = 1.2（对比：普通连射炮 1.0、高速符卡发射器 1.1，赚约 9%）。
+                            打平点随这个倍数变：现在 ×1.5，和高速符卡发射器持平要倍率 1.65、
+                            和普通连射炮持平要 1.5。想更省弹药就把这个倍数继续往下调（最低 1）
+             ammocost     每发弹的基准耐久（**同样允许小数**）。0 = 自动：用"本次原生发射前后弹药盒的耐久差值"推算
+                          （模组符卡弹药约 1/发；原版连射炮弹药 0.2、穿甲弹 0.25）。
+                          想不受弹药盒自身记账顺序影响就手动填：模组符卡弹药 1、原版 0.2、要更细就 1.5 这样填
+
+             其它行为：只在服务端/单人执行（客户端不生成实体）；巡回加载窗口跳过；
+                       同一帧只齐射一次；补射用当前装填弹种的 prefab（弹药自动适配，不用逐种配置）；
+                       补射吃 DamageMultiplier 与 launchimpulse，但不吃机修的 +20%；
+                       弹药不够时自动少打几发，不会先扣耐久再打空炮。
+             调试：CSharp/Shared/Combat/Weapons/ChargedSpellCard.cs 里把 ChargedLog.Verbose 改成 true，
+                   每轮齐射 / 每组连打结束都会打一行日志（发数 / 扇形 / 出膛点 / 弹药盒剩余耐久 / 装弹）。
+             速查（当前数值 = 蓄力 0.8、连打 3 轮 × 5 发、轮间隔 0.5、装弹 1.0、倍率 1.8、弹药 ×1.5）：
+                   一组 15 发 / 2.8 秒 → 5.4 发/秒；每秒伤害 ≈ 5.4 × 1.8 ≈ 9.7
+                   （普通连射炮 ≈ 10 发/秒 × 1.0 = 10.0，高速符卡发射器 ≈ 11 发/秒 × 1.1 ≈ 12.2，
+                     即本炮约 0.97 倍 / 0.80 倍）；每秒生成 5.4 个射弹物件（对手 11 个，少 52%）；
+                   每秒吃弹药约 8.0 点，一个 700 耐久的弹药盒约打 87 秒、合计约 850 伤害；每秒耗电约 536。
+                   想再省弹药：继续调小 ammomultiplier（1.25 → 约 104 秒/盒；1.0 → 约 131 秒/盒，和对手同速吃弹）；
+                   想更"重炮"或想拉开两组之间的间隔：加大 magazinereload（例如 2.0）。
+                   想更贴脸爆发把 fanangle 压到 6；想更"散射压制"就放大到 20 ~ 30，并把上面的 spread 一起加上去。
+        -->
+            <ChargedSpellCard burstspercharge="3" magazinereload="1.0" burstcount="5" fanangle="12" ammomultiplier="1.5" ammocost="0"/>
+            <!--开火音：每轮齐射响一声（补射不会各自出声）。volume 是倍数，1 = 原版默认音量，嫌轻就继续加大-->
+            <Sound file="Content/Items/Weapons/Coilgun1.ogg" type="OnUse" range="10000" volume="2.5" selectionmode="Random"/>
+            <Sound file="Content/Items/Weapons/Coilgun2.ogg" type="OnUse" range="10000" volume="2.5"/>
+            <Sound file="Content/Items/Weapons/Coilgun3.ogg" type="OnUse" range="10000" volume="2.5"/>
+            <Sound file="Content/Items/Weapons/Coilgun4.ogg" type="OnUse" range="10000" volume="2.5"/>
+            <Sound file="Content/Items/Weapons/Coilgun5.ogg" type="OnUse" range="10000" volume="2.5"/>
+            <Sound file="Content/Items/Weapons/Coilgun6.ogg" type="OnUse" range="10000" volume="2.5"/>
             <WeaponIndicator texture="Content/UI/WeaponUI.png" sourcerect="575,914,66,32" origin="0.227, 0.531"/>
-            <RailSprite texture="Content/Items/Weapons/Turrets.png" depth="0.011" sourcerect="901,256,120,287" origin="0.7, 0.7" />
-            <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.012" sourcerect="513,189,252,471" origin="0.6, 1"/>
+            <RailSprite texture="Content/Items/Weapons/Turrets.png" depth="0.011" sourcerect="901,256,120,287" origin="0.7, 0.7"/>
+            <!--炮管支点 origin：ox = 横向（垂直于炮口方向）的位置，0.5 = 正中间；调大 0.1 就往一侧偏 0.1×252 ≈ 25 贴图像素
+                           oy = 纵向（沿炮口方向）的位置，1 = 贴图最下沿（接在底座上的那一点）；嫌炮管太靠前/靠后就 0.02 一档调它-->
+            <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.012" sourcerect="513,189,252,471" origin="0.565, 1"/>
             <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,0,256,256"/>
             <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,0,256,256"/>
             <MoveSound file="Content/Items/Weapons/RailgunLoop.ogg"/>
             <StartMoveSound file="Content/Items/Weapons/RailgunStart.ogg"/>
             <EndMoveSound file="Content/Items/Weapons/RailgunStop.ogg"/>
+            <!--蓄力音：volume 同样是倍数（原版默认 1）。装弹期是静音的，开火瞬间会自动停，不用手动关-->
             <ChargeSound file="Content/Items/Weapons/CHAINGUN_chargeUp_loop.ogg" volume="2" range="10000"/>
-
             <RequiredSkill identifier="Touhou_Magic" level="50"/>
-
-            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="2500" directional="true" IsOn="true" drawbehindsubs="true"
-                            ignorecontinuoustoggle="true" InheritParentIsActive="false">
+            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="2500" directional="true" IsOn="true" drawbehindsubs="true" ignorecontinuoustoggle="true"
+                            InheritParentIsActive="false">
                 <LightTexture texture="Content/Lights/lightcone.png" origin="0.0,0.5" size="1.0,1.0"/>
             </LightComponent>
             <ParticleEmitter particle="muzzleflashcoilgun" particleamount="1" velocitymin="50" velocitymax="100"/>
+            <ParticleEmitterCharge particle="chargepulselaser" particlespersecond="60" scalemin="0.8" scalemax="1.2" anglemax="360"/>
             <StatusEffect type="OnUse" target="This">
-                <Explosion range="1000.0" structuredamage="0" force="0.01" camerashake="5.0" flames="false" smoke="false" sparks="false"
-                           underwaterbubble="false"/>
+                <Explosion range="1000.0" structuredamage="0" force="0.01" camerashake="5.0" flames="false" smoke="false" sparks="false" underwaterbubble="false"/>
             </StatusEffect>
         </Turret>
-
         <aitarget maxsightrange="3000" maxsoundrange="8000" fadeouttime="5"/>
-
         <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
             <RequiredItem items="screwdriver" type="Equipped"/>
@@ -555,23 +486,11 @@
         </ConnectionPanel>
         <SkillRequirementHint identifier="weapons" level="50"/>
     </Item>
--->
 
 
     <!--大型符卡发射器-->
-    <Item name="大型符卡发射器"
-          identifier="Touhou_Huge_Spell_Card_Cannon"
-          Tags="turret,Spell_Card_Cannon"
-          subcategory="Touhou"
-          category="Machine"
-          interactthroughwalls="true"
-          Scale="0.5"
-          interactdistance="10"
-          spritecolor="1.0,1.0,1.0,1.0"
-          focusonselected="true"
-          offsetonselected="800"
-          linkable="true"
-          allowedupgrades="Spell_Card_Cannon"
+    <Item name="大型符卡发射器" identifier="Touhou_Huge_Spell_Card_Cannon" Tags="turret,Spell_Card_Cannon" subcategory="Touhou" category="Machine" interactthroughwalls="true"
+          Scale="0.5" interactdistance="10" spritecolor="1.0,1.0,1.0,1.0" focusonselected="true" offsetonselected="800" linkable="true" allowedupgrades="Spell_Card_Cannon"
           allowedlinks="Touhou_Huge_Spell_Card_Cannon_Loader">
         <Sprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.01" sourcerect="25,64,451,396" canflipy="false"/>
         <MinimapIcon name="Command_Weapons_FlakCannon" texture="Content/UI/CommandUIBackground.png" sourcerect="512,768,128,128"/>
@@ -583,42 +502,14 @@
         <UpgradePreviewSprite scale="3.5" texture="Content/UI/WeaponUI.png" sourcerect="628,805,102,70" origin="0.5,0.5"/>
         <StaticBody width="80" radius="80"/>
 
-        <Turret
-                canbeselected="false"
-                spread="4.0"
-                launchimpulse="70.0"
-                characterusable="false"
-                linkable="true"
-                barrelpos="230,104"
-                rotationlimits="0,360"
-                powerconsumption="4000.0"
-                showchargeindicator="true"
-                showprojectileindicator="true"
-                recoildistance="120"
-                reload="1.0"
-                ShotsPerBurst="3"
-                DelayBetweenBursts="3"
-                DamageMultiplier="0.6"
-                springstiffnesslowskill="2"
-                springstiffnesshighskill="50"
-                springdampinglowskill="0.5"
-                springdampinghighskill="10"
-                rotationspeedlowskill="1"
-                rotationspeedhighskill="8"
-                firingoffset="0,-100"
-                MaxAngleOffset="5"
-                AICurrentTargetPriorityMultiplier="1">
+        <Turret canbeselected="false" spread="4.0" launchimpulse="70.0" characterusable="false" linkable="true" barrelpos="230,104" rotationlimits="0,360" powerconsumption="12000"
+                showchargeindicator="true" showprojectileindicator="true" recoildistance="120" reload="1.2" ShotsPerBurst="3" DelayBetweenBursts="3.5" DamageMultiplier="0.6"
+                springstiffnesslowskill="2" springstiffnesshighskill="50" springdampinglowskill="0.5" springdampinghighskill="10" rotationspeedlowskill="1"
+                rotationspeedhighskill="8" firingoffset="-68,-494" MaxAngleOffset="5" AICurrentTargetPriorityMultiplier="1">
             <ChargeSound file="Content/Items/Weapons/WEAPONS_chargeUp.ogg" range="10000"/>
-            <ParticleEmitterCharge particle="chargepulselaser" particlespersecond="60" scalemin="1.0" scalemax="1.0" anglemax="360"
-                                   colormutiplier="10,200,200,255"/>
-            <sound file="Content/Items/Weapons/WEAPONS_FlakGun1.ogg" range="10000" type="OnUse" volume="2.0"/>
-            <sound file="Content/Items/Weapons/WEAPONS_FlakGun2.ogg" range="10000" type="OnUse" volume="2.0"/>
-            <sound file="Content/Items/Weapons/WEAPONS_FlakGun3.ogg" range="10000" type="OnUse" volume="2.0"/>
-            <sound file="Content/Items/Weapons/WEAPONS_FlakGun4.ogg" range="10000" type="OnUse" volume="2.0"/>
-            <sound file="Content/Items/Weapons/WEAPONS_FlakGun5.ogg" range="10000" type="OnUse" volume="2.0"/>
-            <sound file="Content/Items/Weapons/WEAPONS_FlakGun6.ogg" range="10000" type="OnUse" volume="2.0"/>
+            <ParticleEmitterCharge particle="chargepulselaser" particlespersecond="60" scalemin="1.0" scalemax="1.0" anglemax="360" colormutiplier="10,200,200,255"/>
             <WeaponIndicator texture="Content/UI/WeaponUI.png" sourcerect="653,908,73,44" origin="0.24, 0.472"/>
-            <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.011" sourcerect="4,549,311,440" origin="0.5, 0.85" />
+            <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.011" sourcerect="4,549,311,440" origin="0.5, 0.85"/>
             <RailSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.012" sourcerect="513,189,252,575" origin="0.5,0.865"/>
             <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,0,256,256"/>
             <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,0,256,256"/>
@@ -628,63 +519,26 @@
             <EndMoveSound file="Content/Items/Weapons/RailgunStop.ogg"/>
 
             <RequiredSkill identifier="Touhou_Magic" level="50"/>
-            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="4800" directional="true" IsOn="true" drawbehindsubs="true"
-                            ignorecontinuoustoggle="true" InheritParentIsActive="false">
+            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="4800" directional="true" IsOn="true" drawbehindsubs="true" ignorecontinuoustoggle="true"
+                            InheritParentIsActive="false">
                 <LightTexture texture="Content/Lights/lightcone.png" origin="0.0,0.5" size="1.0,1.0"/>
             </LightComponent>
 
             <ParticleEmitter particle="muzzleflashflakcannon" particleamount="1" velocitymin="50" velocitymax="100" distance="-20"/>
-            <ParticleEmitter particle="swirlysmoke" particleamount="10" velocitymin="0" velocitymax="0" scalemin="10" scalemax="15" distancemin="-100"
-                             distancemax="50"/>
-            <StatusEffect type="OnUse" target="This">
-                <Explosion range="1000.0" structuredamage="0" force="0.0" camerashake="50.0" flames="false" smoke="false" sparks="false"
-                           underwaterbubble="false"/>
-            </StatusEffect>
-        </Turret>
+            <ParticleEmitter particle="swirlysmoke" particleamount="10" velocitymin="0" velocitymax="0" scalemin="10" scalemax="15" distancemin="-100" distancemax="50"/>
 
-        <Turret
-                canbeselected="false"
-                spread="4.0"
-                launchimpulse="70.0"
-                characterusable="false"
-                linkable="true"
-                barrelpos="230,104"
-                rotationlimits="0,360"
-                powerconsumption="4000.0"
-                showchargeindicator="true"
-                showprojectileindicator="true"
-                recoildistance="120"
-                reload="1.5"
-                ShotsPerBurst="3"
-                DelayBetweenBursts="3"
-                DamageMultiplier="0.6"
-                springstiffnesslowskill="2"
-                springstiffnesshighskill="50"
-                springdampinglowskill="0.5"
-                springdampinghighskill="10"
-                rotationspeedlowskill="1"
-                rotationspeedhighskill="8"
-                firingoffset="0,-100"
-                MaxAngleOffset="5"
-                AICurrentTargetPriorityMultiplier="1">
-            <ChargeSound file="Content/Items/Weapons/WEAPONS_chargeUp.ogg" range="10000"/>
-            <ParticleEmitterCharge particle="chargepulselaser" particlespersecond="60" scalemin="1.0" scalemax="1.0" anglemax="360"
-                                   colormutiplier="10,200,200,255"/>
+        </Turret>
+        <TouhouTwinSpellCard leftmuzzle="-68,-494" rightmuzzle="66,-494">
+            <sound file="Content/Items/Weapons/WEAPONS_FlakGun1.ogg" range="10000" type="OnUse" volume="2.0"/>
+            <sound file="Content/Items/Weapons/WEAPONS_FlakGun2.ogg" range="10000" type="OnUse" volume="2.0"/>
+            <sound file="Content/Items/Weapons/WEAPONS_FlakGun3.ogg" range="10000" type="OnUse" volume="2.0"/>
             <sound file="Content/Items/Weapons/WEAPONS_FlakGun4.ogg" range="10000" type="OnUse" volume="2.0"/>
             <sound file="Content/Items/Weapons/WEAPONS_FlakGun5.ogg" range="10000" type="OnUse" volume="2.0"/>
             <sound file="Content/Items/Weapons/WEAPONS_FlakGun6.ogg" range="10000" type="OnUse" volume="2.0"/>
-            <WeaponIndicator texture="%ModDir%/Images/OtherWeapons/Touhou_Blue_Rose_Crosshair.png" sourcerect="0,0,312,348"/>
-<!--            <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.012" sourcerect="513,189,252,575" origin="0.5,0.865"/>-->
-            <BarrelSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.011" sourcerect="4,549,311,440" origin="0.5, 0.85" />
-            <RailSprite texture="%ModDir%/Images/OtherWeapons/Touhou_Turrets.png" depth="0.012" sourcerect="513,189,252,575" origin="0.5,0.865"/>
-            <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,0,1,1"/>
-            <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,0,1,1"/>
-            <LightComponent LightColor="1.0,0.8,0.8,1.0" Flicker="0.0" range="4800" directional="true" IsOn="true" drawbehindsubs="true"
-                            ignorecontinuoustoggle="true" InheritParentIsActive="false">
-                <LightTexture texture="Content/Lights/lightcone.png" origin="0.0,0.5" size="1.0,1.0"/>
-            </LightComponent>
-<!--            <RequiredSkill identifier="Touhou_Magic" level="50"/>-->
-        </Turret>
+            <StatusEffect type="OnUse" target="This">
+                <Explosion range="1000.0" structuredamage="0" force="0.0" camerashake="50.0" flames="false" smoke="false" sparks="false" underwaterbubble="false"/>
+            </StatusEffect>
+        </TouhouTwinSpellCard>
 
         <aitarget maxsightrange="3000" maxsoundrange="8000" fadeouttime="5"/>
 
@@ -702,37 +556,32 @@
         <SkillRequirementHint identifier="weapons" level="50"/>
     </Item>
 
-    <Item name="小型符卡槽" identifier="Touhou_Small_Spell_Card_Cannon_Loader" tags="Touhou_Small_Spell_Card_Cannon_Loader,turretammosource"
-          subcategory="Touhou" category="Machine" linkable="true" allowedlinks="flakcannon" scale="0.5" damagedbyexplosions="true"
-          explosiondamagemultiplier="0.2">
+    <Item name="小型符卡槽" identifier="Touhou_Small_Spell_Card_Cannon_Loader" tags="Touhou_Small_Spell_Card_Cannon_Loader,turretammosource" subcategory="Touhou" category="Machine"
+          linkable="true" allowedlinks="flakcannon" scale="0.5" damagedbyexplosions="true" explosiondamagemultiplier="0.2">
         <SwappableItem canbebought="false" origin="82,352"/>
         <UpgradePreviewSprite texture="Content/UI/WeaponUI.png" sourcerect="208,968,32,46" origin="0.5,0.5"/>
         <Sprite name="Coilgun Loader Front" texture="Content/Items/Weapons/Loaders.png" depth="0.78" sourcerect="855,10,165,352" origin="0.5,0.5"/>
-        <BrokenSprite texture="Content/Items/Weapons/Loaders.png" sourcerect="163,563,153,351" origin="0.5,0.5" offset="6,3" depth="0.77"
-                      fadein="true" maxcondition="99"/>
-        <DecorativeSprite name="Coilgun Loader Frame Front" texture="Content/Items/Weapons/Loaders.png" depth="0.8" sourcerect="31,569,117,200"
-                          origin="0.5,0.5" offset="0,-68"/>
-        <Repairable selectkey="Action" header="mechanicalrepairsheader" deteriorationspeed="10" mindeteriorationdelay="60" maxdeteriorationdelay="300"
-                    MinDeteriorationCondition="0" RepairThreshold="50" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairWrench"
-                    hudpriority="10">
+        <BrokenSprite texture="Content/Items/Weapons/Loaders.png" sourcerect="163,563,153,351" origin="0.5,0.5" offset="6,3" depth="0.77" fadein="true" maxcondition="99"/>
+        <DecorativeSprite name="Coilgun Loader Frame Front" texture="Content/Items/Weapons/Loaders.png" depth="0.8" sourcerect="31,569,117,200" origin="0.5,0.5" offset="0,-68"/>
+        <Repairable selectkey="Action" header="mechanicalrepairsheader" deteriorationspeed="10" mindeteriorationdelay="60" maxdeteriorationdelay="300" MinDeteriorationCondition="0"
+                    RepairThreshold="50" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairWrench" hudpriority="10">
             <StatusEffect type="InWater" target="This" condition="-0.1"/>
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,280" anchor="Center" relativeoffset="-0.1,0.27" style="ItemUI"/>
             <RequiredSkill identifier="Touhou_Magic" level="45"/>
             <RequiredItem items="wrench" type="Equipped"/>
-            <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10"
-                             velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50"
-                             mincondition="15.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60"
-                             mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10" velocitymax="10" mincondition="0.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50" mincondition="15.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60" mincondition="0.0" maxcondition="15.0"/>
             <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
                 <Sound file="Content/Items/MechanicalRepairFail.ogg" range="1000"/>
                 <Affliction identifier="lacerations" strength="5"/>
                 <Affliction identifier="stun" strength="2"/>
             </StatusEffect>
         </Repairable>
-        <ItemContainer hideitems="false" drawinventory="true" capacity="1" maxstacksize="1" slotsperrow="6" itempos="75,-258" iteminterval="0,0"
-                       itemrotation="0" canbeselected="true" msg="ItemMsgInteractSelect" containedspritedepth="0.79">
+        <ItemContainer hideitems="false" drawinventory="true" capacity="1" maxstacksize="1" slotsperrow="6" itempos="75,-258" iteminterval="0,0" itemrotation="0"
+                       canbeselected="true" msg="ItemMsgInteractSelect" containedspritedepth="0.79">
             <GuiFrame relativesize="0.18,0.23" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI"/>
             <Containable items="coilgunammo,Touhou_Small_Spell_Card_Ammo"/>
             <StatusEffect type="OnUse" target="Contained">
@@ -747,77 +596,66 @@
             <output name="contained_conditions" displayname="connection.ammunitionout"/>
         </ConnectionPanel>
 
-        <LightComponent lightcolor="219,0,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="219,0,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="1.685,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 0"/>
         </LightComponent>
-        <LightComponent lightcolor="255,170,1,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="255,170,1,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="1.135,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 20"/>
         </LightComponent>
-        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.585,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 40"/>
         </LightComponent>
-        <LightComponent lightcolor="252,230,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="252,230,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.035,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 60"/>
         </LightComponent>
-        <LightComponent lightcolor="185,214,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="185,214,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="-0.515,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 80"/>
         </LightComponent>
-        <LightComponent lightcolor="79,184,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="79,184,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="-1.065,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gte 100"/>
         </LightComponent>
     </Item>
 
-    <Item name="高速符卡槽" identifier="Touhou_Rapidly_Spell_Card_Cannon_Loader" tags="Touhou_Rapidly_Spell_Card_Cannon_Loader,turretammosource"
-          subcategory="Touhou" category="Machine" linkable="true" allowedlinks="flakcannon" scale="0.5" damagedbyexplosions="true"
-          explosiondamagemultiplier="0.2">
+    <Item name="" identifier="Touhou_Shared_Spell_Card_Cannon_Loader" aliases="Touhou_Rapidly_Spell_Card_Cannon_Loader,高速符卡槽"
+          tags="Touhou_Shared_Spell_Card_Cannon_Loader,turretammosource" subcategory="Touhou"
+          category="Machine" linkable="true" allowedlinks="flakcannon" scale="0.5" damagedbyexplosions="true" explosiondamagemultiplier="0.2">
         <SwappableItem canbebought="false" origin="82,352"/>
         <Sprite name="Chaingun Loader Front" texture="Content/Items/Weapons/Loaders.png" depth="0.78" sourcerect="701,6,149,356" origin="0.5,0.5"/>
-        <BrokenSprite texture="Content/Items/Weapons/Loaders.png" sourcerect="163,563,153,351" origin="0.5,0.5" offset="0,7" depth="0.77"
-                      fadein="true" maxcondition="99"/>
+        <BrokenSprite texture="Content/Items/Weapons/Loaders.png" sourcerect="163,563,153,351" origin="0.5,0.5" offset="0,7" depth="0.77" fadein="true" maxcondition="99"/>
         <UpgradePreviewSprite texture="Content/UI/WeaponUI.png" sourcerect="208,968,32,46" origin="0.5,0.5"/>
-        <DecorativeSprite name="Chaingun Loader Frame Back" texture="Content/Items/Weapons/Loaders.png" depth="0.8" sourcerect="31,569,117,200"
-                          origin="0.5,0.5" offset="0,-68"/>
-        <DecorativeSprite name="Ammobelt" texture="Content/Items/Containers/containers.png" depth="0.79" sourcerect="499,663,52,142" origin="0.5,0.5"
-                          offset="0,12">
+        <DecorativeSprite name="Chaingun Loader Frame Back" texture="Content/Items/Weapons/Loaders.png" depth="0.8" sourcerect="31,569,117,200" origin="0.5,0.5" offset="0,-68"/>
+        <DecorativeSprite name="Ammobelt" texture="Content/Items/Containers/containers.png" depth="0.79" sourcerect="499,663,52,142" origin="0.5,0.5" offset="0,12">
             <IsActiveConditional targetcontaineditem="true" condition="gt 0.0"/>
         </DecorativeSprite>
-        <Repairable selectkey="Action" header="mechanicalrepairsheader" deteriorationspeed="10" mindeteriorationdelay="60" maxdeteriorationdelay="300"
-                    MinDeteriorationCondition="0" RepairThreshold="50" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairWrench"
-                    hudpriority="10">
+        <Repairable selectkey="Action" header="mechanicalrepairsheader" deteriorationspeed="10" mindeteriorationdelay="60" maxdeteriorationdelay="300" MinDeteriorationCondition="0"
+                    RepairThreshold="50" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairWrench" hudpriority="10">
             <StatusEffect type="InWater" target="This" condition="-0.1"/>
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,280" anchor="Center" relativeoffset="-0.1,0.27" style="ItemUI"/>
             <RequiredSkill identifier="Touhou_Magic" level="45"/>
             <RequiredItem items="wrench" type="Equipped"/>
-            <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10"
-                             velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50"
-                             mincondition="15.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60"
-                             mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10" velocitymax="10" mincondition="0.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50" mincondition="15.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60" mincondition="0.0" maxcondition="15.0"/>
             <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
                 <Sound file="Content/Items/MechanicalRepairFail.ogg" range="1000"/>
                 <Affliction identifier="lacerations" strength="5"/>
                 <Affliction identifier="stun" strength="2"/>
             </StatusEffect>
         </Repairable>
-        <ItemContainer hideitems="false" drawinventory="true" capacity="1" maxstacksize="1" slotsperrow="6" itempos="75,-258" iteminterval="0,0"
-                       itemrotation="0" canbeselected="true" msg="ItemMsgInteractSelect" containedspritedepth="0.79">
+        <ItemContainer hideitems="false" drawinventory="true" capacity="1" maxstacksize="1" slotsperrow="6" itempos="75,-258" iteminterval="0,0" itemrotation="0"
+                       canbeselected="true" msg="ItemMsgInteractSelect" containedspritedepth="0.79">
             <GuiFrame relativesize="0.18,0.23" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI"/>
             <Containable items="chaingunammo,Touhou_Rapidly_Spell_Card_Ammo"/>
             <StatusEffect type="OnUse" target="Contained">
-                <RequiredItem items="chaingunammo,Touhou_Rapidly_Spell_Card_Ammo" type="Contained"/>
+                <RequiredItem items="chaingunammo,Touhou_Rapidly_Spell_Card_Ammo,pulselaserammo" type="Contained"/>
                 <Use/>
             </StatusEffect>
         </ItemContainer>
@@ -828,71 +666,68 @@
             <output name="contained_conditions" displayname="connection.ammunitionout"/>
         </ConnectionPanel>
 
-        <LightComponent lightcolor="219,0,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="219,0,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="1.685,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 0"/>
         </LightComponent>
-        <LightComponent lightcolor="255,170,1,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="255,170,1,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="1.135,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 20"/>
         </LightComponent>
-        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.585,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 40"/>
         </LightComponent>
-        <LightComponent lightcolor="252,230,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="252,230,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.035,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 60"/>
         </LightComponent>
-        <LightComponent lightcolor="185,214,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="185,214,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="-0.515,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 80"/>
         </LightComponent>
-        <LightComponent lightcolor="79,184,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="79,184,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="-1.065,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gte 100"/>
         </LightComponent>
     </Item>
+    <Item name="" identifier="Touhou_Ricochet_Spell_Card_Cannon_Loader" aliases="Touhou_Ricochet_Loader" variantof="Touhou_Shared_Spell_Card_Cannon_Loader"
+          tags="Touhou_Ricochet_Spell_Card_Cannon_Loader,turretammosource" allowedlinks="Touhou_Ricochet_Spell_Card_Cannon">
+        <ItemContainer>
+            <Containable items="pulselaserammo"/>
+            <StatusEffect type="OnUse" target="Contained">
+                <RequiredItem items="pulselaserammo" type="Contained"/>
+            </StatusEffect>
+        </ItemContainer>
+    </Item>
 
-    <Item name="大型符卡槽" identifier="Touhou_Huge_Spell_Card_Cannon_Loader" tags="Touhou_Huge_Spell_Card_Cannon_Loader,turretammosource"
-          subcategory="Touhou" category="Machine" linkable="true" allowedlinks="flakcannon" scale="0.5" damagedbyexplosions="true"
-          explosiondamagemultiplier="0.2">
+    <Item name="大型符卡槽" identifier="Touhou_Huge_Spell_Card_Cannon_Loader" tags="Touhou_Huge_Spell_Card_Cannon_Loader,turretammosource" subcategory="Touhou" category="Machine"
+          linkable="true" allowedlinks="flakcannon" scale="0.5" damagedbyexplosions="true" explosiondamagemultiplier="0.2">
         <SwappableItem canbebought="false" origin="82,352"/>
-        <Sprite name="Flak Cannon Loader Front" texture="Content/Items/Weapons/Loaders.png" depth="0.76" sourcerect="338,567,151,347"
-                origin="0.5,0.5"/>
-        <BrokenSprite texture="Content/Items/Weapons/Loaders.png" sourcerect="163,563,153,351" origin="0.5,0.5" offset="0,3" depth="0.75"
-                      fadein="true" maxcondition="99"/>
+        <Sprite name="Flak Cannon Loader Front" texture="Content/Items/Weapons/Loaders.png" depth="0.76" sourcerect="338,567,151,347" origin="0.5,0.5"/>
+        <BrokenSprite texture="Content/Items/Weapons/Loaders.png" sourcerect="163,563,153,351" origin="0.5,0.5" offset="0,3" depth="0.75" fadein="true" maxcondition="99"/>
         <UpgradePreviewSprite texture="Content/UI/WeaponUI.png" sourcerect="208,968,32,46" origin="0.5,0.5"/>
-        <DecorativeSprite name="Flak Cannon Loader Frame Back" texture="Content/Items/Weapons/Loaders.png" depth="0.8" sourcerect="31,569,117,200"
-                          origin="0.5,0.5" offset="0,-68"/>
+        <DecorativeSprite name="Flak Cannon Loader Frame Back" texture="Content/Items/Weapons/Loaders.png" depth="0.8" sourcerect="31,569,117,200" origin="0.5,0.5" offset="0,-68"/>
 
-        <Repairable selectkey="Action" header="mechanicalrepairsheader" deteriorationspeed="10" mindeteriorationdelay="60" maxdeteriorationdelay="300"
-                    MinDeteriorationCondition="0" RepairThreshold="50" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairWrench"
-                    hudpriority="10">
+        <Repairable selectkey="Action" header="mechanicalrepairsheader" deteriorationspeed="10" mindeteriorationdelay="60" maxdeteriorationdelay="300" MinDeteriorationCondition="0"
+                    RepairThreshold="50" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairWrench" hudpriority="10">
             <StatusEffect type="InWater" target="This" condition="-0.1"/>
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,280" anchor="Center" relativeoffset="-0.1,0.27" style="ItemUI"/>
             <RequiredSkill identifier="Touhou_Magic" level="45"/>
             <RequiredItem items="wrench" type="Equipped"/>
-            <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10"
-                             velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50"
-                             mincondition="15.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60"
-                             mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10" velocitymax="10" mincondition="0.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50" mincondition="15.0"
+                             maxcondition="50.0"/>
+            <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60" mincondition="0.0" maxcondition="15.0"/>
             <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
                 <Sound file="Content/Items/MechanicalRepairFail.ogg" range="1000"/>
                 <Affliction identifier="lacerations" strength="5"/>
                 <Affliction identifier="stun" strength="2"/>
             </StatusEffect>
         </Repairable>
-        <ItemContainer hideitems="false" drawinventory="true" capacity="1" maxstacksize="1" slotsperrow="6" itempos="75,-258" iteminterval="0,0"
-                       itemrotation="0" canbeselected="true" msg="ItemMsgInteractSelect" containedspritedepth="0.79">
+        <ItemContainer hideitems="false" drawinventory="true" capacity="1" maxstacksize="1" slotsperrow="6" itempos="75,-258" iteminterval="0,0" itemrotation="0"
+                       canbeselected="true" msg="ItemMsgInteractSelect" containedspritedepth="0.79">
             <GuiFrame relativesize="0.18,0.23" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI"/>
             <Containable items="pulselaserammo,flakcannonammo,Touhou_Large_Turret_Ammo"/>
             <StatusEffect type="OnUse" target="Contained">
@@ -907,52 +742,36 @@
             <output name="contained_conditions" displayname="connection.ammunitionout"/>
         </ConnectionPanel>
 
-        <LightComponent lightcolor="219,0,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="219,0,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="1.685,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 0"/>
         </LightComponent>
-        <LightComponent lightcolor="255,170,1,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="255,170,1,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="1.135,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 20"/>
         </LightComponent>
-        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.585,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 40"/>
         </LightComponent>
-        <LightComponent lightcolor="252,230,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="252,230,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.035,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 60"/>
         </LightComponent>
-        <LightComponent lightcolor="185,214,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="185,214,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="-0.515,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 80"/>
         </LightComponent>
-        <LightComponent lightcolor="79,184,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="79,184,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="-1.065,-4.74" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gte 100"/>
         </LightComponent>
     </Item>
 
-    <Item
-            name="魔法材料种植柜"
-            identifier="Touhou_Plant_Machine"
-            tags="Touhou_Plant_Machine"
-            category="Machine"
-            subcategory="Touhou"
-            linkable="true"
-            allowedlinks="medcabinet,locker,toxcontainer"
-            GrabWhenSelected="true"
-            scale="0.8"
-            isshootable="true">
+    <Item name="魔法材料种植柜" identifier="Touhou_Plant_Machine" tags="Touhou_Plant_Machine" category="Machine" subcategory="Touhou" linkable="true"
+          allowedlinks="medcabinet,locker,toxcontainer" GrabWhenSelected="true" scale="0.4" isshootable="true">
         <UpgradePreviewSprite texture="Content/UI/WeaponUI.png" sourcerect="384,960,64,64" origin="0.5,0.45"/>
-        <sprite texture="%ModDir%/Images/General_Items/Touhou_Plant_Machine.png" sourcerect="0,0,132,120" depth="0.79" premultiplyalpha="false"
-                origin="0.5,0.5"/>
+        <sprite texture="%ModDir%/Images/General_Items/Touhou_Plant_Machine.png" sourcerect="0,0,264,240" depth="0.79" premultiplyalpha="false" origin="0.5,0.5"/>
         <Price baseprice="1000">
             <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
             <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
@@ -962,218 +781,150 @@
         </Price>
         <Deconstruct time="5">
             <Item identifier="Touhou_Plant_Extract" amount="4"/>
-            <Item identifier="Magic_Material"/>
+            <Item identifier="Touhou_Magic_Material"/>
         </Deconstruct>
         <Fabricate suitablefabricators="fabricator" requiredtime="10">
             <RequiredSkill identifier="medical" level="60"/>
             <RequiredSkill identifier="mechanical" level="60"/>
             <RequiredItem identifier="Touhou_Plant_Extract" amount="4"/>
             <RequiredItem identifier="carbon" amount="4"/>
-            <RequiredItem identifier="Magic_Material"/>
+            <RequiredItem identifier="Touhou_Magic_Material"/>
         </Fabricate>
-        <Body width="160" height="160" density="30"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  limitedattachable="true" aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Body width="264" height="240" density="30"/>
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true" limitedattachable="true"
+                  aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnContained" target="Character" interval="5">
                 <GiveTalentInfo giverandom="false" talentidentifiers="Touhou_Plant_Machine_Talent"/>
             </StatusEffect>
-<!--            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" setvalue="true"
-                          Tags="Gilead_Branch_Seed_On" stackable="false">
-                <RequiredItems items="Spiritual_Water" type="Contained" targetslot="0"/>
-                <RequiredItems items="mobilebattery" type="Contained" targetslot="1"/>
-                <RequiredItems items="oxygensource" type="Contained" targetslot="2"/>
-                <RequiredItems items="fertilizer" type="Contained" targetslot="3"/>
-                <RequiredItems items="Gilead_Branch_Seed" type="Contained" targetslot="4"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" setvalue="true"
-                          Tags="Cinnamon_Branch_Seed_On" stackable="false">
-                <RequiredItems items="Spiritual_Water" type="Contained" targetslot="0"/>
-                <RequiredItems items="mobilebattery" type="Contained" targetslot="1"/>
-                <RequiredItems items="oxygensource" type="Contained" targetslot="2"/>
-                <RequiredItems items="fertilizer" type="Contained" targetslot="3"/>
-                <RequiredItems items="Cinnamon_Branch_Seed" type="Contained" targetslot="4"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" setvalue="true"
-                          Tags="Sun_Flower_Seed_On" stackable="false">
-                <RequiredItems items="Spiritual_Water" type="Contained" targetslot="0"/>
-                <RequiredItems items="mobilebattery" type="Contained" targetslot="1"/>
-                <RequiredItems items="oxygensource" type="Contained" targetslot="2"/>
-                <RequiredItems items="fertilizer" type="Contained" targetslot="3"/>
-                <RequiredItems items="Sun_Flower_Seed" type="Contained" targetslot="4"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="0" MatchOnEmpty="true"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="1" MatchOnEmpty="true"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="2" MatchOnEmpty="true"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="3" MatchOnEmpty="true"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="4" MatchOnEmpty="true"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="180" stackable="false">
-                <Conditional HasTag="eq Gilead_Branch_Seed_On"/>
-                <SpawnItem identifiers="Gilead_Branch" spawnposition="ThisInventory"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="450" stackable="false" spawnItemRandomly="true">
-                <Conditional HasTag="eq Cinnamon_Branch_Seed_On"/>
-                <SpawnItem identifiers="Cinnamon_Branch" spawnposition="ThisInventory"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="240" stackable="false" spawnItemRandomly="true">
-                <Conditional HasTag="eq Sun_Flower_Seed_On"/>
-                <SpawnItem identifiers="Sun_Flower_Petal01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Sun_Flower_Petal02" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Sun_Flower_Petal03" spawnposition="ThisInventory"/>
-            </StatusEffect>-->
+            <!--            <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" setvalue="true"
+                                      Tags="Gilead_Branch_Seed_On" stackable="false">
+                            <RequiredItems items="Touhou_Spiritual_Water" type="Contained" targetslot="0"/>
+                            <RequiredItems items="mobilebattery" type="Contained" targetslot="1"/>
+                            <RequiredItems items="oxygensource" type="Contained" targetslot="2"/>
+                            <RequiredItems items="fertilizer" type="Contained" targetslot="3"/>
+                            <RequiredItems items="Touhou_Gilead_Branch_Seed" type="Contained" targetslot="4"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" setvalue="true"
+                                      Tags="Cinnamon_Branch_Seed_On" stackable="false">
+                            <RequiredItems items="Touhou_Spiritual_Water" type="Contained" targetslot="0"/>
+                            <RequiredItems items="mobilebattery" type="Contained" targetslot="1"/>
+                            <RequiredItems items="oxygensource" type="Contained" targetslot="2"/>
+                            <RequiredItems items="fertilizer" type="Contained" targetslot="3"/>
+                            <RequiredItems items="Touhou_Cinnamon_Branch_Seed" type="Contained" targetslot="4"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" setvalue="true"
+                                      Tags="Sun_Flower_Seed_On" stackable="false">
+                            <RequiredItems items="Touhou_Spiritual_Water" type="Contained" targetslot="0"/>
+                            <RequiredItems items="mobilebattery" type="Contained" targetslot="1"/>
+                            <RequiredItems items="oxygensource" type="Contained" targetslot="2"/>
+                            <RequiredItems items="fertilizer" type="Contained" targetslot="3"/>
+                            <RequiredItems items="Touhou_Sun_Flower_Seed" type="Contained" targetslot="4"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
+                            <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="0" MatchOnEmpty="true"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
+                            <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="1" MatchOnEmpty="true"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
+                            <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="2" MatchOnEmpty="true"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
+                            <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="3" MatchOnEmpty="true"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="1.0" disabledeltatime="true" Tags="Sun_Flower_Seed_False" >
+                            <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="4" MatchOnEmpty="true"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="180" stackable="false">
+                            <Conditional HasTag="eq Gilead_Branch_Seed_On"/>
+                            <SpawnItem identifiers="Touhou_Gilead_Branch" spawnposition="ThisInventory"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="450" stackable="false" spawnItemRandomly="true">
+                            <Conditional HasTag="eq Cinnamon_Branch_Seed_On"/>
+                            <SpawnItem identifiers="Touhou_Cinnamon_Branch" spawnposition="ThisInventory"/>
+                        </StatusEffect>
+                        <StatusEffect type="Always" target="This" comparison="And" Interval="240" stackable="false" spawnItemRandomly="true">
+                            <Conditional HasTag="eq Sun_Flower_Seed_On"/>
+                            <SpawnItem identifiers="Touhou_Sun_Flower_Petal01" spawnposition="ThisInventory"/>
+                            <SpawnItem identifiers="Touhou_Sun_Flower_Petal02" spawnposition="ThisInventory"/>
+                            <SpawnItem identifiers="Touhou_Sun_Flower_Petal03" spawnposition="ThisInventory"/>
+                        </StatusEffect>-->
         </Holdable>
-        <CustomInterface canbeselected="true" drawhudwhenequipped="false">
-            <GuiFrame style="ItemUI" absoluteoffset="0,-100" anchor="Center" relativesize="0.07,0.08" />
-            <TickBox text="Text.Touhou_Machine_On">
-                <StatusEffect type="OnUse" target="This" IsOn="true" targetitemcomponent="LightComponent" setvalue="true"/>
-                <StatusEffect type="OnSecondaryUse" target="This" IsOn="false" targetitemcomponent="LightComponent" setvalue="true"/>
-            </TickBox>
-        </CustomInterface>
-        <PowerContainer capacity="600" charge="0" maxrechargespeed="0" rechargespeed="0" allowingameediting="false" canbeselected="false" VulnerableToEMP="false" />
-        <LightComponent range="0.0" lightcolor="255,255,255,255" IsOn="false" castshadows="false" alphablend="false" allowingameediting="false" canbeselected="false"
-                        characterusable="false" powerconsumption="0">
-            <StatusEffect type="OnActive" target="This" statuseffecttags="Touhou_Machine_On" Interval="1.0" duration="1.0" comparison="And">
-                <RequiredItems items="Spiritual_Water" type="Contained" targetslot="0"/>
-                <RequiredItems items="mobilebattery" type="Contained" targetslot="1"/>
-                <RequiredItems items="oxygensource" type="Contained" targetslot="2"/>
-                <RequiredItems items="fertilizer" type="Contained" targetslot="3"/>
-                <RequiredItems items="Gilead_Branch_Seed,Cinnamon_Branch_Seed,Sun_Flower_Seed,Touhou_Potion_Blending_Seeds" type="Contained" targetslot="4"/>
-            </StatusEffect>
-            <StatusEffect type="OnActive" target="This" targetitemcomponent="PowerContainer" interval="1" charge="1" stackable="false" disabledeltatime="true">
-                <Conditional targetitemcomponent="Holdable" Attached="eq true" />
-                <Conditional HasStatusTag="eq Touhou_Machine_On" />
-            </StatusEffect>
-            <StatusEffect type="OnActive" target="This" targetitemcomponent="PowerContainer" interval="10" charge="-1" stackable="false" disabledeltatime="true">
-                <Conditional HasStatusTag="neq Touhou_Machine_On" />
-            </StatusEffect>
-            <StatusEffect type="OnActive" target="This" interval="1.0" stackable="false" charge="0" setvalue="true" disabledeltatime="true" comparison="And">
-                <Conditional HasStatusTag="eq Touhou_Machine_On" />
-                <Conditional charge="gte 599" />
-                <Use />
-            </StatusEffect>
+        <TouhouPlantCabinet/>
 
-            <StatusEffect type="OnUse" target="This" stackable="false" comparison="And">
-                <Conditional HasStatusTag="eq Touhou_Machine_On" />
-                <Conditional charge="gte 599" />
-                <RequiredItem items="Gilead_Branch_Seed" targetslot="4" type="Contained" />
-                <SpawnItem identifier="Gilead_Branch" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="4" />
-            </StatusEffect>
-            <StatusEffect type="OnUse" target="This" stackable="false" comparison="And">
-                <Conditional HasStatusTag="eq Touhou_Machine_On" />
-                <Conditional charge="gte 599" />
-                <RequiredItem items="Cinnamon_Branch_Seed" targetslot="4" type="Contained" />
-                <SpawnItem identifier="Cinnamon_Branch" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="1" MaxCount="1" />
-            </StatusEffect>
-            <StatusEffect type="OnUse" target="This" stackable="false" spawnItemRandomly="true" comparison="And">
-                <Conditional HasStatusTag="eq Touhou_Machine_On" />
-                <Conditional charge="gte 599" />
-                <RequiredItem items="Sun_Flower_Seed" targetslot="4" type="Contained" />
-                <SpawnItem identifier="Sun_Flower_Petal01" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="3" />
-                <SpawnItem identifier="Sun_Flower_Petal02" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="3" />
-                <SpawnItem identifier="Sun_Flower_Petal03" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="3" />
-            </StatusEffect>
-            <StatusEffect type="OnUse" target="This" stackable="false" spawnItemRandomly="true" comparison="And">
-                <Conditional HasStatusTag="eq Touhou_Machine_On" />
-                <Conditional charge="gte 599" />
-                <RequiredItem items="Touhou_Potion_Blending_Seeds" targetslot="4" type="Contained" />
-                <SpawnItem identifier="creepingorange" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="3" />
-                <SpawnItem identifier="tobaccobud" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="3" />
-                <SpawnItem identifier="saltbulb" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="3" />
-                <SpawnItem identifier="raptorbane" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="2" MaxCount="3" />
-            </StatusEffect>
-            <StatusEffect type="OnUse" target="This" stackable="false" spawnItemRandomly="true" comparison="And">
-                <Conditional HasStatusTag="eq Touhou_Machine_On" />
-                <Conditional charge="gte 599" />
-                <RequiredItem items="Touhou_Spectral_Core_Battery" targetslot="1" type="Contained" />
-                <RequiredItem items="Touhou_Potion_Blending_Seeds" targetslot="4" type="Contained" />
-                <SpawnItem identifier="badcreepingorange" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="1" MaxCount="1" />
-                <SpawnItem identifier="badraptorbane" spawnposition="ThisInventory" spawnifcantbecontained="false" SpawnIfInventoryFull="false" MinCount="1" MaxCount="1" />
-            </StatusEffect>
-        </LightComponent>
-        <ItemContainer capacity="0" maxstacksize="1" canbeselected="true" hideitems="true" itempos="185,-172" iteminterval="27,0"
-                       containedspritedepth="0.81">
+        <!-- 状态灯只留空壳，亮不亮由 C# 决定 -->
+        <LightComponent range="0.0" lightcolor="255,255,255,255" IsOn="false" castshadows="false" alphablend="false"
+                        allowingameediting="false" canbeselected="false" characterusable="false" powerconsumption="0"/>
+        <!-- 容器顺序必须和 PlantConfig 的槽位常量一致：
+             0 混料入口（保留旧存档和柜外投料；柜内双击直接走功能槽）
+             1 灵水投料 / 2 肥料投料 / 3 氧气投料 / 4 电池 / 5、6、7 种子 / 8 产物 -->
+        <!-- 混料入口：收全部材料，面板不显示 -->
+        <ItemContainer capacity="8" maxstacksize="8" slotsperrow="8" hideitems="true" containedspritedepth="0.81" canbeselected="true">
             <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
-            <SlotIcon slotindex="0" texture="%ModDir%/Images/Materials/Spiritual_Water.png" sourcerect="100,0,100,139" origin="0.5,0.5"/>
-            <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="128,448,64,64" origin="0.5,0.5"/>
-            <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5"/>
-            <SlotIcon slotindex="3" texture="Content/Items/Gardening/GrowablePlants_Temp.png" sourcerect="910,128,87,125" origin="0.5,0.5"/>
-            <SlotIcon slotindex="4" texture="%ModDir%/Images/Gardening/Plants_Seed.png" sourcerect="0,0,68,102" origin="0.5,0.5"/>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="Spiritual_Water">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.25" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="mobilebattery" setactive="true">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.5" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="oxygensource">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.25" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="fertilizer">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-1.2" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="Gilead_Branch_Seed">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.06" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-                <Containable items="Cinnamon_Branch_Seed">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.035" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-                <Containable items="Sun_Flower_Seed">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.035" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-                <Containable items="Touhou_Potion_Blending_Seeds">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.075" Interval="10.0" disabledeltatime="true">
-                        <Conditional HasStatusTag="eq Touhou_Machine_On" targetcontainer="true" />
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="5" maxstacksize="64">
-                <Containable items="plantitem"/>
-            </SubContainer>
+            <Containable items="Touhou_Spiritual_Water"/>
+            <Containable items="fertilizer"/>
+            <Containable items="oxygensource"/>
+            <Containable items="mobilebattery"/>
+            <Containable items="Touhou_Gilead_Branch_Seed"/>
+            <Containable items="Touhou_Cinnamon_Branch_Seed"/>
+            <Containable items="Touhou_Sun_Flower_Seed"/>
+            <Containable items="Touhou_Potion_Blending_Seeds"/>
         </ItemContainer>
-<!--        <ConnectionPanel selectkey="Action" canbeselected="true" hudpriority="10" msg="ItemMsgRewireScrewdriver">
-            <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
-            <RequiredItem items="screwdriver" type="Equipped" />
-            <output name="charge_%" displayname="connection.batterychargepercentage" />
-        </ConnectionPanel>-->
+        <!-- 灵水投料 -->
+        <ItemContainer capacity="2" maxstacksize="6" slotsperrow="2" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="Touhou_Spiritual_Water"/>
+        </ItemContainer>
+        <!-- 肥料投料 -->
+        <ItemContainer capacity="2" maxstacksize="8" slotsperrow="2" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="fertilizer"/>
+        </ItemContainer>
+        <!-- 氧气投料 -->
+        <ItemContainer capacity="1" maxstacksize="1" slotsperrow="1" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="oxygensource"/>
+        </ItemContainer>
+        <!-- 电池：不做储量，放进去按周期扣耐久 -->
+        <ItemContainer capacity="1" maxstacksize="1" slotsperrow="1" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="mobilebattery"/>
+        </ItemContainer>
+        <!-- 种子槽一 -->
+        <ItemContainer capacity="1" maxstacksize="1" slotsperrow="1" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="Touhou_Gilead_Branch_Seed"/>
+            <Containable items="Touhou_Cinnamon_Branch_Seed"/>
+            <Containable items="Touhou_Sun_Flower_Seed"/>
+            <Containable items="Touhou_Potion_Blending_Seeds"/>
+        </ItemContainer>
+        <!-- 种子槽二 -->
+        <ItemContainer capacity="1" maxstacksize="1" slotsperrow="1" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="Touhou_Gilead_Branch_Seed"/>
+            <Containable items="Touhou_Cinnamon_Branch_Seed"/>
+            <Containable items="Touhou_Sun_Flower_Seed"/>
+            <Containable items="Touhou_Potion_Blending_Seeds"/>
+        </ItemContainer>
+        <!-- 种子槽三 -->
+        <ItemContainer capacity="1" maxstacksize="1" slotsperrow="1" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
+            <Containable items="Touhou_Gilead_Branch_Seed"/>
+            <Containable items="Touhou_Cinnamon_Branch_Seed"/>
+            <Containable items="Touhou_Sun_Flower_Seed"/>
+            <Containable items="Touhou_Potion_Blending_Seeds"/>
+        </ItemContainer>
+        <!-- 产物格：8 列 2 行 -->
+        <ItemContainer capacity="16" maxstacksize="64" slotsperrow="8" hideitems="true" containedspritedepth="0.81" canbeselected="true">
+            <GuiFrame relativesize="0.6,0.3" anchor="Center" style="ItemUI"/>
+            <Containable items="plantitem"/>
+        </ItemContainer>
     </Item>
 
     <!--不存在的物品，生成后立刻删掉，模拟随机-->
-    <Item name="不存在的物品" identifier="Touhou_Fake_Item" subcategory="Touhou" category="Alien" maxstacksize="60" Tags="smallitem"
-          hideinmenus="true"
-          spritecolor="255,255,255,10" cargocontaineridentifier="metalcrate" scale="0.15" impactsoundtag="impact_soft" impacttolerance="8"
-          allowasextracargo="true">
+    <Item name="不存在的物品" identifier="Touhou_Fake_Item" subcategory="Touhou" category="Alien" maxstacksize="60" Tags="smallitem" hideinmenus="true" spritecolor="255,255,255,10"
+          cargocontaineridentifier="metalcrate" scale="0.15" impactsoundtag="impact_soft" impacttolerance="8" allowasextracargo="true">
         <Sprite texture="%ModDir%/Images/Materials/Magics.png" depth="0.2" sourcerect="441,353,199,242" origin="0.5,0.5"/>
         <Body radius="30" density="10" waterdragcoefficient="20"/>
         <Holdable canBeCombined="true" slots="RightHand,LeftHand,Any" holdpos="0,0" handle1="0,0" handle2="0,0">
@@ -1193,20 +944,9 @@
     </Item>
 
 
-    <Item
-            name="灵水收集器"
-            identifier="Touhou_Spiritual_Water_Collector"
-            category="Machine"
-            subcategory="Touhou"
-            tags="container"
-            pickdistance="50"
-            linkable="true"
-            allowedlinks="medcabinet,locker,toxcontainer,Touhou_Plant_Machine"
-            GrabWhenSelected="true"
-            scale="0.5"
-            isshootable="true">
-        <sprite texture="%ModDir%/Images/General_Items/Touhou_Spiritual_Water_Collector.png" sourcerect="0,0,128,96" depth="0.79"
-                premultiplyalpha="false" origin="0.5,0.5"/>
+    <Item name="灵水收集器" identifier="Touhou_Spiritual_Water_Collector" category="Machine" subcategory="Touhou" tags="container" pickdistance="50" linkable="true"
+          allowedlinks="medcabinet,locker,toxcontainer,Touhou_Plant_Machine" GrabWhenSelected="true" scale="0.5" isshootable="true">
+        <sprite texture="%ModDir%/Images/General_Items/Touhou_Spiritual_Water_Collector.png" sourcerect="0,0,128,96" depth="0.79" premultiplyalpha="false" origin="0.5,0.5"/>
         <Price baseprice="200">
             <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
             <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
@@ -1223,14 +963,12 @@
             <RequiredItem identifier="steel" amount="2"/>
         </Fabricate>
         <Body width="128" height="96" density="10"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.9" setvalue="true"/>
         </Holdable>
         <Powered powerconsumption="400" currpowerconsumption="400" isactive="true">
-            <GuiFrame relativesize="0.18,0.15" minsize="350,160" maxsize="420,192" anchor="Center" relativeoffset="0,-0.1" style="ItemUI"
-                      msg="ItemMsgInteractSelect"/>
+            <GuiFrame relativesize="0.18,0.15" minsize="350,160" maxsize="420,192" anchor="Center" relativeoffset="0,-0.1" style="ItemUI" msg="ItemMsgInteractSelect"/>
         </Powered>
         <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
@@ -1244,19 +982,18 @@
                 <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12"/>
             </StatusEffect>
             <RequiredItem items="screwdriver" type="Equipped"/>
-            <ParticleEmitter particle="spark" particleamount="5" emitinterval="1.05" anglemax="360" distancemax="20" scalemin="0.5" scalemax="1"
-                             mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="spark" particleamount="5" emitinterval="1.05" anglemax="360" distancemax="20" scalemin="0.5" scalemax="1" mincondition="0.0"
+                             maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
             <input name="power_in" displayname="connection.powerin"/>
         </ConnectionPanel>
-        <ItemContainer hideitems="false" drawinventory="true" capacity="3" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="3"
-                       itempos="35,-50" iteminterval="27,0" itemrotation="0" canbeselected="true" containedspritedepth="0.78"
-                       msg="ItemMsgInteractSelect">
+        <ItemContainer hideitems="false" drawinventory="true" capacity="3" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="3" itempos="35,-50" iteminterval="27,0"
+                       itemrotation="0" canbeselected="true" containedspritedepth="0.78" msg="ItemMsgInteractSelect">
             <GuiFrame relativesize="0.16,0.18" anchor="Center" style="ItemUI"/>
             <SlotIcon slotindex="0" texture="%ModDir%/Images/Materials/Spiritual_Water.png" sourcerect="100,0,100,139" origin="0.5,0.5"/>
             <SlotIcon slotindex="1" texture="%ModDir%/Images/Materials/Spiritual_Water.png" sourcerect="100,0,100,139" origin="0.5,0.5"/>
             <SlotIcon slotindex="2" texture="%ModDir%/Images/Materials/Spiritual_Water.png" sourcerect="100,0,100,139" origin="0.5,0.5"/>
-            <Containable items="Spiritual_Water" excludebroken="false" excludefullcondition="true">
+            <Containable items="Touhou_Spiritual_Water" excludebroken="false" excludefullcondition="true">
                 <StatusEffect type="OnContaining" targettype="Contained" Condition="2.5" Interval="1.0" disabledeltatime="true">
                     <Conditional Voltage="gt 0.1" targetcontainer="true" targetitemcomponent="Powered"/>
                 </StatusEffect>
@@ -1264,43 +1001,29 @@
             </Containable>
         </ItemContainer>
 
-        <LightComponent lightcolor="219,30,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="219,30,36,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="1.0,-1.0" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 0"/>
         </LightComponent>
-        <LightComponent lightcolor="255,170,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="255,170,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.6,-1.0" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 33"/>
         </LightComponent>
-        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="246,210,2,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="0.2,-1.0" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 66"/>
         </LightComponent>
-        <LightComponent lightcolor="80,200,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="80,200,0,150" castshadows="false" range="0.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,25,27" origin="-0.2,-1.0" alpha="1.0"/>
             <IsActiveConditional targetcontaineditem="true" conditionpercentage="gte 100"/>
         </LightComponent>
     </Item>
 
 
-    <Item
-            name="便携式幽灵采矿机"
-            identifier="Touhou_Pokect_Spectral_Mining_Machine"
-            tags="Touhou_Plant_Machine"
-            category="Machine"
-            subcategory="Touhou"
-            linkable="true"
-            allowedlinks="medcabinet,locker,toxcontainer"
-            GrabWhenSelected="true"
-            scale="0.4"
-            isshootable="true">
+    <Item name="便携式幽灵采矿机" identifier="Touhou_Pokect_Spectral_Mining_Machine" tags="Touhou_Plant_Machine" category="Machine" subcategory="Touhou" linkable="true"
+          allowedlinks="medcabinet,locker,toxcontainer" GrabWhenSelected="true" indestructible="true" scale="0.4" isshootable="true">
         <UpgradePreviewSprite texture="Content/UI/WeaponUI.png" sourcerect="384,960,64,64" origin="0.5,0.45"/>
-        <sprite texture="%ModDir%/Images/General_Items/Touhou_Pokect_Spectral_Mining_Machine.png" sourcerect="0,0,300,168" depth="0.79"
-                premultiplyalpha="false" origin="0.5,0.5"/>
+        <sprite texture="%ModDir%/Images/General_Items/Touhou_Pokect_Spectral_Mining_Machine.png" sourcerect="0,0,300,168" depth="0.79" premultiplyalpha="false" origin="0.5,0.5"/>
         <Price baseprice="2400">
             <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
             <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
@@ -1312,7 +1035,7 @@
         <Deconstruct time="5">
             <Item identifier="Touhou_Plant_Extract" amount="4"/>
             <Item identifier="steel" amount="4"/>
-            <Item identifier="Score_Point"/>
+            <Item identifier="Touhou_Score_Point"/>
         </Deconstruct>
         <Fabricate suitablefabricators="fabricator" requiredtime="10">
             <RequiredSkill identifier="Touhou_Magic" level="50"/>
@@ -1320,133 +1043,46 @@
             <RequiredItem identifier="Touhou_Plant_Extract" amount="4"/>
             <RequiredItem identifier="steel" amount="4"/>
             <RequiredItem identifier="Touhou_Base_Metal" amount="4"/>
-            <RequiredItem identifier="Score_Point"/>
+            <RequiredItem identifier="Touhou_Score_Point"/>
         </Fabricate>
         <Body width="300" height="168" density="10"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  limitedattachable="true" aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true" limitedattachable="true"
+                  aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnActive" target="Character" interval="5">
                 <GiveTalentInfo giverandom="false" talentidentifiers="Touhou_Pokect_Spectral_Mining_Machine_Talent"/>
             </StatusEffect>
             <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
-<!--            <StatusEffect type="Always" target="This,Contained" comparison="And" Interval="5.0" disabledeltatime="true" setvalue="true"
-                          Tags="Mining_Machine_On" stackable="false">
-                <RequiredItems items="Spiritual_Water" type="Contained" targetslot="0"/>
-                <RequiredItems items="reactorfuel" type="Contained" targetslot="1"/>
-                <RequiredItems items="Touhou_Spectral_Core_Item" type="Contained" targetslot="2"/>
-            </StatusEffect>-->
-            <StatusEffect type="Always" target="This" comparison="And" Interval="5.0" disabledeltatime="true" Tags="Mining_Machine_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="0" MatchOnEmpty="true"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="5.0" disabledeltatime="true" Tags="Mining_Machine_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="1" MatchOnEmpty="true"/>
-            </StatusEffect>
-            <StatusEffect type="Always" target="This" comparison="And" Interval="5.0" disabledeltatime="true" Tags="Mining_Machine_False" >
-                <RequiredItems items="Touhou_Fake_Item" type="Contained" targetslot="2" MatchOnEmpty="true"/>
-            </StatusEffect>
+            <!-- 旧的灵水/燃料/核心单槽判定已随容器重排废弃：现在由 TouhouSpectralMiner 组件自己校验核心与燃料棒 -->
         </Holdable>
-        <CustomInterface canbeselected="true" drawhudwhenequipped="false">
-            <GuiFrame style="ItemUI" absoluteoffset="0,-100" anchor="Center" relativesize="0.07,0.08" />
-            <TickBox text="Text.Touhou_Machine_On">
-                <StatusEffect type="OnUse" target="This" tags="Mining_Machine_On" setvalue="true">
-                    <RequiredItems items="Spiritual_Water" type="Contained" targetslot="0"/>
-                    <RequiredItems items="reactorfuel" type="Contained" targetslot="1"/>
-                    <RequiredItems items="Touhou_Spectral_Core_Item" type="Contained" targetslot="2"/>
-                </StatusEffect>
-                <StatusEffect type="OnSecondaryUse" target="This" tags="Mining_Machine_False" setvalue="true"/>
-            </TickBox>
-        </CustomInterface>
-        <PowerContainer capacity="2000.0" charge="0" maxrechargespeed="2000.0" canbeselected="true">
-            <GuiFrame relativesize="0.25,0.23" minsize="350,200" anchor="Center" style="ItemUI"/>
-            <StatusEffect type="OnActive" targettype="This" charge="-18.0" Interval="1.0" disabledeltatime="true" comparison="and">
-                <Conditional HasTag="eq Mining_Machine_On"/>
-            </StatusEffect>
-<!--            <StatusEffect type="OnActive" targettype="This" Interval="5.0" disabledeltatime="true" comparison="and" setvalue="true" stackable="false">
-                <RequiredItems items="Spiritual_Water" type="Contained" targetslot="0"/>
-                <RequiredItems items="reactorfuel" type="Contained" targetslot="1"/>
-                <RequiredItems items="Touhou_Spectral_Core_Item" type="Contained" targetslot="2"/>
-            </StatusEffect>-->
-            <StatusEffect type="OnActive" target="This" comparison="And" Interval="330" stackable="false" spawnItemRandomly="true">
-                <Conditional HasTag="eq Mining_Machine_On"/>
-                <Conditional IsActive="true"/>
-                <Conditional ChargePercentage="gt 0.1" targetitemcomponent="PowerContainer"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Spectral_Ore01" spawnposition="ThisInventory"/>
-                <SpawnItem identifiers="Touhou_Base_Metal" spawnposition="ThisInventory"/>
-            </StatusEffect>
-        </PowerContainer>
-        <ItemContainer capacity="0" maxstacksize="1" canbeselected="true" hideitems="true" itempos="185,-172" iteminterval="27,0"
-                       containedspritedepth="0.81" slotsperrow="3">
-            <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI"/>
-            <SlotIcon slotindex="0" texture="%ModDir%/Images/Materials/Spiritual_Water.png" sourcerect="100,0,100,139" origin="0.5,0.5"/>
-            <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="192,448,64,64" origin="0.5,0.5"/>
-            <SlotIcon slotindex="2" texture="%ModDir%/Images/Characters/Touhou_Spectral_Core/Touhou_Spectral_Core.png" sourcerect="0,0,300,300"
-                      origin="0.5,0.5"/>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="Spiritual_Water">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.025" Interval="1.0" disabledeltatime="true">
-                        <Conditional HasTag="eq Mining_Machine_On" targetcontainer="true"/>
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="reactorfuel" setactive="true">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.15" Interval="1.0" disabledeltatime="true">
-                        <Conditional HasTag="eq Mining_Machine_On" targetcontainer="true"/>
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="1" maxstacksize="1">
-                <Containable items="Touhou_Spectral_Core_Item">
-                    <StatusEffect type="OnContaining" target="Contained" condition="-0.04" Interval="1.0" disabledeltatime="true">
-                        <Conditional HasTag="eq Mining_Machine_On" targetcontainer="true"/>
-                    </StatusEffect>
-                </Containable>
-            </SubContainer>
-            <SubContainer capacity="3" maxstacksize="63">
-                <Containable items="Touhou_Spectral_Ore01,Touhou_Base_Metal"/>
-            </SubContainer>
-        </ItemContainer>
-        <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
-            <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
-            <RequiredSkill identifier="electrical" level="45"/>
-            <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
-                <Sound file="Content/Sounds/Damage/Electrocution1.ogg" range="1000"/>
-                <Explosion range="100.0" stun="0" force="1.0" flames="false" shockwave="false" sparks="true" underwaterbubble="false"/>
-                <Affliction identifier="stun" strength="2" probability="0.5"/>
-                <Affliction identifier="electricshock" strength="30"/>
-                <Affliction identifier="burn" strength="2"/>
-                <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12"/>
-            </StatusEffect>
-            <RequiredItem items="screwdriver" type="Equipped"/>
-            <ParticleEmitter particle="spark" particleamount="5" emitinterval="1.05" anglemax="360" distancemax="20" scalemin="0.5" scalemax="1"
-                             mincondition="0.0" maxcondition="15.0"/>
-            <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
-            <input name="power_in" displayname="connection.powerin"/>
-        </ConnectionPanel>
+        <!-- 自定义界面已由自绘面板接管，空 GuiFrame 只会多出一块原版窗，删掉 -->
 
-        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360"
-                    maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="15" fixDurationLowSkill="35"
-                    msg="ItemMsgRepairScrewdriver" hudpriority="10">
+        <LightComponent range="90.0" lightcolor="120,226,206,255" powerconsumption="0" IsOn="false" castshadows="false" alphablend="false" allowingameediting="false"
+                        canbeselected="false">
+            <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="0,0,1,1" origin="0.15,0"/>
+        </LightComponent>
+        <TouhouSpectralMiner/>
+
+        <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="1">
+            <GuiFrame relativesize="0.12,0.12" anchor="TopCenter" style="ItemUI" draggable="false" hidedragicons="true"/>
+            <Containable items="Touhou_Spectral_Core_Item"/>
+        </ItemContainer>
+        <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="1">
+            <GuiFrame relativesize="0.12,0.12" anchor="TopCenter" style="ItemUI" draggable="false" hidedragicons="true"/>
+            <Containable items="reactorfuel" setactive="true"/>
+        </ItemContainer>
+        <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="1">
+            <GuiFrame relativesize="0.12,0.12" anchor="TopCenter" style="ItemUI" draggable="false" hidedragicons="true"/>
+            <Containable items="Alchemical"/>
+        </ItemContainer>
+        <ItemContainer capacity="21" maxstacksize="64" canbeselected="true" hideitems="true" slotsperrow="7">
+            <GuiFrame relativesize="0.5,0.3" anchor="TopCenter" style="ItemUI" draggable="false" hidedragicons="true"/>
+        </ItemContainer>
+
+        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360" maxdeteriorationdelay="720"
+                    mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="15" fixDurationLowSkill="35" msg="ItemMsgRepairScrewdriver" hudpriority="10">
+            <!-- 这个 GuiFrame 不能删：Repairable 构造时无条件调 CreateGUI，GuiFrame 为 null 直接 NRE。
+                 窗格照样由自绘面板的 HideNativeFrames 藏起来，玩家看不到。 -->
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,216" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI"/>
             <RequiredSkill identifier="Touhou_Magic" level="45"/>
             <RequiredSkill identifier="mechanical" level="65"/>
@@ -1456,29 +1092,20 @@
                 <Affliction identifier="stun" strength="5"/>
                 <Affliction identifier="burn" strength="5"/>
             </StatusEffect>
-            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5"
-                             scalemax="1.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100"
-                             velocitymax="500" particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemin="0"
+                             anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
+            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100" velocitymax="500"
+                             particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
         </Repairable>
 
     </Item>
 
 
-    <Item
-            name="月读服务器中心"
-            identifier="Tsukuyomi_Server_Center"
-            category="Machine"
-            subcategory="Touhou"
-            tags="container"
-            pickdistance="50"
-            linkable="true"
-            GrabWhenSelected="true"
-            scale="0.5"
-            isshootable="true">
-        <sprite texture="%ModDir%/Images/General_Items/Tsukuyomi_Server_Center.png" sourcerect="0,0,320,280" depth="0.7"
-                premultiplyalpha="false" origin="0.5,0.5"/>
+    <Item name="月读服务器中心" aliases="Tsukuyomi_Server_Center" identifier="Touhou_Tsukuyomi_Server_Center" category="Machine" subcategory="Touhou" tags="container"
+          pickdistance="50" linkable="true"
+          GrabWhenSelected="true" scale="0.5" isshootable="true">
+        <sprite texture="%ModDir%/Images/General_Items/Tsukuyomi_Server_Center.png" sourcerect="0,0,320,280" depth="0.7" premultiplyalpha="false" origin="0.5,0.5"/>
         <Price baseprice="500">
             <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
             <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
@@ -1491,20 +1118,18 @@
         </Deconstruct>
         <Fabricate suitablefabricators="fabricator" requiredtime="10">
             <RequiredSkill identifier="mechanical" level="60"/>
-            <RequiredItem identifier="fpgacircuit" amount="3" />
-            <RequiredItem identifier="tin" amount="3" />
-            <RequiredItem identifier="silicon" amount="3" />
+            <RequiredItem identifier="fpgacircuit" amount="3"/>
+            <RequiredItem identifier="tin" amount="3"/>
+            <RequiredItem identifier="silicon" amount="3"/>
             <RequiredItem identifier="steel" amount="5"/>
         </Fabricate>
         <Body width="320" height="280" density="10"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.9" setvalue="true"/>
         </Holdable>
         <Powered powerconsumption="1000" currpowerconsumption="500" isactive="true">
-            <GuiFrame relativesize="0.18,0.15" minsize="350,160" maxsize="420,192" anchor="Center" relativeoffset="0,-0.1" style="ItemUI"
-                      msg="ItemMsgInteractSelect"/>
+            <GuiFrame relativesize="0.18,0.15" minsize="350,160" maxsize="420,192" anchor="Center" relativeoffset="0,-0.1" style="ItemUI" msg="ItemMsgInteractSelect"/>
         </Powered>
         <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
@@ -1518,15 +1143,14 @@
                 <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12"/>
             </StatusEffect>
             <RequiredItem items="screwdriver" type="Equipped"/>
-            <ParticleEmitter particle="spark" particleamount="5" emitinterval="1.05" anglemax="360" distancemax="20" scalemin="0.5" scalemax="1"
-                             mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="spark" particleamount="5" emitinterval="1.05" anglemax="360" distancemax="20" scalemin="0.5" scalemax="1" mincondition="0.0"
+                             maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
             <input name="power_in" displayname="connection.powerin"/>
         </ConnectionPanel>
 
-        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360"
-                    maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="15" fixDurationLowSkill="35"
-                    msg="ItemMsgRepairScrewdriver" hudpriority="10">
+        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360" maxdeteriorationdelay="720"
+                    mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="15" fixDurationLowSkill="35" msg="ItemMsgRepairScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,216" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI"/>
             <RequiredSkill identifier="electrical" level="65"/>
             <RequiredSkill identifier="mechanical" level="65"/>
@@ -1536,15 +1160,14 @@
                 <Affliction identifier="stun" strength="5"/>
                 <Affliction identifier="burn" strength="5"/>
             </StatusEffect>
-            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5"
-                             scalemax="1.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100"
-                             velocitymax="500" particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemin="0"
+                             anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
+            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100" velocitymax="500"
+                             particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
         </Repairable>
-        <ItemContainer hideitems="true" drawinventory="true" capacity="2" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="3"
-                       itempos="36,-48" iteminterval="25.0,0" itemrotation="0" canbeselected="true" containedspritedepth="0.78"
-                       msg="ItemMsgInteractSelect">
+        <ItemContainer hideitems="true" drawinventory="true" capacity="2" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="3" itempos="36,-48" iteminterval="25.0,0"
+                       itemrotation="0" canbeselected="true" containedspritedepth="0.78" msg="ItemMsgInteractSelect">
             <GuiFrame relativesize="0.16,0.18" anchor="Center" style="ItemUI"/>
             <SlotIcon slotindex="0" texture="%ModDir%/Images/Tools/Touhou_Tsukuyomi_Signal_Receiver.png" sourcerect="0,0,116,200" origin="0.5,0.5"/>
             <SlotIcon slotindex="1" texture="%ModDir%/Images/Tools/Touhou_Tsukuyomi_Signal_Receiver.png" sourcerect="0,0,116,200" origin="0.5,0.5"/>
@@ -1556,28 +1179,16 @@
             </Containable>
         </ItemContainer>
 
-        <LightComponent lightcolor="255,255,255,85" castshadows="false" range="250.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="255,255,255,85" castshadows="false" range="250.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,1,1" origin="1.0,-1.0" alpha="1.0"/>
         </LightComponent>
     </Item>
 
 
     <!--融合站-->
-    <Item
-            name="融合站"
-            identifier="Touhou_Fusion_Station"
-            tags="Touhou_Fusion_Station,donttakeitems,dontsellitems"
-            subcategory="Touhou"
-            category="Machine"
-            linkable="true"
-            allowedlinks="deconstructor,medcabinet,locker,toxcontainer"
-            scale="0.2"
-            description=""
-            damagedbyexplosions="true"
-            GrabWhenSelected="true"
-            explosiondamagemultiplier="0.1"
-            isshootable="true">
+    <Item name="融合站" identifier="Touhou_Fusion_Station" tags="Touhou_Fusion_Station,donttakeitems,dontsellitems" subcategory="Touhou" category="Machine" linkable="true"
+          allowedlinks="deconstructor,medcabinet,locker,toxcontainer" scale="0.2" description="" damagedbyexplosions="true" GrabWhenSelected="true" explosiondamagemultiplier="0.1"
+          isshootable="true">
 
         <Price baseprice="800">
             <Price storeidentifier="merchantoutpost" multiplier="2.2" sold="true" maxavailable="1"/>
@@ -1593,20 +1204,19 @@
             <RequiredSkill identifier="Touhou_Magic" level="20"/>
             <RequiredSkill identifier="electrical" level="20"/>
             <RequiredSkill identifier="mechanical" level="20"/>
-            <RequiredItem identifier="Magic_Material" amount="3"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="3"/>
             <RequiredItem identifier="carbon" amount="4"/>
         </Fabricate>
         <Body width="348" height="400" density="20"/>
         <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="10.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
         </Holdable>
 
         <UpgradePreviewSprite scale="0.5" texture="%ModDir%/Images/General_Items/Touhou_Fusion_Station.png" depth="0.8" sourcerect="0,0,348,400" origin="0.5,0.5"/>
         <Sprite texture="%ModDir%/Images/General_Items/Touhou_Fusion_Station.png" depth="0.8" sourcerect="0,0,348,400" origin="0.5,0.5"/>
 
-        <LightComponent range="100.0" lightcolor="75,50,100,100" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false"
-                        allowingameediting="false">
+        <LightComponent range="100.0" lightcolor="75,50,100,100" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false" allowingameediting="false">
             <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="0,0,1,1" origin="0.15,0"/>
         </LightComponent>
 
@@ -1632,9 +1242,8 @@
             <output name="condition_out" displayname="connection.conditionout"/>
         </ConnectionPanel>
 
-        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360"
-                    maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15"
-                    msg="ItemMsgRepairScrewdriver" hudpriority="10">
+        <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.06" mindeteriorationdelay="360" maxdeteriorationdelay="720"
+                    mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="15" msg="ItemMsgRepairScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,216" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI"/>
             <RequiredSkill identifier="Touhou_Magic" level="45"/>
             <RequiredItem items="wrench" type="Equipped"/>
@@ -1643,10 +1252,10 @@
                 <Affliction identifier="stun" strength="1"/>
                 <Affliction identifier="burn" strength="15"/>
             </StatusEffect>
-            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5"
-                             scalemax="1.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
-            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100"
-                             velocitymax="500" particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
+            <ParticleEmitter particle="damagebubbles" particleburstamount="2" particleburstinterval="2.0" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemin="0"
+                             anglemax="359" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0"/>
+            <ParticleEmitter particle="spark" particleburstamount="5" particlespersecond="5" anglemin="0" anglemax="359" velocitymin="100" velocitymax="500"
+                             particleburstinterval="2" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0"/>
             <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0"/>
         </Repairable>
 
@@ -1655,23 +1264,11 @@
     </Item>
 
 
-    <Item
-            name="西行妖盆栽"
-            identifier="Touhou_Saigyou_Ayakashi_Potted_Plant"
-            category="Machine"
-            subcategory="Touhou"
-            tags="container,Touhou_Saigyou_Ayakashi_Potted_Plant"
-            pickdistance="50"
-            linkable="true"
-            GrabWhenSelected="true"
-            scale="0.2"
-            isshootable="true">
-        <sprite texture="%ModDir%/Images/General_Items/Touhou_Saigyou_Ayakashi_Potted_Plant.png" sourcerect="840,2,400,430" depth="0.7"
-                premultiplyalpha="false" origin="0.5,0.5"/>
-        <BrokenSprite texture="%ModDir%/Images/General_Items/Touhou_Saigyou_Ayakashi_Potted_Plant.png" sourcerect="420,2,400,430" depth="0.5" maxcondition="66.6"
-                      origin="0.5,0.5"/>
-        <BrokenSprite texture="%ModDir%/Images/General_Items/Touhou_Saigyou_Ayakashi_Potted_Plant.png" sourcerect="0,2,400,430" depth="0.5" maxcondition="33.3"
-                      origin="0.5,0.5"/>
+    <Item name="西行妖盆栽" identifier="Touhou_Saigyou_Ayakashi_Potted_Plant" category="Machine" subcategory="Touhou" tags="container,Touhou_Saigyou_Ayakashi_Potted_Plant"
+          pickdistance="50" linkable="true" GrabWhenSelected="true" scale="0.2" isshootable="true">
+        <sprite texture="%ModDir%/Images/General_Items/Touhou_Saigyou_Ayakashi_Potted_Plant.png" sourcerect="840,2,400,430" depth="0.7" premultiplyalpha="false" origin="0.5,0.5"/>
+        <BrokenSprite texture="%ModDir%/Images/General_Items/Touhou_Saigyou_Ayakashi_Potted_Plant.png" sourcerect="420,2,400,430" depth="0.5" maxcondition="66.6" origin="0.5,0.5"/>
+        <BrokenSprite texture="%ModDir%/Images/General_Items/Touhou_Saigyou_Ayakashi_Potted_Plant.png" sourcerect="0,2,400,430" depth="0.5" maxcondition="33.3" origin="0.5,0.5"/>
         <Price baseprice="500" sold="false">
             <Price storeidentifier="merchantoutpost" multiplier="1.1" maxavailable="1"/>
             <Price storeidentifier="merchantcity" multiplier="1" maxavailable="1"/>
@@ -1684,14 +1281,13 @@
         </Deconstruct>
         <Fabricate suitablefabricators="fabricator" requiredtime="10" outcondition="0.01">
             <RequiredSkill identifier="mechanical" level="20"/>
-            <RequiredItem identifier="Touhou_Spring_Fragment" amount="2" />
-            <RequiredItem identifier="silicon" amount="3" />
+            <RequiredItem identifier="Touhou_Spring_Fragment" amount="2"/>
+            <RequiredItem identifier="silicon" amount="3"/>
             <RequiredItem identifier="steel" amount="4"/>
         </Fabricate>
         <Body width="400" height="430" density="10"/>
-        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="6.0" aimpos="65,-10" handle1="0,0" attachable="true"
-                  limitedattachable="true" aimable="true">
-            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="6.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
             <StatusEffect type="OnContained" target="Character" interval="5">
                 <GiveTalentInfo giverandom="false" talentidentifiers="Touhou_Plant_Machine_Talent"/>
             </StatusEffect>
@@ -1699,20 +1295,208 @@
             <StatusEffect type="NotInWater" target="This" Interval="3" condition="0.125" disabledeltatime="true"/>
             <StatusEffect type="Always" target="This" comparison="And" Interval="300" stackable="false" spawnItemRandomly="true">
                 <Conditional Condition="eq 100"/>
-                <Conditional targetitemcomponent="Holdable" Attached="eq true" />
+                <Conditional targetitemcomponent="Holdable" Attached="eq true"/>
                 <SpawnItem identifiers="Touhou_Spring_Fragment" spawnposition="ThisInventory" MinCount="1" MaxCount="2"/>
             </StatusEffect>
         </Holdable>
         <ItemContainer capacity="2" maxstacksize="63" canbeselected="true" hideitems="true">
-            <Containable items="Touhou_Spring_Fragment" />
+            <Containable items="Touhou_Spring_Fragment"/>
             <ContainedStateIndicator texture="Content/UI/ContainerIndicators.png" sourcerect="0,184,120,32"/>
         </ItemContainer>
 
-        <LightComponent lightcolor="255,255,255,15" castshadows="false" range="250.0" IsOn="true" powerconsumption="0" alphablend="true"
-                        allowingameediting="false">
+        <LightComponent lightcolor="255,255,255,15" castshadows="false" range="250.0" IsOn="true" powerconsumption="0" alphablend="true" allowingameediting="false">
             <sprite texture="Content/Items/Weapons/Loaders.png" sourcerect="348,921,1,1" origin="1.0,-1.0" alpha="1.0"/>
         </LightComponent>
     </Item>
 
 
+    <!--档案对接台-->
+    <Item name="档案对接台" identifier="Touhou_Archive_LinkStation" category="Machine" subcategory="Touhou" tags="donttakeitems,dontsellitems" scale="0.3"
+          cargocontaineridentifier="metalcrate" isshootable="true" GrabWhenSelected="true">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Archive_LinkStation.png" sourcerect="0,0,400,204" depth="0.8" origin="0.5,0.5"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_Archive_LinkStation.png" sourcerect="0,0,400,204" origin="0.5,0.5"/>
+        <Price baseprice="200" sold="false">
+            <Price storeidentifier="merchantresearch" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmilitary" sold="true" maxavailable="1"/>
+            <Price storeidentifier="Merchant_Kawasiro_Nitori" sold="true" maxavailable="1"/>
+        </Price>
+        <Fabricate suitablefabricators="fabricator" requiredtime="15">
+            <RequiredSkill identifier="electrical" level="25"/>
+            <RequiredItem identifier="steel" amount="2"/>
+            <RequiredItem identifier="fpgacircuit" amount="2"/>
+            <RequiredItem identifier="plastic"/>
+        </Fabricate>
+        <Deconstruct time="5">
+            <Item identifier="steel"/>
+            <Item identifier="fpgacircuit"/>
+        </Deconstruct>
+        <Body width="400" height="204" density="30"/>
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="6.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+            <RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false"/>
+            <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.9" setvalue="true"/>
+        </Holdable>
+        <TouhouArchiveStation/>
+        <CustomInterface canbeselected="true" allowuioverlap="true">
+            <GuiFrame relativesize="0.20,0.12" anchor="Center" pivot="BottomRight" absoluteoffset="-16,-12" style="ItemUI"/>
+            <Button text="touhou.archive.preview">
+                <StatusEffect type="OnUse" target="This"/>
+            </Button>
+            <Button text="touhou.archive.sync">
+                <StatusEffect type="OnUse" target="This"/>
+            </Button>
+        </CustomInterface>
+        <ItemContainer capacity="2" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="2" uilabel="touhou.archive.slots" allowuioverlap="true">
+            <GuiFrame relativesize="0.20,0.16" anchor="Center" pivot="TopRight" absoluteoffset="-16,12" style="ItemUI"/>
+            <Containable items="weapon"/>
+        </ItemContainer>
+    </Item>
+
+    <!-- 两端静态声明同一套组件；旧 Cook.lua 继续封存，不能同时启用。 -->
+    <Item name="自由料理台" identifier="Touhou_Cooktop03" tags="Touhou_Cooktop,donttakeitems,dontsellitems" subcategory="Food_Ingredients" category="Machine" linkable="true"
+          allowedlinks="Touhou_Ingredient_Refrigerator,medcabinet,locker,toxcontainer" scale="0.35" description="" damagedbyexplosions="true" GrabWhenSelected="true"
+          explosiondamagemultiplier="0.2" isshootable="true" indestructible="true">
+        <Price baseprice="800">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.1" sold="true" maxavailable="1"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="carbon" amount="2"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="fabricator" requiredtime="20">
+            <RequiredSkill identifier="electrical" level="40"/>
+            <RequiredSkill identifier="mechanical" level="40"/>
+            <RequiredItem identifier="Touhou_Base_Metal" amount="2"/>
+            <RequiredItem identifier="carbon" amount="4"/>
+            <RequiredItem identifier="Touhou_Plant_Extract" amount="2"/>
+        </Fabricate>
+        <Body width="160" height="160" density="30"/>
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="false">
+            <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
+        </Holdable>
+        <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="256,960,64,64" origin="0.5,0.45"/>
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Cooktop03.png" depth="0.8" sourcerect="0,0,320,212" origin="0.5,0.5"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_Cooktop03.png" sourcerect="0,0,320,212" origin="0.5,0.5"/>
+        <!-- 烹饪状态灯：IsOn=正在烹饪，powerconsumption=0 无需电网供电 -->
+        <LightComponent range="100.0" lightcolor="255,150,50,255" powerconsumption="0" IsOn="false" castshadows="false" alphablend="false" allowingameediting="false"
+                        canbeselected="false">
+            <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="0,0,1,1" origin="0.15,0"/>
+        </LightComponent>
+        <!-- 每格一份，避免把一整叠食材误当一份投进锅里。 -->
+        <ItemContainer capacity="10" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="5" uilabel="touhou.cooking.ingredients" allowuioverlap="true">
+            <Containable items="Touhou_Food_Ingredients,Touhou_Cuisine"/>
+        </ItemContainer>
+        <ItemContainer capacity="4" maxstacksize="32" canbeselected="true" hideitems="true" slotsperrow="4" uilabel="touhou.cooking.output" allowuioverlap="true"
+                       allowdraganddrop="false">
+            <Containable items="Touhou_Cuisine,Touhou_Byproduct_Alchemical"/>
+        </ItemContainer>
+        <TouhouCookingStation canbeselected="true" allowuioverlap="true" closebyclickingoutsideguiframe="false"/>
+    </Item>
+    <!--
+              以太回收机（仪式台回收配方的批量自动化版本）
+              把入料栏里带 Touhou_Weapon_Level01..05 tag 的物品，按仪式台（Magic_Altar）的回收配方
+              批量还原成以太层金属/炼金术副产物；催化槽里的元素瓶按耐久消耗（每件 1 点）。
+              逻辑见 CSharp/Shared/Recycler/，配方表在 Config/recycler.xml，
+              界面见 CSharp/Client/EtherRecycler/EtherRecyclerPanel.cs。
+              插件靠 Harmony 拦 ItemComponent.Load 装配 &lt;TouhouEtherRecycler&gt;，不依赖类型扫描。
+
+              组件契约（改动需同步 C#）：
+                - 第 1 个 ItemContainer = 武器入料栏（即 OwnInventory，回收中被组件锁定）
+                - 第 2 个 ItemContainer = 催化槽（元素瓶，回收中被组件锁定）
+                - 第 3 个 ItemContainer = 输出栏（产出生成到这里，不锁定，玩家直接取用）
+                - LightComponent.IsOn 只管照明，循环音由回收组件启停
+              按钮由自绘面板提供，不再用 CustomInterface + LuaHook；设备被选中即显示面板。
+              界面坐标均为初值，实机微调。
+            -->
+    <Item name="以太回收机" identifier="Touhou_Ether_Recycler" tags="Touhou_Ether_Recycler,donttakeitems,dontsellitems" subcategory="Touhou" category="Machine" linkable="true"
+          allowedlinks="fabricator,deconstructor,locker,toxcontainer" scale="0.3" description="" indestructible="true" GrabWhenSelected="true" isshootable="true">
+        <Price baseprice="200">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantcity" multiplier="1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1" sold="true" maxavailable="1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.1" sold="true" maxavailable="1"/>
+        </Price>
+        <Deconstruct time="5">
+            <Item identifier="steel"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="fabricator" requiredtime="10">
+            <RequiredSkill identifier="mechanical" level="10"/>
+            <RequiredItem identifier="steel"/>
+            <RequiredItem identifier="fpgacircuit"/>
+        </Fabricate>
+        <Body width="160" height="160" density="30"/>
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="8.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="false">
+            <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.75" setvalue="true"/>
+        </Holdable>
+        <UpgradePreviewSprite scale="2.5" texture="Content/UI/WeaponUI.png" sourcerect="256,960,64,64" origin="0.5,0.45"/>
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Ether_Recycler.png" depth="0.8" sourcerect="0,0,400,268" origin="0.5,0.5"/>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_Ether_Recycler.png" sourcerect="0,0,400,268" origin="0.5,0.5"/>
+        <LightComponent range="80.0" lightcolor="120,180,255,255" powerconsumption="0" IsOn="false" castshadows="false" alphablend="false" allowingameediting="false"
+                        canbeselected="false">
+            <sprite texture="Content/Particles/ParticleAtlas.png" sourcerect="0,0,1,1" origin="0.15,0"/>
+        </LightComponent>
+        <!-- 状态机本体：进度、批次、锁容器、网络同步都在这个组件里 -->
+        <TouhouEtherRecycler>
+            <sound file="%ModDir%/Sounds/Machine/Magic_Altar_Running.ogg" type="OnActive" range="1200" volume="3.0" loop="true"/>
+        </TouhouEtherRecycler>
+        <!-- 排版约定（1080p 下标定，分辨率/UI 缩放自适应）：
+               界面 = 两行块，块宽 0.48 屏宽、左边缘 -0.24；
+               第一行：入料（8 格一行）；第二行：输出 + 催化 + 按钮面板，三者宽度与间距正好铺满块宽。
+             容器窗口的格子边长 ≈ 60×UIScale×(窗口宽 / 内容自然宽)，0.48×0.174 对应约 100px 的格子（放大约 2.5 倍）。
+             调尺寸时保持「宽:高 ≈ 内容自然宽:高」的比值，格子才不会一边大一边空。 -->
+        <!-- 武器入料栏：第 1 个容器（XML 顺序 = Lua 取容器的顺序，勿调换）；每格 1 件，只收仪式台回收配方认的五个等级 tag -->
+        <ItemContainer capacity="8" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="8" uilabel="touhou.recycler.input" allowuioverlap="true">
+            <GuiFrame relativesize="0.48,0.174" anchor="TopCenter" relativeoffset="0.0,0.165" style="ItemUI" draggable="false" hidedragicons="true"/>
+            <Containable items="Touhou_Weapon_Level01,Touhou_Weapon_Level02,Touhou_Weapon_Level03,Touhou_Weapon_Level04,Touhou_Weapon_Level05"/>
+        </ItemContainer>
+        <!-- 催化槽：第 2 个容器；元素瓶（8 种瓶装元素都带 Alchemical tag），每格 1 个；单格用不上排序按钮 -->
+        <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="1" uilabel="touhou.recycler.catalyst" allowuioverlap="true"
+                       showsortbutton="false">
+            <GuiFrame relativesize="0.082,0.174" anchor="TopCenter" relativeoffset="0.064,0.351" style="ItemUI" draggable="false" hidedragicons="true"/>
+            <Containable items="Alchemical"/>
+        </ItemContainer>
+        <!-- 输出栏：第 3 个容器，产出生成到这里；不锁定，玩家直接取用 -->
+        <ItemContainer capacity="4" canbeselected="true" hideitems="true" slotsperrow="4" uilabel="touhou.recycler.output" allowuioverlap="true">
+            <GuiFrame relativesize="0.253,0.174" anchor="TopCenter" relativeoffset="-0.1135,0.351" style="ItemUI" draggable="false" hidedragicons="true"/>
+        </ItemContainer>
+    </Item>
+
+    <Item name="改名台" identifier="Touhou_Renamer" tags="smallitem" spritecolor="255,100,100,255" subcategory="Touhou" category="Equipment" scale="0.5" GrabWhenSelected="true" isshootable="true">
+        <Deconstruct time="5">
+            <Item identifier="titaniumaluminiumalloy" amount="2"/>
+        </Deconstruct>
+        <Fabricate suitablefabricators="Touhou_Magic_Altar" requiredtime="10">
+            <RequiredSkill identifier="Touhou_Magic" level="10"/>
+            <RequiredItem identifier="titaniumaluminiumalloy" amount="2"/>
+            <RequiredItem identifier="Touhou_Magic_Material" amount="2"/>
+            <RequiredItem identifier="Touhou_Base_Metal"/>
+        </Fabricate>
+        <InventoryIcon texture="%ModDir%/Images/General_Items/Touhou_Renamer.png" sourcerect="0,0,200,136" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Renamer.png" depth="0.8" sourcerect="0,0,200,136" origin="0.5,0.5"/>
+        <Body width="124" height="95" density="20"/>
+        <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="false">
+            <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.95" setvalue="true"/>
+        </Holdable>
+        <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" keepopenwhenequipped="true" movableframe="true" QuickUseMovesItemsInside="false">
+            <GuiFrame relativesize="0.1,0.15" anchor="Center" style="ItemUI"/>
+        </ItemContainer>
+        <CustomInterface canbeselected="true" drawhudwhenequipped="true">
+            <GuiFrame relativesize="0.25,0.2" anchor="BottomCenter" style="ItemUI"/>
+            <TextBox text="touhou.renamer.name" propertyname="notnull" signal="" maxtextlength="32"/>
+            <Button text="touhou.renamer.rename">
+                <StatusEffect type="OnUse" target="This">
+                    <Sound file="%ModDir%/Sounds/Tools/Touhou_Renamer_Anvil.ogg" range="500"/>
+                </StatusEffect>
+            </Button>
+            <Button text="touhou.renamer.reset">
+                <StatusEffect type="OnUse" target="This">
+                    <Sound file="%ModDir%/Sounds/Tools/Touhou_Renamer_Anvil.ogg" range="500"/>
+                </StatusEffect>
+            </Button>
+        </CustomInterface>
+        <LightComponent canbeselected="true" color="255,255,255,255" ison="false"/>
+    </Item>
 </Items>

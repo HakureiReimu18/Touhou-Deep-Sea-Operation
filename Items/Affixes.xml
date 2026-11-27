@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemAffixes>
+  <!--
+    词缀平衡版 v6.3（亢奋惩罚下调：醉酒 10→5、精神病 5→2）
+    v6.2 防具端：荆棘加 -5% 底伤/反伤 5+3/同队豁免；守护 0.93；不朽 0.90 再生翻倍；失重 ×1.4/0.92；
+    单打独斗回调 1.18
+    v6.2 武器端：专一 1.9→1.6；重击 1.10/0.96；愤怒 1.13；优先 1.06/1.06；紧张蓄力 ×0.65；
+    等候蓄力 ×1.2/伤害 1.2；金冠 1.25
+    词缀属性（代码层实现，见 Mod.cs / HarmonyPatches.cs）：
+      damagemult          伤害倍率（近战乘 Attack.DamageMultiplier，枪械乘投射物 damageMultiplier，常驻不受冷却影响）
+      fireratemult        射速/挥速倍率（Reload /= 倍率）
+      damagetakenmult     穿戴者受到攻击伤害的倍率（>1 易伤 / <1 减伤，近战与子弹通用）
+      fuelconsumemult     工具耗材消耗倍率（按引擎实际消耗量的百分比增减）
+      spreadmult          枪械散布倍率（RangedWeapon.Spread/UnskilledSpread × 倍率，<1 更精准）
+      skillreqmult        使用所需技能等级倍率（组件实例 RequiredSkills.Level × 倍率，不动 prefab 共享数据）
+      structurefixmult    船体修复速度倍率（RepairTool.StructureFixAmount/LevelWallFixAmount 实例级乘算）
+      devicerepairmult    设备修理速度倍率（修理者手持工具时 Repairable 修理进度 × 倍率）
+      ammosavechance      每次开火不耗弹药的概率（返还本次弹匣/电池耐久消耗；散装弹药枪不适用）
+      selfwearsavechance  使用不消耗自身/弹匣耐久的概率（持恒：退本次 OnUse 扣掉的武器与内容物耐久）
+      lowconditiondamagemult 耐久越低伤害越高的满档倍率（余烬：耐久 25% 及以下吃满）
+      durabilitysavechance 药物使用不耗耐久的概率（一次性药物除外，受 ≤20% 耐久闸门约束）
+      cooldowndamagemult  金冠：命中伤害随距上次命中的间隔线性提升的满档倍率（同一次攻击共享一份）
+      cooldowndamageinterval 金冠：蓄满该倍率所需的间隔秒数（默认 30）
+      lastshotdamagemult  王冠：弹匣剩余越少伤害越高的满档倍率（按已消耗比例 10 档线性，最后一档 = 该值）
+      forcetwohanded      true = 单手近战武器变为双手握持（只对当前单手握持的近战武器可附魔）
+      noaimwobble         true = 手持时手部受伤不导致瞄准抖动（稳定）
+      nomovepenalty       true = 穿戴时腿部受伤不导致移速惩罚（踏步）
+      thornsbleeding/thornslacerations/thornsstun/thornsstunchance/thornsinterval
+                          受击反击（荆棘、失重共用）：反给攻击者的流血/撕裂/眩晕秒数/眩晕概率/冷却秒数。
+                          只填 thornsstun 即"纯眩晕反击"（失重）；thornsstunchance 缺省 1 = 必定触发
+      forcetwohandedranged true = 单手远程武器变为双手握持（专注）
+      massbonusmult/massthreshold 巨人杀手：对质量 ≥ 阈值的生物伤害倍率（命中时判定）
+      chargetimemult      蓄力武器充能时间倍率（Update/Use 内的 MaxChargeTime 读取统一乘算，紧张/等候）
+      firstshotdamagemult 满弹匣首发的伤害倍率（仅耐久式弹匣，领先）
+      lonewolfdamagemult  快捷栏（含手部）只有这一把附魔武器时的伤害倍率（单打独斗）
+      stonerollonly       true = 随机附魔只能roll到附魔石上（奇迹），再经石头转移到物品
+      applicable          适用范围：weapon/meleeweapon/rangedweapon/tool/repairtool/medical/armor/wearable/all
+                          repairtool = 真有修复能力的工具（修复量为正、自带设备修理加速，或带扳手/螺丝刀 tag）
+    命中特效：
+      OnUse = 近战命中（引擎触发），OnImpact = 枪械命中（投射物补丁从发射器读取触发）
+      interval = 冷却秒数（按每把武器独立计时），概率写在 Affliction 子元素上
+      肢体类 affliction（burn/bleeding/internaldamage）均带 dividebylimbcount，防止按肢体数放大
+  -->
+
+  <!-- === BROKEN (灰色 128,128,128) === -->
+  <!-- 武器：伤害 ×0.94；护甲：穿戴者受伤 +5% -->
+  <Affix identifier="brittle" tier="Broken" nameprefix="‖color:128,128,128,255‖脆弱‖color:end‖‖color:255,255,255,255‖" applicable="weapon,armor" damagemult="0.94" damagetakenmult="1.05" desc="伤害 -6%" descarmor="受到的伤害 +5%" />
+  <Affix identifier="dull" tier="Broken" nameprefix="‖color:128,128,128,255‖钝拙‖color:end‖‖color:255,255,255,255‖" applicable="meleeweapon" damagemult="0.92" fireratemult="0.96" desc="伤害 -8%，挥速 -4%" />
+  <!-- 耗材消耗 +20%（按实际消耗量比例） -->
+  <Affix identifier="rusty" tier="Broken" nameprefix="‖color:128,128,128,255‖锈蚀‖color:end‖‖color:255,255,255,255‖" applicable="tool" fuelconsumemult="1.2" desc="耗材消耗 +20%" />
+  <Affix identifier="cursed" tier="Broken" nameprefix="‖color:128,128,128,255‖诅咒‖color:end‖‖color:255,255,255,255‖" applicable="all" damagemult="0.96" desc="伤害 -4%；使用时自身流血 +0.5、精神 +0.3" descarmor="穿戴时持续微量流血/内脏损伤/精神紧张">
+    <!-- 使用：自身流血 +1.5、精神病 +0.3 -->
+    <StatusEffect type="OnUse" target="Character">
+      <Affliction identifier="bleeding" strength="1.5" dividebylimbcount="true" />
+      <Affliction identifier="psychosis" strength="0.3" />
+    </StatusEffect>
+    <!-- 穿戴：流血 +0.05/s、内脏损伤 +0.05/s、精神病 +0.15/s（每 0.5s 一次性结算，数值已折算） -->
+    <StatusEffect type="OnWearing" target="Character" interval="0.5" disabledeltatime="true">
+      <Affliction identifier="bleeding" strength="0.025" dividebylimbcount="true" />
+      <Affliction identifier="organdamage" strength="0.025" dividebylimbcount="true" />
+      <Affliction identifier="psychosis" strength="0.075" />
+    </StatusEffect>
+  </Affix>
+
+  <!-- === NORMAL === -->
+  <!-- 护甲：穿戴者受伤 -3% -->
+  <Affix identifier="sturdy" tier="Normal" nameprefix="‖color:255,255,255,255‖坚固‖color:end‖‖color:255,255,255,255‖" applicable="armor" damagetakenmult="0.97" desc="受到的伤害 -3%" />
+  <Affix identifier="keen" tier="Normal" nameprefix="‖color:255,255,255,255‖锐利‖color:end‖‖color:255,255,255,255‖" applicable="meleeweapon" damagemult="1.05" desc="近战武器伤害 +5%" />
+  <Affix identifier="steady" tier="Normal" nameprefix="‖color:255,255,255,255‖稳手‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" fireratemult="1.06" desc="射速 +6%" />
+  <Affix identifier="balanced" tier="Normal" nameprefix="‖color:255,255,255,255‖均衡‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.03" fireratemult="1.03" desc="伤害 +3%，射速 +3%" />
+  <!-- 船体修复速度 +25%，手持本工具修理设备时修理速度 +20%（只给真有修复能力的工具） -->
+  <Affix identifier="repairman" tier="Normal" nameprefix="‖color:255,255,255,255‖巧匠‖color:end‖‖color:255,255,255,255‖" applicable="repairtool" structurefixmult="1.25" devicerepairmult="1.2" desc="船体修复速度 +25%，设备修理速度 +20%" />
+  <Affix identifier="insulated" tier="Normal" nameprefix="‖color:255,255,255,255‖绝缘‖color:end‖‖color:255,255,255,255‖" applicable="armor,wearable" desc="穿戴时眩晕 -0.1/秒">
+    <!-- 必须用 ReduceAffliction：负值 affliction 会乘 (1-抗性) 系数，眩晕抗性 >100% 时负负得正变成持续加眩晕 -->
+    <StatusEffect type="OnWearing" target="Character" interval="0.5" disabledeltatime="true">
+      <ReduceAffliction identifier="stun" amount="0.05" />
+    </StatusEffect>
+  </Affix>
+
+  <!-- === RARE (蓝色 74,144,255) === -->
+  <Affix identifier="flame" tier="Rare" nameprefix="‖color:74,144,255,255‖火焰‖color:end‖‖color:255,255,255,255‖" applicable="weapon" desc="命中 50% 概率附加 8 点烧伤（每把武器 2 秒冷却）">
+    <StatusEffect type="OnUse" target="UseTarget" interval="2">
+      <Affliction identifier="burn" strength="8" probability="0.5" dividebylimbcount="true" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="UseTarget" interval="2">
+      <Affliction identifier="burn" strength="8" probability="0.5" dividebylimbcount="true" />
+    </StatusEffect>
+  </Affix>
+  <Affix identifier="shock" tier="Rare" nameprefix="‖color:74,144,255,255‖电击‖color:end‖‖color:255,255,255,255‖" applicable="weapon" desc="命中 50% 概率附加 0.2 秒眩晕与 12 点电击（每把武器 3 秒冷却）">
+    <StatusEffect type="OnUse" target="UseTarget" interval="3">
+      <Affliction identifier="stun" strength="0.2" probability="0.5" />
+      <Affliction identifier="electricshock" strength="12" probability="0.5" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="UseTarget" interval="3">
+      <Affliction identifier="stun" strength="0.2" probability="0.5" />
+      <Affliction identifier="electricshock" strength="12" probability="0.5" />
+    </StatusEffect>
+  </Affix>
+  <!-- 精准：已并入神射（散布 -15% + 伤害 +5%），暂时停用 -->
+  <!-- <Affix identifier="accurate" tier="Rare" nameprefix="‖color:74,144,255,255‖精准‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" spreadmult="0.85" desc="散布 -15%" /> -->
+  <!-- 顺手：技能需求 -30%，技能达标即白板，暂时停用（以后有合适用途再启用） -->
+  <!-- <Affix identifier="intuitive" tier="Rare" nameprefix="‖color:74,144,255,255‖顺手‖color:end‖‖color:255,255,255,255‖" applicable="weapon" skillreqmult="0.7" desc="使用所需技能等级 -30%" /> -->
+  <Affix identifier="medics_touch" tier="Rare" nameprefix="‖color:74,144,255,255‖医者‖color:end‖‖color:255,255,255,255‖" applicable="medical" desc="使用时额外治疗 5 点内脏损伤与流血">
+    <!-- ReduceAffliction：只削减实际存在的创伤（健康肢体不浪费），引擎按匹配数均摊，无肢体放大问题。
+         只写 OnUse：健康界面（Item.ApplyTreatment）和捅人注射都会连着触发 OnSuccess/OnUse 两种 action，
+         两套都写就是一次用药结算两遍；再加上整个方法按组件逐个调用，一次用药还会按组件数再翻一份
+         （补丁里已按帧去重） -->
+    <StatusEffect type="OnUse" target="UseTarget">
+      <ReduceAffliction identifier="internaldamage" amount="5" />
+      <ReduceAffliction type="bleeding" amount="5" />
+    </StatusEffect>
+  </Affix>
+  <!-- 护甲：穿戴者受伤 -5% -->
+  <Affix identifier="fortified" tier="Rare" nameprefix="‖color:74,144,255,255‖强化‖color:end‖‖color:255,255,255,255‖" applicable="armor" damagetakenmult="0.95" desc="受到的伤害 -5%" />
+  <!-- 耗材消耗 -20% -->
+  <Affix identifier="efficient" tier="Rare" nameprefix="‖color:74,144,255,255‖节能‖color:end‖‖color:255,255,255,255‖" applicable="tool" fuelconsumemult="0.8" desc="耗材消耗 -20%" />
+  <!-- 过载焊接：修理更快但更费燃料（工具 Rare） -->
+  <Affix identifier="overdrive" tier="Rare" nameprefix="‖color:74,144,255,255‖过载焊接‖color:end‖‖color:255,255,255,255‖" applicable="repairtool" structurefixmult="1.4" devicerepairmult="1.3" fuelconsumemult="1.2" desc="船体修复速度 +40%，设备修理速度 +30%，耗材消耗 +20%" />
+  <!-- 匠人节奏：连续修理时修理速度递增（船体 +10%/秒，设备 +10%/0.5 秒），最高 +50%，停手 1 秒清零 -->
+  <Affix identifier="rhythm" tier="Rare" nameprefix="‖color:74,144,255,255‖匠人节奏‖color:end‖‖color:255,255,255,255‖" applicable="repairtool" repairramp="0.1" repairrampdevice="0.2" repairrampmax="0.5" desc="持续修理时修理速度递增：船体每秒 +10%，设备每 0.5 秒 +10%，最高 +50%；停手 10 秒清零" />
+  <Affix identifier="swift" tier="Rare" nameprefix="‖color:74,144,255,255‖迅捷‖color:end‖‖color:255,255,255,255‖" applicable="weapon" fireratemult="1.08" desc="射速/挥速 +8%" />
+  <Affix identifier="heavy" tier="Rare" nameprefix="‖color:74,144,255,255‖重击‖color:end‖‖color:255,255,255,255‖" applicable="meleeweapon" damagemult="1.10" fireratemult="0.96" desc="伤害 +10%，挥速 -4%" />
+  <!-- 神射：已并入精准——伤害 +5%，散布 -15% -->
+  <Affix identifier="deadeye" tier="Rare" nameprefix="‖color:74,144,255,255‖神射‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" damagemult="1.05" spreadmult="0.85" desc="伤害 +5%，散布 -15%" />
+  <Affix identifier="resilient" tier="Rare" nameprefix="‖color:74,144,255,255‖坚韧‖color:end‖‖color:255,255,255,255‖" applicable="armor" damagetakenmult="0.96" desc="受到的伤害 -4%；穿戴时眩晕 -0.05/秒">
+    <StatusEffect type="OnWearing" target="Character" interval="0.5" disabledeltatime="true">
+      <ReduceAffliction identifier="stun" amount="0.025" />
+    </StatusEffect>
+  </Affix>
+  <!-- 踏步：补丁 Character.CalculateMovementPenalty，穿戴时腿部受伤的移速惩罚归零 -->
+  <Affix identifier="striding" tier="Rare" nameprefix="‖color:74,144,255,255‖踏步‖color:end‖‖color:255,255,255,255‖" applicable="armor" nomovepenalty="true" damagetakenmult="0.96" desc="受到的伤害 -4%；穿戴时腿部受伤不再导致减速" descarmor="受到的伤害 -4%；穿戴时腿部受伤不再导致减速" />
+  <Affix identifier="first_aid" tier="Rare" nameprefix="‖color:74,144,255,255‖急救‖color:end‖‖color:255,255,255,255‖" applicable="medical" desc="耐久大于20%时，使用时额外治疗 5 点烧伤与 10 点缺氧">
+    <!-- 只写 OnUse：健康界面和捅人注射都会连着触发 OnSuccess/OnUse 两轮，写两套等于一次用药结算两遍 -->
+    <StatusEffect type="OnUse" target="UseTarget">
+      <ReduceAffliction identifier="burn" amount="5" />
+      <ReduceAffliction identifier="oxygenlow" amount="10" />
+    </StatusEffect>
+  </Affix>
+
+  <!-- === EPIC (紫色 192,64,255) === -->
+  <Affix identifier="inferno" tier="Epic" nameprefix="‖color:192,64,255,255‖炼狱‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.06" desc="伤害 +6%；命中 50% 概率附加 14 点烧伤（2 秒冷却）">
+    <StatusEffect type="OnUse" target="UseTarget" interval="2">
+      <Affliction identifier="burn" strength="14" probability="0.5" dividebylimbcount="true" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="UseTarget" interval="2">
+      <Affliction identifier="burn" strength="14" probability="0.5" dividebylimbcount="true" />
+    </StatusEffect>
+  </Affix>
+  <Affix identifier="lightning" tier="Epic" nameprefix="‖color:192,64,255,255‖雷霆‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.06" desc="伤害 +6%；命中 50% 概率附加 0.3 秒眩晕与 30 点电击（2 秒冷却）">
+    <StatusEffect type="OnUse" target="UseTarget" interval="2">
+      <Affliction identifier="stun" strength="0.3" probability="0.5" />
+      <Affliction identifier="electricshock" strength="30" probability="0.5" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="UseTarget" interval="2">
+      <Affliction identifier="stun" strength="0.3" probability="0.5" />
+      <Affliction identifier="electricshock" strength="30" probability="0.5" />
+    </StatusEffect>
+  </Affix>
+  <Affix identifier="vampiric" tier="Epic" nameprefix="‖color:192,64,255,255‖吸血‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.04" desc="伤害 +4%；命中附加 6 点流血并回复自身 0.5 点物理伤害（1 秒冷却）">
+    <StatusEffect type="OnUse" target="UseTarget" interval="1">
+      <Affliction identifier="bleeding" strength="6" dividebylimbcount="true" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="UseTarget" interval="1">
+      <Affliction identifier="bleeding" strength="6" dividebylimbcount="true" />
+    </StatusEffect>
+    <StatusEffect type="OnUse" target="Character" interval="1">
+      <ReduceAffliction type="damage" amount="0.5" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="Character" interval="1">
+      <ReduceAffliction type="damage" amount="0.5" />
+    </StatusEffect>
+  </Affix>
+  <!-- 护甲：受伤 -7%，眩晕 -0.2/s，流血 -0.1/s -->
+  <Affix identifier="guardian" tier="Epic" nameprefix="‖color:192,64,255,255‖守护‖color:end‖‖color:255,255,255,255‖" applicable="armor" damagetakenmult="0.93" desc="受到的伤害 -7%；穿戴时眩晕 -0.2/秒、流血 -0.1/秒">
+    <!-- 必须用 ReduceAffliction：负值 affliction 会乘 (1-抗性) 系数，抗性 >100% 时负负得正变成持续伤害 -->
+    <StatusEffect type="OnWearing" target="Character" interval="0.5" disabledeltatime="true">
+      <ReduceAffliction identifier="stun" amount="0.1" />
+      <!-- ReduceAffliction 对每个肢体各扣一次（人类约13肢），0.005/肢 ≈ 全身 0.13/s，与描述基本相符 -->
+      <ReduceAffliction identifier="bleeding" amount="0.005" />
+    </StatusEffect>
+  </Affix>
+  <Affix identifier="masterwork" tier="Epic" nameprefix="‖color:192,64,255,255‖大师‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.09" fireratemult="1.05" desc="伤害 +9%，射速 +5%" />
+  <!-- 优先：1 号快捷栏（最左，数字键 1）条件加成；伤害在命中时动态判定，射速由槽位监视器应用/恢复 -->
+  <Affix identifier="priority" tier="Epic" nameprefix="‖color:192,64,255,255‖优先‖color:end‖‖color:255,255,255,255‖" applicable="weapon" slot1damagemult="1.09" slot1fireratemult="1.08" desc="放在 1 号快捷栏（最左侧）或从该栏拿到手上时：伤害 +9%，射速/挥速 +8%" />
+  <!-- 冷静：降噪作用于 AI 听觉（AITarget.SoundRange 写入处乘 0.2），手持武器形态或穿戴护甲形态都生效 -->
+  <Affix identifier="calm" tier="Epic" nameprefix="‖color:192,64,255,255‖冷静‖color:end‖‖color:255,255,255,255‖" applicable="weapon,armor" damagemult="1.05" damagetakenmult="0.95" noisemult="0.2" desc="噪音 -80%，伤害 +5%" descarmor="噪音 -80%，受到的伤害 -5%" />
+  <!-- 愤怒：使用时自伤（流血+器官损伤），1 秒冷却归一化射速差异，与诅咒同款自伤路径。
+       带 interval 的效果不进引擎列表，改由注入补丁按真实秒数触发（枪械开火也算"使用"）；
+       disabledeltatime 是必须的：开火路径的 deltaTime 是帧间隔，不写的话 affliction 会缩水成 1/60 -->
+  <Affix identifier="fury" tier="Epic" nameprefix="‖color:192,64,255,255‖愤怒‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.13" desc="伤害 +13%；使用时自身承受 3 点流血与 1 点器官损伤（1 秒冷却）">
+    <StatusEffect type="OnUse" target="Character" interval="1" disabledeltatime="true">
+      <Affliction identifier="bleeding" strength="3" dividebylimbcount="true" />
+      <Affliction identifier="organdamage" strength="1" dividebylimbcount="true" />
+    </StatusEffect>
+  </Affix>
+  <!-- 稳定：补丁 AnimController.GetAimWobble，手持时手部受伤的瞄准抖动直接归零 -->
+  <Affix identifier="steadfast" tier="Epic" nameprefix="‖color:192,64,255,255‖稳定‖color:end‖‖color:255,255,255,255‖" applicable="weapon" noaimwobble="true" desc="手持时：手部受伤不再导致瞄准抖动" />
+  <!-- 荆棘：受伤 -5% 打底；受击时给攻击者挂流血+撕裂伤+50% 概率短眩晕（主肢体，不分摊），每件护甲独立 1 秒冷却；同队不反伤（按 TeamID） -->
+  <Affix identifier="thorns" tier="Epic" nameprefix="‖color:192,64,255,255‖荆棘‖color:end‖‖color:255,255,255,255‖" applicable="armor" damagetakenmult="0.95" thornsbleeding="8" thornslacerations="5" thornsstun="0.3" thornsstunchance="0.5" thornsinterval="1" desc="受到的伤害 -5%；受到攻击时反击：使攻击者流血 +8、撕裂伤 +5，50% 概率眩晕 0.3 秒（1 秒冷却，不影响队友）" descarmor="受到的伤害 -5%；受到攻击时反击：使攻击者流血 +8、撕裂伤 +5，50% 概率眩晕 0.3 秒（1 秒冷却，不影响队友）" />
+  <!-- 巨人杀手：命中时按目标 Character.Mass 判定，人类约 70-80，阈值 100 只影响大型生物 -->
+  <Affix identifier="giantslayer" tier="Epic" nameprefix="‖color:192,64,255,255‖巨人杀手‖color:end‖‖color:255,255,255,255‖" applicable="weapon" massbonusmult="1.15" massthreshold="100" desc="对大型生物（质量 ≥100）伤害 +15%" />
+  <!-- 紧张：蓄力时间实时减35%（Update/Use 读取 MaxChargeTime 时统一乘算，跟随武器充能时间的实时变化） -->
+  <Affix identifier="tense" tier="Epic" nameprefix="‖color:192,64,255,255‖紧张‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" chargetimemult="0.65" desc="蓄力武器的充能时间 -35%" />
+  <!-- 余烬：耐久越低伤害越高（100% 无加成，25% 及以下吃满 +15%）。只给带 Touhou_Recycle_Weapon tag 的自耗武器 -->
+  <Affix identifier="embers" tier="Epic" nameprefix="‖color:192,64,255,255‖余烬‖color:end‖‖color:255,255,255,255‖" applicable="weapon" requiredtags="Touhou_Recycle_Weapon" lowconditiondamagemult="1.15" desc="耐久越低伤害越高：耐久 25% 及以下时伤害 +15%" />
+  <!-- 持恒：每次使用 30% 概率不消耗本次自身与弹匣耐久——自耗武器寿命 ×1.43。同样只给自耗武器 tag -->
+  <Affix identifier="endurance" tier="Epic" nameprefix="‖color:192,64,255,255‖持恒‖color:end‖‖color:255,255,255,255‖" applicable="weapon" requiredtags="Touhou_Recycle_Weapon" selfwearsavechance="0.3" desc="使用时 30% 概率不消耗自身与弹匣耐久" />
+  <!-- 领先：满弹匣首发增伤。暂时停用——调音台类武器的发射链路（弹药容器 SpawnItem + RangedWeapon）
+       与 Projectile.Shoot 补丁的衔接存疑，待发增伤 armed 后未消费；代码保留在 HarmonyPatches.cs，
+       待确认发射路径后再启用 -->
+  <!-- <Affix identifier="leading" tier="Epic" nameprefix="‖color:192,64,255,255‖领先‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" firstshotdamagemult="1.22" desc="弹匣耐久全满时打出的第一发弹药伤害 +22%" /> -->
+
+  <!-- === LEGENDARY (橙色 255,140,0) === -->
+  <!-- 常驻 ×1.14 增伤不受冷却影响；特效每 3 秒一波 -->
+  <Affix identifier="ragnarok" tier="Legendary" nameprefix="‖color:255,140,0,255‖诸神黄昏‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.14" desc="伤害 +14%；每 3 秒一波：50% 概率 12 烧伤+12 流血，30% 概率 0.5 秒眩晕">
+    <StatusEffect type="OnUse" target="UseTarget" interval="3">
+      <Affliction identifier="burn" strength="12" probability="0.5" dividebylimbcount="true" />
+      <Affliction identifier="bleeding" strength="12" probability="0.5" dividebylimbcount="true" />
+      <Affliction identifier="stun" strength="0.5" probability="0.3" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="UseTarget" interval="3">
+      <Affliction identifier="burn" strength="12" probability="0.5" dividebylimbcount="true" />
+      <Affliction identifier="bleeding" strength="12" probability="0.5" dividebylimbcount="true" />
+      <Affliction identifier="stun" strength="0.5" probability="0.3" />
+    </StatusEffect>
+  </Affix>
+  <!-- 不朽：受伤 -10% + 低速再生（物理伤害 -0.1/s ≈ 17 分钟回 100，不取代药物） -->
+  <Affix identifier="immortal" tier="Legendary" nameprefix="‖color:255,140,0,255‖不朽‖color:end‖‖color:255,255,255,255‖" applicable="armor" damagetakenmult="0.90" desc="受到的伤害 -10%；穿戴时缓慢持续回复物理伤害/流血/缺氧">
+    <StatusEffect type="OnWearing" target="Character" interval="0.5" disabledeltatime="true">
+      <ReduceAffliction type="damage" strength="0.05" />
+      <ReduceAffliction type="bleeding" strength="0.15" />
+      <ReduceAffliction identifier="oxygenlow" strength="0.5" />
+    </StatusEffect>
+  </Affix>
+  <!-- 命中给予东方模组 debuff「梦消失」：每层受伤 +0.4%，自然衰减 -1.5/s，实战维持 5~15 层 -->
+  <Affix identifier="abyssal" tier="Legendary" nameprefix="‖color:255,140,0,255‖深渊‖color:end‖‖color:255,255,255,255‖" applicable="weapon" damagemult="1.10" fireratemult="1.06" desc="伤害 +10%，射速 +6%；命中 50% 概率附加 10 层「梦消失」（每层受伤 +0.4%，4 秒冷却）">
+    <StatusEffect type="OnUse" target="UseTarget" interval="4">
+      <Affliction identifier="Touhou_Lost_Dream" strength="10" probability="0.5" />
+    </StatusEffect>
+    <StatusEffect type="OnImpact" target="UseTarget" interval="4">
+      <Affliction identifier="Touhou_Lost_Dream" strength="10" probability="0.5" />
+    </StatusEffect>
+  </Affix>
+  <!-- 金冠：伤害随距上次命中的间隔充能，10 秒蓄满 +25%；同一次攻击的多弹丸/多肢体共享一份 -->
+  <Affix identifier="goldencrown" tier="Legendary" nameprefix="‖color:255,140,0,255‖金冠‖color:end‖‖color:255,255,255,255‖" applicable="weapon" cooldowndamagemult="1.25" cooldowndamageinterval="10" desc="距上次命中间隔时间越久，造成的伤害越高：最多 +25%（10 秒蓄满）" />
+  <!-- 专注：单手远程武器改双手握持换取高增伤；只对当前单手握持的远程武器可附魔。
+       双持两把单手武器（射速惩罚 -20~40%、散布 +20~50%）总输出通常仍高于单持，
+       双手化补偿必须给足，1.3 并不过量 -->
+  <Affix identifier="focus" tier="Legendary" nameprefix="‖color:255,140,0,255‖专注‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" forcetwohandedranged="true" damagemult="1.4" desc="单手远程武器变为双手握持，伤害 +40%" />
+  <!-- 等候：蓄力更慢但更痛——持续 DPS 持平、单发 +20%（充能时间实时 +20%） -->
+  <Affix identifier="waiting" tier="Legendary" nameprefix="‖color:255,140,0,255‖等候‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" chargetimemult="1.2" damagemult="1.2" desc="蓄力武器的充能时间 +20%，伤害 +20%（仅对真正需要蓄力的武器生效）" />
+  <!-- 单打独斗：快捷栏（Any 槽）+ 手部只有这一把附魔武器时增伤，0.25 秒节流检测，不扫背包 -->
+  <Affix identifier="lonewolf" tier="Legendary" nameprefix="‖color:255,140,0,255‖单打独斗‖color:end‖‖color:255,255,255,255‖" applicable="weapon" lonewolfdamagemult="1.18" desc="快捷栏只携带这一把附魔武器时，伤害 +18%" />
+
+  <!-- === SPECIAL (红色 255,64,64) === -->
+  <Affix identifier="euphoria" tier="Special" nameprefix="‖color:255,64,64,255‖亢奋‖color:end‖‖color:255,255,255,255‖" applicable="medical" desc="使用后目标 45 秒内移速 +35%，持续恢复物理伤害并止血，附加 5 醉酒与 2 精神病">
+    <!-- 目标 45 秒移速 ×1.35（逐帧 setvalue，结束后自动恢复） -->
+    <StatusEffect type="OnUse" target="UseTarget" duration="45" SpeedMultiplier="1.35" setvalue="true" disabledeltatime="true" />
+    <!-- 45 秒持续恢复：物理伤害 -0.3/s、流血 -0.15/s -->
+    <StatusEffect type="OnUse" target="UseTarget" duration="45">
+      <ReduceAffliction type="damage" strength="0.3" />
+      <ReduceAffliction type="bleeding" strength="0.15" />
+    </StatusEffect>
+    <StatusEffect type="OnUse" target="UseTarget">
+      <Affliction identifier="drunk" strength="5" />
+      <Affliction identifier="psychosis" strength="2" />
+    </StatusEffect>
+    <!-- 只写 OnUse：健康界面和捅人注射都会连着触发 OnSuccess/OnUse 两轮，
+         写两套等于醉酒/精神病翻倍（补丁里另按帧去重组件重复触发） -->
+  </Affix>
+  <!-- 移速 ×1.3 + 受伤 -8% + 眩晕积累 -0.1/s；受击反击：必定使攻击者眩晕 0.2 秒（1 秒冷却，复用荆棘的反击字段） -->
+  <Affix identifier="weightless" tier="Special" nameprefix="‖color:255,64,64,255‖失重‖color:end‖‖color:255,255,255,255‖" applicable="armor,wearable" damagetakenmult="0.92" thornsstun="0.2" thornsinterval="1" desc="穿戴时移速 +30%，受伤 -8%，眩晕积累 -0.1/s；受到攻击时反击：必定使攻击者眩晕 0.2 秒（1 秒冷却，不影响队友）">
+    <StatusEffect type="OnWearing" target="Character" SpeedMultiplier="1.3" setvalue="true" disabledeltatime="true" />
+    <!-- 眩晕 -0.1/s（每 0.5s 一次性结算，数值已折算）；SpeedMultiplier 每帧重置，必须保持每帧 -->
+    <!-- 必须用 ReduceAffliction：负值 affliction 在眩晕抗性 >100% 时会反转成持续加眩晕 -->
+    <StatusEffect type="OnWearing" target="Character" interval="0.5" disabledeltatime="true">
+      <ReduceAffliction identifier="stun" amount="0.05" />
+    </StatusEffect>
+  </Affix>
+  <!-- 每次开火 60% 概率全额返还本次弹药消耗（弹匣/电池类耐久弹药；散装弹药枪不适用） -->
+  <Affix identifier="void" tier="Special" nameprefix="‖color:255,64,64,255‖虚空‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" ammosavechance="0.6" desc="射击 60% 概率不消耗弹药" />
+  <!-- 药物使用 30% 概率返还本次耐久消耗；一次性药物（用完即毁）不生效 -->
+  <Affix identifier="reflux" tier="Special" nameprefix="‖color:255,64,64,255‖回流‖color:end‖‖color:255,255,255,255‖" applicable="medical" durabilitysavechance="0.3" desc="使用时 30% 概率不消耗耐久（一次性药物除外）" />
+  <!-- 王冠：弹匣剩得越少伤害越高——按"已消耗比例"分 10 档，每档 +3%，剩最后 10% 时吃满 +30%。
+       散装弹药按剩余发数（换弹后见过的满弹数当分母），电池类耐久弹药按 Condition/MaxCondition -->
+  <Affix identifier="crown" tier="Special" nameprefix="‖color:255,64,64,255‖王冠‖color:end‖‖color:255,255,255,255‖" applicable="rangedweapon" lastshotdamagemult="1.3" desc="武器剩余弹药越少，造成的伤害越高，最高30%" />
+  <!-- 单手近战武器改为双手握持换取高增伤；只对当前单手握持的近战武器可附魔 -->
+  <Affix identifier="devoted" tier="Special" nameprefix="‖color:255,64,64,255‖专一‖color:end‖‖color:255,255,255,255‖" applicable="meleeweapon" forcetwohanded="true" damagemult="1.7" desc="单手近战武器变为双手握持，伤害 +70%" />
+  <!-- 奇迹：本身无数值效果，解锁两个额外词缀槽（一个史诗及以下 + 一个任意稀有度）。
+       stonerollonly = 随机附魔只能roll到附魔石上，再经石头转移到物品；已有词缀会被奇迹覆盖 -->
+  <Affix identifier="miracle" tier="Special" nameprefix="‖color:255,64,64,255‖奇迹‖color:end‖‖color:255,255,255,255‖" applicable="all" stonerollonly="true" desc="允许物品额外再拥有一个史诗及以下词缀和一个任意稀有度词缀（需用附魔石转移附上）；不放置材料进行附魔可去除额外词缀" />
+  <!-- 回收：额外槽宿主（1 个任意词缀，不能是回收/奇迹）；额外词缀必须用附魔石转移附上，
+       取下则用空白附魔石（附魔台：武器 + 空白石头 → 词缀转到石头上）。
+       只能附在带 requiredtags 指定 tag 的武器上——把 tag 加到你允许的武器 XML 里即可（逗号分隔多个），
+       没加 tag 的武器不参与，防止拿它给普通武器刷词缀 -->
+  <Affix identifier="salvage" tier="Epic" nameprefix="‖color:192,64,255,255‖回收‖color:end‖‖color:255,255,255,255‖" applicable="weapon" requiredtags="Touhou_Recycle_Weapon" desc="武器额外获得一个词缀槽（任意词缀，不能是回收）；额外词缀必须用附魔石转移附上，可在附魔台用空白附魔石把该词缀取下保存，回收本身也能这样取下" />
+</ItemAffixes>

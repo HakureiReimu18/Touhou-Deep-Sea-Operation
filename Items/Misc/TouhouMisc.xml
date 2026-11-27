@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+    <!-- 杂物合集：不方便单开文件的零散物品都塞这里，省得 Items 目录越铺越散。 -->
+
+    <!-- 重力旋转锚点：
+         同艇内把鼠标指向锚点，按住下蹲键再按抓握键即可牵引过去；没瞄到锚点时选最近的可达锚点。
+         可经敞开的门/舱口跨舱；PullRangeMeters 在编辑器里可调 1–15 米，默认 7 米。 -->
+    <Item identifier="Touhou_Gravity_Anchor" name="重力旋转锚点"
+          description="同艇内将鼠标指向锚点，按住下蹲键再按抓握键，即可牵引至该锚点；若瞄准的锚点不可达，不会换目标。未瞄准锚点时，选择离角色最近的可达锚点。可经敞开的门或舱口跨舱。编辑器中的 PullRangeMeters 可设为 1–15 米，默认 10 米。放在重力墙的可站立侧可在抵达时接墙。"
+          category="Machine" subcategory="TouhouGravity" scale="0.19" pickdistance="0" indestructible="true">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Gravity_Anchor.png" sourcerect="0,0,200,200" origin="0.5,0.5" depth="0.75" color="165,130,255,255"/>
+        <GravityAnchor pullrangemeters="10"/>
+    </Item>
+
+    <!-- 传送和粒子都由 TouhouPortal 处理，门灯跟着角色的返程冷却变色。
+         连接用编辑器的 link（和加工台连解构仪一样）：选中一扇门，按住空格用左键点另一扇门。
+         两扇都连上、编号相同就互通；不设编号就按 ID 顺序环形走。 -->
+    <Item name="传送门" identifier="Touhou_Portal_Door" subcategory="Touhou" category="Decorative" tags="smallitem,button" cargocontaineridentifier="metalcrate" scale="0.6"
+          impactsoundtag="impact_metal_light" isshootable="true" linkable="true" allowedlinks="touhou_portal_door,touhou_portal_door2,touhou_portal_door3">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Portal_Door.png" sourcerect="0,0,275,379" depth="0.8" origin="0.5,0.5"/>
+        <Controller direction="None" canbepicked="true" msg="ItemMsgPressSelect">
+            <requireditem items="idcard" type="Picked" msg="ItemMsgUnauthorizedAccess"/>
+            <sound file="%ModDir%/Sounds/Portal/door1.ogg" type="OnUse" range="500.0" volume="2"/>
+        </Controller>
+        <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+            <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
+            <requireditem items="screwdriver" type="Equipped"/>
+            <output name="signal_out" displayname="connection.signalout"/>
+            <output name="signal_in" displayname="connection.signalin"/>
+        </ConnectionPanel>
+        <TouhouPortal>
+            <requireditem items="idcard" type="Picked" msg="ItemMsgUnauthorizedAccess"/>
+        </TouhouPortal>
+        <LightComponent range="145" lightcolor="75,235,255,135" powerconsumption="0" ison="true" castshadows="false" vulnerabletoemp="false" allowingameediting="false"/>
+    </Item>
+
+    <Item name="传送门 II" identifier="Touhou_Portal_Door2" subcategory="Touhou" category="Decorative" tags="smallitem,button" cargocontaineridentifier="metalcrate"
+          scale="0.6" impactsoundtag="impact_metal_light" isshootable="true" linkable="true" allowedlinks="touhou_portal_door,touhou_portal_door2,touhou_portal_door3">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Portal_Door.png" sourcerect="289,0,262,384" depth="0.8" origin="0.5,0.5"/>
+        <Controller direction="None" canbepicked="true" msg="ItemMsgPressSelect">
+            <requireditem items="idcard" type="Picked" msg="ItemMsgUnauthorizedAccess"/>
+            <sound file="%ModDir%/Sounds/Portal/door2.ogg" type="OnUse" range="500.0" volume="2"/>
+        </Controller>
+        <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+            <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
+            <requireditem items="screwdriver" type="Equipped"/>
+            <output name="signal_out" displayname="connection.signalout"/>
+            <output name="signal_in" displayname="connection.signalin"/>
+        </ConnectionPanel>
+        <TouhouPortal>
+            <requireditem items="idcard" type="Picked" msg="ItemMsgUnauthorizedAccess"/>
+        </TouhouPortal>
+        <LightComponent range="145" lightcolor="75,235,255,135" powerconsumption="0" ison="true" castshadows="false" vulnerabletoemp="false" allowingameediting="false"/>
+    </Item>
+
+    <Item name="通道" identifier="Touhou_Portal_Door3" subcategory="Touhou" category="Decorative" tags="smallitem,button" cargocontaineridentifier="metalcrate" scale="0.6"
+          impactsoundtag="impact_metal_light" isshootable="true" linkable="true" allowedlinks="touhou_portal_door,touhou_portal_door2,touhou_portal_door3">
+        <Sprite texture="%ModDir%/Images/General_Items/Touhou_Portal_Door.png" sourcerect="581,0,419,375" depth="0.8" origin="0.5,0.5"/>
+        <Controller direction="None" canbepicked="true" msg="ItemMsgPressSelect">
+            <requireditem items="idcard" type="Picked" msg="ItemMsgUnauthorizedAccess"/>
+        </Controller>
+        <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+            <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
+            <requireditem items="screwdriver" type="Equipped"/>
+            <output name="signal_out" displayname="connection.signalout"/>
+            <output name="signal_in" displayname="connection.signalin"/>
+        </ConnectionPanel>
+        <TouhouPortal>
+            <requireditem items="idcard" type="Picked" msg="ItemMsgUnauthorizedAccess"/>
+        </TouhouPortal>
+        <LightComponent range="145" lightcolor="75,235,255,135" powerconsumption="0" ison="true" castshadows="false" vulnerabletoemp="false" allowingameediting="false"/>
+    </Item>
+
+    <!-- 锚点：透明贴图 + 空 Ladder，给 AI 一个"抓一下就能过"的入口 -->
+    <Item name="传送门锚点" identifier="touhou_portal_anchor" subcategory="Touhou" category="Decorative" scale="3" interactdistance="250">
+        <Sprite texture="%ModDir%/Images/Transparent.png" sourcerect="0,0,4,4" depth="0.79" origin="0.5,0.5"/>
+        <Ladder/>
+    </Item>
+
+    <!-- 蕾米莉亚涂装：颜料、涂装弹（打到舰体上出贴花）、贴花遮罩 -->
+    <Item name="" aliases="remiliapaint" identifier="Touhou_remiliapaint" subcategory="Touhou" category="Misc" maxstacksize="8" cargocontaineridentifier="chemicalcrate"
+          description="" Tags="smallitem,touhoupaint" scale="0.5" impactsoundtag="impact_metal_light">
+        <PreferredContainer secondary="storagecab" minamount="1" maxamount="2" spawnprobability="0.25" notcampaign="true"/>
+        <PreferredContainer secondary="wreckstoragecab,abandonedstoragecab" amount="1" spawnprobability="0.1"/>
+        <Price baseprice="100" minleveldifficulty="1">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1" minavailable="1"/>
+            <Price storeidentifier="merchantcity" multiplier="0.9" minavailable="2"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.2" minavailable="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1.2" minavailable="1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.2" minavailable="1"/>
+        </Price>
+        <InventoryIcon texture="%ModDir%/Images/Remilia_Items/Remiliapaint_Icon.png" sourcerect="0,0,60,55" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Remilia_Items/Remiliapaint_Sprite.png" sourcerect="0,0,37,71" depth="0.6" origin="0.5,0.5"/>
+        <Body width="25" height="55" density="12"/>
+        <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect">
+            <StatusEffect type="OnBroken" target="This">
+                <Remove/>
+            </StatusEffect>
+        </Holdable>
+        <Fabricate suitablefabricators="fabricator" requiredtime="20">
+            <RequiredSkill identifier="mechanical" level="20"/>
+            <RequiredItem identifier="ethanol"/>
+            <RequiredItem identifier="tin"/>
+        </Fabricate>
+        <Deconstruct time="10">
+            <Item identifier="ethanol" mincondition="0.9"/>
+        </Deconstruct>
+        <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true"
+                       SpawnWithId="Touhou_remiliapaintbolt" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="tank">
+            <Containable items="Touhou_remiliapaintbolt"/>
+            <StatusEffect type="OnUse" target="This" condition="-1" disabledeltatime="true">
+                <SpawnItem identifiers="Touhou_remiliapaintbolt" spawnposition="ThisInventory"/>
+            </StatusEffect>
+        </ItemContainer>
+    </Item>
+
+    <Item name="" aliases="remiliapaintbolt" identifier="Touhou_remiliapaintbolt" category="Misc" interactthroughwalls="true" cargocontaineridentifier="chemicalcrate" tags="smallitem"
+          impactsoundtag="impact_metal_light" hideinmenus="true" scale="0.5">
+        <InventoryIcon texture="%ModDir%/Images/Transparent.png" sourcerect="0,0,64,64" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Transparent.png" sourcerect="0,0,17,6" depth="0.55" origin="0.5,0.5"/>
+        <Body width="40" height="14" density="5"/>
+        <Projectile characterusable="false" launchimpulse="5" damagedoors="true">
+            <StatusEffect type="OnUse" target="This" delay="0.1">
+                <Explosion range="0.0" structuredamage="0" itemdamage="0" force="0.0" severlimbsprobability="0.0" shockwave="false" smoke="false"
+                           flames="false"
+                           sparks="false" underwaterbubble="false" flash="false" camerashake="0.0" decal="Remilia_Decal" decalsize="1.0"/>
+            </StatusEffect>
+            <StatusEffect type="OnNotContained" target="This" stackable="false" delay="1">
+                <Remove/>
+            </StatusEffect>
+        </Projectile>
+    </Item>
+
+    <Item name="" aliases="remiliadecalmask" identifier="Touhou_remiliadecalmask" subcategory="Touhou" category="Equipment" tags="smallitem,clothing"
+          cargocontaineridentifier="metalcrate" description="" scale="0.25" hideinmenus="false">
+        <PreferredContainer primary="crewcab"/>
+        <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" amount="1" spawnprobability="0.01"/>
+        <Deconstruct time="5"/>
+        <Sprite name="" texture="%ModDir%/Images/Remilia_Items/Remilia_Decal.png" sourcerect="0,0,160,176" origin="0.5,0.5" depth="0.6"/>
+        <Body width="160" height="90" density="20"/>
+        <Wearable limbtype="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
+            <sprite name="" texture="%ModDir%/Images/Remilia_Items/Remilia_Decal.png" sourcerect="0,0,160,176" origin="0.55,0.5" limb="Head"
+                    hidelimb="false" hideotherwearables="false" inheritlimbdepth="false" depth="0.04" scale="0.25"/>
+            <damagemodifier afflictiontypes="damage" armorsector="0.0,360.0" damagemultiplier="0.3"/>
+            <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.4"/>
+            <damagemodifier afflictiontypes="bleeding" armorsector="0.0,360.0" damagemultiplier="0.5"/>
+            <damagemodifier afflictiontypes="stun" armorsector="0.0,360.0" damagemultiplier="0.8"/>
+            <damagemodifier afflictionidentifiers="concussion" armorsector="0.0,360.0" damagemultiplier="0.0"/>
+        </Wearable>
+    </Item>
+
+    <!-- 妖梦涂装：与蕾米莉亚同套，外加一颗西瓜 -->
+    <Item name="" aliases="youmupaint" identifier="Touhou_youmupaint" subcategory="Touhou" category="Misc" maxstacksize="8" cargocontaineridentifier="chemicalcrate"
+          description="" Tags="smallitem,touhoupaint" scale="0.5" impactsoundtag="impact_metal_light">
+        <PreferredContainer secondary="storagecab" minamount="1" maxamount="2" spawnprobability="0.25" notcampaign="true"/>
+        <PreferredContainer secondary="wreckstoragecab,abandonedstoragecab" amount="1" spawnprobability="0.1"/>
+        <Price baseprice="100" minleveldifficulty="1">
+            <Price storeidentifier="merchantoutpost" multiplier="1.1" minavailable="1"/>
+            <Price storeidentifier="merchantcity" multiplier="0.9" minavailable="2"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.2" minavailable="1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="1.2" minavailable="1"/>
+            <Price storeidentifier="merchantmine" multiplier="1.2" minavailable="1"/>
+        </Price>
+        <InventoryIcon texture="%ModDir%/Images/Youmu_Items/Youmupaint_Icon.png" sourcerect="0,0,60,55" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Youmu_Items/Youmupaint_Sprite.png" sourcerect="0,0,37,71" depth="0.6" origin="0.5,0.5"/>
+        <Body width="25" height="55" density="12"/>
+        <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect"/>
+        <Fabricate suitablefabricators="fabricator" requiredtime="20">
+            <RequiredSkill identifier="mechanical" level="20"/>
+            <RequiredItem identifier="ethanol"/>
+            <RequiredItem identifier="tin"/>
+        </Fabricate>
+        <Deconstruct time="10">
+            <Item identifier="ethanol" mincondition="0.9"/>
+        </Deconstruct>
+        <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true"
+                       SpawnWithId="Touhou_youmupaintbolt" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="tank">
+            <Containable items="Touhou_youmupaintbolt"/>
+            <StatusEffect type="OnUse" target="This" condition="-1" disabledeltatime="true">
+                <SpawnItem identifiers="Touhou_youmupaintbolt" spawnposition="ThisInventory"/>
+            </StatusEffect>
+        </ItemContainer>
+    </Item>
+
+    <Item name="" aliases="youmupaintbolt" identifier="Touhou_youmupaintbolt" subcategory="Touhou" category="Misc" interactthroughwalls="true"
+          cargocontaineridentifier="chemicalcrate" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" scale="0.5">
+        <InventoryIcon texture="%ModDir%/Images/Transparent.png" sourcerect="0,0,64,64" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Transparent.png" sourcerect="0,0,17,6" depth="0.55" origin="0.5,0.5"/>
+        <Body width="40" height="14" density="5"/>
+        <Projectile characterusable="false" launchimpulse="5" damagedoors="true">
+            <StatusEffect type="OnUse" target="This" delay="0.1">
+                <Explosion range="0.0" structuredamage="0" itemdamage="0" force="0.0" severlimbsprobability="0.0" shockwave="false" smoke="false"
+                           flames="false" sparks="false" underwaterbubble="false" flash="false" camerashake="0.0" decal="youmu_decal"
+                           decalsize="1.0"/>
+                <Remove/>
+            </StatusEffect>
+            <StatusEffect type="OnNotContained" target="This" stackable="false" delay="1">
+                <Remove/>
+            </StatusEffect>
+        </Projectile>
+    </Item>
+
+    <Item name="" aliases="youmudecalmask" identifier="Touhou_youmudecalmask" subcategory="Touhou" category="Equipment" tags="smallitem,clothing"
+          cargocontaineridentifier="metalcrate" description="" scale="0.25" hideinmenus="false">
+        <PreferredContainer primary="crewcab"/>
+        <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" amount="1" spawnprobability="0.01"/>
+        <Deconstruct time="5"/>
+        <Sprite name="" texture="%ModDir%/Images/Youmu_Items/Youmu_Decal.png" sourcerect="0,0,160,176" origin="0.5,0.5" depth="0.6"/>
+        <Body width="160" height="90" density="20"/>
+        <Wearable limbtype="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
+            <sprite name="" texture="%ModDir%/Images/Youmu_Items/Youmu_Decal.png" sourcerect="0,0,160,176" origin="0.55,0.5" limb="Head"
+                    hidelimb="false" hideotherwearables="false" inheritlimbdepth="false" depth="0.04" scale="0.25"/>
+            <damagemodifier afflictiontypes="damage" armorsector="0.0,360.0" damagemultiplier="0.3"/>
+            <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.4"/>
+            <damagemodifier afflictiontypes="bleeding" armorsector="0.0,360.0" damagemultiplier="0.5"/>
+            <damagemodifier afflictiontypes="stun" armorsector="0.0,360.0" damagemultiplier="0.8"/>
+            <damagemodifier afflictionidentifiers="concussion" armorsector="0.0,360.0" damagemultiplier="0.0"/>
+        </Wearable>
+    </Item>
+
+    <Item name="" aliases="youmuwatermelon" identifier="Touhou_youmuwatermelon" subcategory="Touhou" category="Material" maxstacksize="8"
+          Tags="smallitem,plantitem,petfood1,petfood2,petfood3" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft"
+          impacttolerance="5.5" allowasextracargo="true">
+        <InventoryIcon texture="%ModDir%/Images/Youmu_Items/Watermelon_Icon.png" sourcerect="0,0,64,64" origin="0.5,0.5"/>
+        <Sprite texture="%ModDir%/Images/Youmu_Items/Watermelon_Sprite.png" depth="0.2" sourcerect="0,0,68,80" origin="0.5,0.5"/>
+        <Body radius="30" density="9"/>
+        <Price baseprice="20" sold="false">
+            <Price storeidentifier="merchantoutpost"/>
+            <Price storeidentifier="merchantcity" multiplier="1.2"/>
+            <Price storeidentifier="merchantresearch" multiplier="1.1"/>
+            <Price storeidentifier="merchantmilitary" multiplier="0.8"/>
+            <Price storeidentifier="merchantmine" multiplier="0.75"/>
+        </Price>
+        <Fabricate suitablefabricators="vendingmachine" requiredtime="1" requiredmoney="30" fabricationlimitmin="0" fabricationlimitmax="3"/>
+        <Deconstruct time="5">
+            <Item identifier="carbon"/>
+        </Deconstruct>
+        <Throwable characterusable="true" canBeCombined="false" slots="Any,RightHand,LeftHand" throwforce="3.5" aimpos="35,-10"
+                   msg="ItemMsgPickUpSelect">
+            <StatusEffect type="OnImpact" target="This" Condition="0.0" setvalue="true">
+                <Explosion range="0.0" structuredamage="0" itemdamage="0" force="0.0" severlimbsprobability="0.0" decal="fruitsplatter_red"
+                           decalsize="1.0"/>
+                <ParticleEmitter particle="whitegoosplash" anglemin="0" anglemax="360" particleamount="2" velocitymin="0" velocitymax="0"
+                                 scalemin="1.5" scalemax="2"/>
+                <ParticleEmitter particle="fruitchunks" anglemin="0" anglemax="360" particleamount="10" velocitymin="200" velocitymax="300"
+                                 scalemin="0.4" scalemax="0.8"/>
+                <Remove/>
+            </StatusEffect>
+            <StatusEffect type="OnFire" target="This" Condition="-50.0"/>
+            <StatusEffect type="OnBroken" target="This" Condition="-100.0">
+                <Remove/>
+            </StatusEffect>
+        </Throwable>
+        <AiTarget sightrange="1000" static="true"/>
+        <PreferredContainer primary="plantcontainer"/>
+    </Item>
+</Items>

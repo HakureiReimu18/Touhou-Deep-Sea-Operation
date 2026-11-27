@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    轨道打击伤害配置。直接写原版 <Explosion>，字段含义和原版爆炸武器一模一样，
+    引擎按 Barotrauma 自己的 Explosion/Attack 解析，不用记额外的参数名。
+    改完保存，下一发打击结算时生效，不用重开游戏；联机只要主机/服务器这份。
+
+    range                 爆炸半径，显示单位（100 = 1 米）。
+    structuredamage       潜艇外壳伤害。
+    itemdamage            物品伤害。
+    levelwalldamage       关卡墙体伤害（0 = 不破坏关卡边界）。
+    force                 冲击力，把人/物推开，不是伤害。
+    penetration           穿甲，0~1。1 = 完全无视护甲肢体的减伤，0 = 不穿甲。
+    distancefalloff       伤害是否随距离衰减。
+    ignorecover           是否无视掩体。
+    severlimbsprobability 肢解概率，0~1。
+    showeffects / applyfireeffects  原版爆炸特效开关。轨道打击有自己的演出，保持关。
+
+    伤害类型写在 <Affliction> 里，identifier 用原版名字：
+    burn 烧伤、internaldamage 内伤、bleeding 流血、stun 眩晕、explosiondamage 爆炸伤害……
+-->
+<OrbitalStrikeConfig>
+  <Explosion
+      range="900"
+      force="65"
+      structuredamage="30000"
+      itemdamage="1600"
+      levelwalldamage="0"
+      distancefalloff="true"
+      ignorecover="true"
+      penetration="1"
+      severlimbsprobability="0"
+      showeffects="false"
+      applyfireeffects="false">
+    <Affliction identifier="burn" strength="1000" />
+    <Affliction identifier="internaldamage" strength="1000" />
+  </Explosion>
+  <!-- 潮汐透镜主要造成内伤，保留原有的船壳和物品伤害。 -->
+  <Tidal>
+    <Explosion
+        range="900"
+        force="75"
+        structuredamage="300"
+        itemdamage="160"
+        levelwalldamage="0"
+        distancefalloff="true"
+        ignorecover="true"
+        penetration="1"
+        severlimbsprobability="0"
+        showeffects="false"
+        applyfireeffects="false">
+      <Affliction identifier="internaldamage" strength="2500" />
+      <Affliction identifier="stun" strength="4" />
+    </Explosion>
+  </Tidal>
+</OrbitalStrikeConfig>
